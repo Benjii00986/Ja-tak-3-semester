@@ -1,11 +1,11 @@
 ﻿using JaTak.DataAccess.Models;
 
-namespace JaTak.DataAccess.Repositories.Interfaces
+namespace JaTak.DataAccess.Dao.Interfaces
 {
     /// <summary>
     /// Defines database operations related to reservations.
     /// </summary>
-    public interface IReservationRepository
+    public interface IReservationDao
     {
         Task<int?> CreateReservationAsync(Reservation reservation);
 

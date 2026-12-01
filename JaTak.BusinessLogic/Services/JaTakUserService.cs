@@ -1,5 +1,5 @@
 ﻿using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -11,14 +11,14 @@ namespace JaTak.BusinessLogic.Services
     /// </summary>
     public class JaTakUserService
     {
-        private readonly IJaTakUserRepository _userRepository;
+        private readonly IJaTakUserDao _userDao;
 
         /// <summary>
         /// Initializes a new instance of the JaTakUserService class.
         /// </summary>
-        public JaTakUserService(IJaTakUserRepository userRepository)
+        public JaTakUserService(IJaTakUserDao userDao)
         {
-            _userRepository = userRepository;
+            _userDao = userDao;
         }
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace JaTak.BusinessLogic.Services
 
             // Checks whether the user already exists using their Keycloak ID.
             JaTakUser? existingUser =
-                await _userRepository.GetByKeycloakIdAsync(keycloakId);
+                await _userDao.GetByKeycloakIdAsync(keycloakId);
 
             if (existingUser != null)
             {
@@ -57,7 +57,7 @@ namespace JaTak.BusinessLogic.Services
                     existingUser.Email = email;
                     existingUser.PhoneNumber = phoneNumber;
 
-                    await _userRepository.UpdateAsync(existingUser);
+                    await _userDao.UpdateAsync(existingUser);
                 }
 
                 return existingUser;
@@ -65,7 +65,7 @@ namespace JaTak.BusinessLogic.Services
 
             // Checks whether the email is already connected to another account.
             JaTakUser? existingEmailUser =
-                await _userRepository.GetByEmailAsync(email);
+                await _userDao.GetByEmailAsync(email);
 
             if (existingEmailUser != null)
             {
@@ -84,7 +84,7 @@ namespace JaTak.BusinessLogic.Services
 
             // Saves the new user and retrieves the generated database ID.
             newUser.UserId =
-                await _userRepository.CreateAsync(newUser);
+                await _userDao.CreateAsync(newUser);
 
             return newUser;
         }

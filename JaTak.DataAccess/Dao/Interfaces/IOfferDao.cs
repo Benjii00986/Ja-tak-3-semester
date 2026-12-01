@@ -1,11 +1,11 @@
 ﻿using JaTak.DataAccess.Models;
 
-namespace JaTak.DataAccess.Repositories.Interfaces
+namespace JaTak.DataAccess.Dao.Interfaces
 {
     /// <summary>
     /// Defines database operations related to offers.
     /// </summary>
-    public interface IOfferRepository
+    public interface IOfferDao
     {
         Task<List<Offer>> GetActiveOffersAsync();
 

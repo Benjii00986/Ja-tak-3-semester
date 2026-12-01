@@ -1,6 +1,6 @@
 ﻿using JaTak.BusinessLogic.Services;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 using Moq;
 
 namespace JaTak.Tests.Services
@@ -14,26 +14,26 @@ namespace JaTak.Tests.Services
         public async Task Test01_CreateReservation_ValidRequest_ReturnsReservation()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var offerRepository = new Mock<IOfferRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var offerDao = new Mock<IOfferDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 1 });
 
-            offerRepository
+            offerDao
                 .Setup(x => x.GetOfferByIdAsync(1))
                 .ReturnsAsync(new Offer { IsActive = true, QuantityLeft = 1 });
 
-            reservationRepository
+            reservationDao
                 .Setup(x => x.CreateReservationAsync(It.IsAny<Reservation>()))
                 .ReturnsAsync((int?)1);
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                offerRepository.Object,
-                userRepository.Object);
+                reservationDao.Object,
+                offerDao.Object,
+                userDao.Object);
 
             // Act
             var actual = await service.CreateReservationAsync(KeycloakId, 1, 1);
@@ -50,9 +50,9 @@ namespace JaTak.Tests.Services
         {
             // Arrange
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                Mock.Of<IOfferRepository>(),
-                Mock.Of<IJaTakUserRepository>());
+                Mock.Of<IReservationDao>(),
+                Mock.Of<IOfferDao>(),
+                Mock.Of<IJaTakUserDao>());
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -67,9 +67,9 @@ namespace JaTak.Tests.Services
         {
             // Arrange
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                Mock.Of<IOfferRepository>(),
-                Mock.Of<IJaTakUserRepository>());
+                Mock.Of<IReservationDao>(),
+                Mock.Of<IOfferDao>(),
+                Mock.Of<IJaTakUserDao>());
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -84,9 +84,9 @@ namespace JaTak.Tests.Services
         {
             // Arrange
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                Mock.Of<IOfferRepository>(),
-                Mock.Of<IJaTakUserRepository>());
+                Mock.Of<IReservationDao>(),
+                Mock.Of<IOfferDao>(),
+                Mock.Of<IJaTakUserDao>());
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -100,16 +100,16 @@ namespace JaTak.Tests.Services
         public void Test05_CreateReservation_UserNotFound_ThrowsKeyNotFoundException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync((JaTakUser?)null);
 
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                Mock.Of<IReservationDao>(),
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -123,21 +123,21 @@ namespace JaTak.Tests.Services
         public void Test06_CreateReservation_OfferNotFound_ThrowsKeyNotFoundException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var offerRepository = new Mock<IOfferRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var offerDao = new Mock<IOfferDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 1 });
 
-            offerRepository
+            offerDao
                 .Setup(x => x.GetOfferByIdAsync(1))
                 .ReturnsAsync((Offer?)null);
 
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                offerRepository.Object,
-                userRepository.Object);
+                Mock.Of<IReservationDao>(),
+                offerDao.Object,
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -151,21 +151,21 @@ namespace JaTak.Tests.Services
         public void Test07_CreateReservation_InactiveOffer_ThrowsInvalidOperationException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var offerRepository = new Mock<IOfferRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var offerDao = new Mock<IOfferDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 1 });
 
-            offerRepository
+            offerDao
                 .Setup(x => x.GetOfferByIdAsync(1))
                 .ReturnsAsync(new Offer { IsActive = false });
 
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                offerRepository.Object,
-                userRepository.Object);
+                Mock.Of<IReservationDao>(),
+                offerDao.Object,
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -179,14 +179,14 @@ namespace JaTak.Tests.Services
         public void Test08_CreateReservation_InsufficientQuantity_ThrowsInvalidOperationException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var offerRepository = new Mock<IOfferRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var offerDao = new Mock<IOfferDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 1 });
 
-            offerRepository
+            offerDao
                 .Setup(x => x.GetOfferByIdAsync(1))
                 .ReturnsAsync(new Offer
                 {
@@ -195,9 +195,9 @@ namespace JaTak.Tests.Services
                 });
 
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                offerRepository.Object,
-                userRepository.Object);
+                Mock.Of<IReservationDao>(),
+                offerDao.Object,
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -208,18 +208,18 @@ namespace JaTak.Tests.Services
         }
 
         [Test]
-        public void Test09_CreateReservation_RepositoryReturnsNull_ThrowsInvalidOperationException()
+        public void Test09_CreateReservation_DaoReturnsNull_ThrowsInvalidOperationException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var offerRepository = new Mock<IOfferRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var offerDao = new Mock<IOfferDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 1 });
 
-            offerRepository
+            offerDao
                 .Setup(x => x.GetOfferByIdAsync(1))
                 .ReturnsAsync(new Offer
                 {
@@ -227,14 +227,14 @@ namespace JaTak.Tests.Services
                     QuantityLeft = 1
                 });
 
-            reservationRepository
+            reservationDao
                 .Setup(x => x.CreateReservationAsync(It.IsAny<Reservation>()))
                 .ReturnsAsync((int?)null);
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                offerRepository.Object,
-                userRepository.Object);
+                reservationDao.Object,
+                offerDao.Object,
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -248,45 +248,45 @@ namespace JaTak.Tests.Services
         public async Task Test10_GetReservationsByUser_OnlyFetchesOwnReservations()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 5 });
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                reservationDao.Object,
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             await service.GetReservationsByUserAsync(KeycloakId);
 
             // Assert
-            reservationRepository.Verify(x => x.GetReservationsByUserIdAsync(5), Times.Once);
-            reservationRepository.VerifyNoOtherCalls();
+            reservationDao.Verify(x => x.GetReservationsByUserIdAsync(5), Times.Once);
+            reservationDao.VerifyNoOtherCalls();
         }
 
         [Test]
         public async Task Test11_GetReservationsByUser_NoReservations_ReturnsEmptyList()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 5 });
 
-            reservationRepository
+            reservationDao
                 .Setup(x => x.GetReservationsByUserIdAsync(5))
                 .ReturnsAsync(new List<ReservationOverview>());
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                reservationDao.Object,
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             var actual = await service.GetReservationsByUserAsync(KeycloakId);
@@ -299,16 +299,16 @@ namespace JaTak.Tests.Services
         public void Test12_GetReservationsByUser_UserNotFound_ThrowsKeyNotFoundException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync((JaTakUser?)null);
 
             var service = new ReservationService(
-                Mock.Of<IReservationRepository>(),
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                Mock.Of<IReservationDao>(),
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>
@@ -321,21 +321,21 @@ namespace JaTak.Tests.Services
         public async Task Test13_GetReservationDetails_OwnReservation_ReturnsDetails()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 5 });
 
-            reservationRepository
+            reservationDao
                 .Setup(x => x.GetReservationDetailsAsync(1, 5))
                 .ReturnsAsync(new ReservationDetails { ReservationId = 1 });
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                reservationDao.Object,
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             var actual = await service.GetReservationDetailsAsync(KeycloakId, 1);
@@ -348,21 +348,21 @@ namespace JaTak.Tests.Services
         public void Test14_GetReservationDetails_NotFoundOrOtherUser_ThrowsKeyNotFoundException()
         {
             // Arrange
-            var userRepository = new Mock<IJaTakUserRepository>();
-            var reservationRepository = new Mock<IReservationRepository>();
+            var userDao = new Mock<IJaTakUserDao>();
+            var reservationDao = new Mock<IReservationDao>();
 
-            userRepository
+            userDao
                 .Setup(x => x.GetByKeycloakIdAsync(KeycloakId))
                 .ReturnsAsync(new JaTakUser { UserId = 5 });
 
-            reservationRepository
+            reservationDao
                 .Setup(x => x.GetReservationDetailsAsync(99, 5))
                 .ReturnsAsync((ReservationDetails?)null);
 
             var service = new ReservationService(
-                reservationRepository.Object,
-                Mock.Of<IOfferRepository>(),
-                userRepository.Object);
+                reservationDao.Object,
+                Mock.Of<IOfferDao>(),
+                userDao.Object);
 
             // Act
             AsyncTestDelegate act = async () =>

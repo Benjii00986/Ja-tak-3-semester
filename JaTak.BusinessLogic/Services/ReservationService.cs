@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 
 namespace JaTak.BusinessLogic.Services
 {
@@ -10,21 +10,21 @@ namespace JaTak.BusinessLogic.Services
     /// </summary>
     public class ReservationService
     {
-        private readonly IReservationRepository _reservationRepository;
-        private readonly IOfferRepository _offerRepository;
-        private readonly IJaTakUserRepository _userRepository;
+        private readonly IReservationDao _reservationDao;
+        private readonly IOfferDao _offerDao;
+        private readonly IJaTakUserDao _userDao;
 
         /// <summary>
         /// Initializes a new instance of the ReservationService class.
         /// </summary>
         public ReservationService(
-            IReservationRepository reservationRepository,
-            IOfferRepository offerRepository,
-            IJaTakUserRepository userRepository)
+            IReservationDao reservationDao,
+            IOfferDao offerDao,
+            IJaTakUserDao userDao)
         {
-            _reservationRepository = reservationRepository;
-            _offerRepository = offerRepository;
-            _userRepository = userRepository;
+            _reservationDao = reservationDao;
+            _offerDao = offerDao;
+            _userDao = userDao;
         }
 
         /// <summary>
@@ -54,7 +54,7 @@ namespace JaTak.BusinessLogic.Services
             }
 
             JaTakUser? user =
-                await _userRepository.GetByKeycloakIdAsync(keycloakId);
+                await _userDao.GetByKeycloakIdAsync(keycloakId);
 
             if (user == null)
             {
@@ -63,7 +63,7 @@ namespace JaTak.BusinessLogic.Services
             }
 
             Offer? offer =
-                await _offerRepository.GetOfferByIdAsync(offerId);
+                await _offerDao.GetOfferByIdAsync(offerId);
 
             if (offer == null)
             {
@@ -92,7 +92,7 @@ namespace JaTak.BusinessLogic.Services
             };
 
             int? reservationId =
-                await _reservationRepository.CreateReservationAsync(reservation);
+                await _reservationDao.CreateReservationAsync(reservation);
 
             if (reservationId == null)
             {
@@ -120,7 +120,7 @@ namespace JaTak.BusinessLogic.Services
             }
 
             JaTakUser? user =
-                await _userRepository.GetByKeycloakIdAsync(keycloakId);
+                await _userDao.GetByKeycloakIdAsync(keycloakId);
 
             if (user == null)
             {
@@ -128,7 +128,7 @@ namespace JaTak.BusinessLogic.Services
                     "Brugerprofilen blev ikke fundet.");
             }
 
-            return await _reservationRepository.GetReservationsByUserIdAsync(user.UserId);
+            return await _reservationDao.GetReservationsByUserIdAsync(user.UserId);
         }
         public async Task<ReservationDetails> GetReservationDetailsAsync(string keycloakId, int reservationId)
         {
@@ -139,7 +139,7 @@ namespace JaTak.BusinessLogic.Services
             }
 
             JaTakUser? user =
-                await _userRepository.GetByKeycloakIdAsync(keycloakId);
+                await _userDao.GetByKeycloakIdAsync(keycloakId);
 
             if (user == null)
             {
@@ -148,7 +148,7 @@ namespace JaTak.BusinessLogic.Services
             }
 
             ReservationDetails? details =
-                await _reservationRepository.GetReservationDetailsAsync(reservationId, user.UserId);
+                await _reservationDao.GetReservationDetailsAsync(reservationId, user.UserId);
 
             if (details == null)
             {
