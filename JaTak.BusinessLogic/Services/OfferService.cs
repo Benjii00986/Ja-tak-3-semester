@@ -1,5 +1,5 @@
 ﻿using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -8,21 +8,21 @@ namespace JaTak.BusinessLogic.Services
 {
     /// <summary>
     /// Provides business logic for retrieving offers.
-    /// Acts as an intermediary between the application and the OfferRepository.
+    /// Acts as an intermediary between the application and the OfferDao.
     /// </summary>
     public class OfferService
     {
-        private readonly IOfferRepository _offerRepository;
+        private readonly IOfferDao _offerDao;
 
         /// <summary>
         /// Initializes a new instance of the OfferService class.
         /// </summary>
-        /// <param name="offerRepository">
-        /// The repository responsible for accessing offer data.
+        /// <param name="offerDao">
+        /// The DAO responsible for accessing offer data.
         /// </param>
-        public OfferService(IOfferRepository offerRepository)
+        public OfferService(IOfferDao offerDao)
         {
-            _offerRepository = offerRepository;
+            _offerDao = offerDao;
         }
 
         /// <summary>
@@ -33,7 +33,7 @@ namespace JaTak.BusinessLogic.Services
         /// </returns>
         public async Task<List<Offer>> GetActiveOffersAsync()
         {
-            return await _offerRepository.GetActiveOffersAsync();
+            return await _offerDao.GetActiveOffersAsync();
         }
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace JaTak.BusinessLogic.Services
         public async Task<Offer?> GetOfferByIdAsync(int offerId)
         {
             return await
-            _offerRepository.GetOfferByIdAsync(offerId);
+            _offerDao.GetOfferByIdAsync(offerId);
         }
     }
 }

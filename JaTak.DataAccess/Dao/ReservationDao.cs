@@ -1,27 +1,27 @@
 ﻿using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 using Microsoft.Data.SqlClient;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 24-11-2026
 
-namespace JaTak.DataAccess.Repositories
+namespace JaTak.DataAccess.Dao
 {
     /// <summary>
     /// Handles database operations related to reservations.
     /// </summary>
-    public class ReservationRepository : IReservationRepository
+    public class ReservationDao : IReservationDao
     {
         private readonly SqlConnectionFactory _connectionFactory;
 
         /// <summary>
-        /// Initializes a new instance of the ReservationRepository class.
+        /// Initializes a new instance of the ReservationDao class.
         /// </summary>
         /// <param name="connectionFactory">
         /// Factory used to create SQL database connections.
         /// </param>
-        public ReservationRepository(SqlConnectionFactory connectionFactory)
+        public ReservationDao(SqlConnectionFactory connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }

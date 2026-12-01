@@ -1,11 +1,11 @@
 ﻿using JaTak.DataAccess.Models;
 
-namespace JaTak.DataAccess.Repositories.Interfaces
+namespace JaTak.DataAccess.Dao.Interfaces
 {
     /// <summary>
     /// Defines database operations related to JaTak users.
     /// </summary>
-    public interface IJaTakUserRepository
+    public interface IJaTakUserDao
     {
         Task<JaTakUser?> GetByKeycloakIdAsync(string keycloakId);
 

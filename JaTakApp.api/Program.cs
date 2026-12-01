@@ -1,6 +1,6 @@
 using JaTak.DataAccess.Connections;
-using JaTak.DataAccess.Repositories;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao;
+using JaTak.DataAccess.Dao.Interfaces;
 using JaTak.BusinessLogic.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -18,10 +18,10 @@ var connectionString = builder.Configuration
 builder.Services.AddSingleton(
     new SqlConnectionFactory(connectionString));
 
-// Registers repositories with scoped lifetimes.
-builder.Services.AddScoped<IOfferRepository, OfferRepository>();
-builder.Services.AddScoped<IJaTakUserRepository, JaTakUserRepository>();
-builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
+// Registers DAO with scoped lifetimes.
+builder.Services.AddScoped<IOfferDao, OfferDao>();
+builder.Services.AddScoped<IJaTakUserDao, JaTakUserDao>();
+builder.Services.AddScoped<IReservationDao, ReservationDao>();
 
 // Registers services with scoped lifetimes.
 builder.Services.AddScoped<OfferService>();

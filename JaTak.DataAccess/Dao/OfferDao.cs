@@ -1,29 +1,29 @@
 ﻿using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 using Microsoft.Data.SqlClient;
 
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
 
-namespace JaTak.DataAccess.Repositories
+namespace JaTak.DataAccess.Dao
 {
     /// <summary>
     /// Handles database operations related to offers.
     /// Retrieves offer data from the JaTakOffers table.
     /// </summary>
-    public class OfferRepository : IOfferRepository
+    public class OfferDao : IOfferDao
     {
         private readonly SqlConnectionFactory _connectionFactory;
 
         /// <summary>
-        /// Initializes a new instance of the OfferRepository class.
+        /// Initializes a new instance of the OfferDao class.
         /// </summary>
         /// <param name="connectionFactory">
         /// Factory used to create SQL database connections.
         /// </param>
-        public OfferRepository(SqlConnectionFactory connectionFactory)
+        public OfferDao(SqlConnectionFactory connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }

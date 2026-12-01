@@ -1,25 +1,25 @@
 ﻿using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories.Interfaces;
+using JaTak.DataAccess.Dao.Interfaces;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
 
-namespace JaTak.DataAccess.Repositories
+namespace JaTak.DataAccess.Dao
 {
     /// <summary>
     /// Handles database operations related to JaTak users.
     /// </summary>
-    public class JaTakUserRepository : IJaTakUserRepository
+    public class JaTakUserDao : IJaTakUserDao
     {
         private readonly SqlConnectionFactory _connectionFactory;
 
         /// <summary>
-        /// Initializes a new instance of the JaTakUserRepository class.
+        /// Initializes a new instance of the JaTakUserDao class.
         /// </summary>
-        public JaTakUserRepository(SqlConnectionFactory connectionFactory)
+        public JaTakUserDao(SqlConnectionFactory connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }
