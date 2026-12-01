@@ -1,6 +1,6 @@
 ﻿using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Models;
-using JaTak.DataAccess.Repositories;
+using JaTak.DataAccess.Dao;
 using Microsoft.Data.SqlClient;
 
 namespace JaTak.Tests
@@ -52,18 +52,18 @@ namespace JaTak.Tests
         {
             // Arrange
             var connectionFactory = new SqlConnectionFactory(ConnectionString);
-            var reservationRepository = new ReservationRepository(connectionFactory);
-            var offerRepository = new OfferRepository(connectionFactory);
+            var reservationDao = new ReservationDao(connectionFactory);
+            var offerDao = new OfferDao(connectionFactory);
 
             var reservation1 = new Reservation { UserId = 1, OfferId = _offerId, Quantity = 1, PickupCode = "TEST01" };
             var reservation2 = new Reservation { UserId = 2, OfferId = _offerId, Quantity = 1, PickupCode = "TEST02" };
 
             // Act
             int?[] results = await Task.WhenAll(
-                Task.Run(() => reservationRepository.CreateReservationAsync(reservation1)),
-                Task.Run(() => reservationRepository.CreateReservationAsync(reservation2)));
+                Task.Run(() => reservationDao.CreateReservationAsync(reservation1)),
+                Task.Run(() => reservationDao.CreateReservationAsync(reservation2)));
 
-            Offer? offer = await offerRepository.GetOfferByIdAsync(_offerId);
+            Offer? offer = await offerDao.GetOfferByIdAsync(_offerId);
 
             // Assert
             Assert.That(results.Count(result => result != null), Is.EqualTo(1));
