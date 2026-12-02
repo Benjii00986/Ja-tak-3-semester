@@ -62,6 +62,11 @@ namespace JaTak.WebApi.Controllers
                     {
                         ReservationId = reservation.ReservationId,
                         ProductName = reservation.ProductName,
+                        ImageUrl = reservation.ImageUrl,
+                        ShopName = reservation.ShopName,
+                        Quantity = reservation.Quantity,
+                        PickupStartDateTime = reservation.PickupStartDateTime,
+                        PickupEndDateTime = reservation.PickupEndDateTime,
                         IsCompleted = reservation.IsCompleted
                     })
                     .ToList();

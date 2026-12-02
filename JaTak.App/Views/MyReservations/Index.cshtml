@@ -23,17 +23,31 @@
 
     <div class="reservations-content">
 
-    <div id="active-reservations" class="reservation-list">
+        <div id="active-reservations" class="offers-grid">
 
         @foreach (var reservation in Model.Where(r => !r.IsCompleted))
             {
-                <button type="button"
-                        class="reservation-item"
-                        data-reservation-id="@reservation.ReservationId">
-                    <span class="reservation-status active"></span>
-                    <span class="reservation-name">@reservation.ProductName</span>
-                    <span class="reservation-arrow">&#9662;</span>
-                </button>
+                <div class="offer-card reservation-card"
+                     role="button"
+                     tabindex="0"
+                     data-reservation-id="@reservation.ReservationId">
+
+                    <div class="offer-image">
+                        <img src="~/images/@reservation.ImageUrl"
+                             alt="@reservation.ProductName" />
+                    </div>
+
+                    <div class="offer-information">
+                        <h3>@reservation.ProductName</h3>
+                        <div class="reservation-card-details">
+                            <span><strong>Butik:</strong> @reservation.ShopName</span>
+                            <span><strong>Antal:</strong> @reservation.Quantity stk.</span>
+                            <span><strong>Dato:</strong> @reservation.PickupStartDateTime?.ToString("dd-MM-yyyy")</span>
+                            <span><strong>Tidspunkt:</strong> @reservation.PickupStartDateTime?.ToString("HH:mm") - @reservation.PickupEndDateTime?.ToString("HH:mm")</span>
+                        </div>
+                    </div>
+
+                </div>
             }
             @if (!Model.Any(r => !r.IsCompleted))
             {
@@ -42,17 +56,31 @@
 
     </div>
 
-    <div id="completed-reservations" class="reservation-list" style="display: none;">
+        <div id="completed-reservations" class="offers-grid" style="display: none;">
 
         @foreach (var reservation in Model.Where(r => r.IsCompleted))
             {
-                <button type="button"
-                        class="reservation-item"
-                        data-reservation-id="@reservation.ReservationId">
-                    <span class="reservation-status completed"></span>
-                    <span class="reservation-name">@reservation.ProductName</span>
-                    <span class="reservation-arrow">&#9662;</span>
-                </button>
+                <div class="offer-card reservation-card"
+                     role="button"
+                     tabindex="0"
+                     data-reservation-id="@reservation.ReservationId">
+
+                    <div class="offer-image">
+                        <img src="~/images/@reservation.ImageUrl"
+                             alt="@reservation.ProductName" />
+                    </div>
+
+                    <div class="offer-information">
+                        <h3>@reservation.ProductName</h3>
+                        <div class="reservation-card-details">
+                            <span><strong>Butik:</strong> @reservation.ShopName</span>
+                            <span><strong>Antal:</strong> @reservation.Quantity stk.</span>
+                            <span><strong>Dato:</strong> @reservation.PickupStartDateTime?.ToString("dd-MM-yyyy")</span>
+                            <span><strong>Tidspunkt:</strong> @reservation.PickupStartDateTime?.ToString("HH:mm") - @reservation.PickupEndDateTime?.ToString("HH:mm")</span>
+                        </div>
+                    </div>
+
+                </div>
         }
             @if (!Model.Any(r => r.IsCompleted))
             {

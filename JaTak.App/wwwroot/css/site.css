@@ -440,40 +440,8 @@ body {
     min-height: 400px;
 }
 
-/* Reservation list */
+/* Reservation status */
 
-.reservation-list {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.reservation-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 20px;
-    border: 2px solid #222; /* Very Dark Gray */
-    border-radius: 12px;
-}
-
-button.reservation-item {
-    width: 100%;
-    background-color: #fff; /* White */
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-    button.reservation-item:hover {
-        background-color: #f5f5f5; /* Very Light Gray */
-    }
-
-.reservation-arrow {
-    margin-left: auto;
-    font-size: 18px;
-}
 
 .reservation-status {
     width: 14px;
@@ -490,10 +458,25 @@ button.reservation-item {
         background-color: #dc3545; /* Red */
     }
 
-.reservation-name {
-    font-size: 20px;
-    font-weight: 500;
+
+/* Reservation cards */
+
+.reservation-card {
+    height: 100%;
 }
+
+.reservation-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+    width: 100%;
+}
+    .reservation-card-details span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
 /* Profile dropdown */
 
@@ -537,6 +520,7 @@ button.reservation-item {
 /* Empty reservation message */
 
 .no-reservations-message {
+    grid-column: 1 / -1;
     text-align: center;
     font-size: 20px;
     color: #dc3545; /* Red */

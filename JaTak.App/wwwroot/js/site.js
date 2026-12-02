@@ -110,16 +110,16 @@ if (reservationTabs.length > 0) {
             tab.classList.add("active");
 
             document.getElementById("active-reservations").style.display =
-                index === 0 ? "flex" : "none";
+                index === 0 ? "grid" : "none";
 
             document.getElementById("completed-reservations").style.display =
-                index === 1 ? "flex" : "none";
+                index === 1 ? "grid" : "none";
         });
     });
 }
 
 // Opens the details of the selected reservation.
-document.querySelectorAll(".reservation-item").forEach(function (item) {
+document.querySelectorAll(".reservation-card").forEach(function (item) {
     item.addEventListener("click", async function () {
         const reservationId = item.dataset.reservationId;
         const modalBody = document.getElementById("reservation-details-body");
