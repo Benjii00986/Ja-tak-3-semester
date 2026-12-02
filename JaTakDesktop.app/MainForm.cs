@@ -15,6 +15,8 @@ namespace JaTak.DesktopApp
         {
             InitializeComponent();
 
+            CancelButton = null;
+
             lblShopName.Text = shopName;
         }
 

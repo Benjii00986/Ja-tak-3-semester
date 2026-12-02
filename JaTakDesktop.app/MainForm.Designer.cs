@@ -84,6 +84,7 @@
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(199, 46);
             btnLogout.TabIndex = 1;
+            btnLogout.TabStop = false;
             btnLogout.Text = "Log ud";
             btnLogout.UseVisualStyleBackColor = true;
             btnLogout.Click += btnLogout_Click;
