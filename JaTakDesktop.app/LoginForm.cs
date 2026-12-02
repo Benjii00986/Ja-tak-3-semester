@@ -9,6 +9,7 @@ namespace JaTakDesktop.app
             InitializeComponent();
             textEmail.TextChanged += ClearLoginError;
             textPassword.TextChanged += ClearLoginError;
+            AcceptButton = btnLogin;
         }
 
         private const string TestEmail = "butik@test.dk";
