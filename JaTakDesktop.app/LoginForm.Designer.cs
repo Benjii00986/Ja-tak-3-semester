@@ -53,7 +53,7 @@
             pnlLogin.Controls.Add(lblEmail);
             pnlLogin.Controls.Add(lblDescription);
             pnlLogin.Controls.Add(lblTitle);
-            pnlLogin.Location = new Point(308, 62);
+            pnlLogin.Location = new Point(321, 121);
             pnlLogin.Name = "pnlLogin";
             pnlLogin.Size = new Size(620, 560);
             pnlLogin.TabIndex = 0;
@@ -61,7 +61,7 @@
             // textPassword
             // 
             textPassword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textPassword.Location = new Point(96, 321);
+            textPassword.Location = new Point(79, 321);
             textPassword.Name = "textPassword";
             textPassword.Size = new Size(460, 34);
             textPassword.TabIndex = 8;
@@ -98,7 +98,7 @@
             // 
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPassword.Location = new Point(96, 285);
+            lblPassword.Location = new Point(79, 295);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(121, 23);
             lblPassword.TabIndex = 4;
@@ -107,7 +107,7 @@
             // textEmail
             // 
             textEmail.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textEmail.Location = new Point(98, 236);
+            textEmail.Location = new Point(79, 236);
             textEmail.Name = "textEmail";
             textEmail.Size = new Size(460, 34);
             textEmail.TabIndex = 3;
@@ -116,7 +116,7 @@
             // 
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEmail.Location = new Point(96, 200);
+            lblEmail.Location = new Point(79, 210);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(61, 23);
             lblEmail.TabIndex = 2;
@@ -127,7 +127,7 @@
             lblDescription.AutoSize = true;
             lblDescription.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDescription.ForeColor = Color.Gray;
-            lblDescription.Location = new Point(112, 162);
+            lblDescription.Location = new Point(106, 162);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(407, 23);
             lblDescription.TabIndex = 1;
@@ -137,7 +137,7 @@
             // lblTitle
             // 
             lblTitle.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(208, 78);
+            lblTitle.Location = new Point(210, 78);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(198, 66);
             lblTitle.TabIndex = 0;
