@@ -2,6 +2,7 @@ using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Dao;
 using JaTak.DataAccess.Dao.Interfaces;
 using JaTak.BusinessLogic.Services;
+using JaTak.BusinessLogic.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -24,9 +25,9 @@ builder.Services.AddScoped<IJaTakUserDao, JaTakUserDao>();
 builder.Services.AddScoped<IReservationDao, ReservationDao>();
 
 // Registers services with scoped lifetimes.
-builder.Services.AddScoped<OfferService>();
-builder.Services.AddScoped<JaTakUserService>();
-builder.Services.AddScoped<ReservationService>();
+builder.Services.AddScoped<IOfferService, OfferService>();
+builder.Services.AddScoped<IJaTakUserService, JaTakUserService>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
 
 // Registers services for API documentation and Swagger.
 builder.Services.AddEndpointsApiExplorer();

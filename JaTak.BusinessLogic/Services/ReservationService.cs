@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using JaTak.DataAccess.Models;
 using JaTak.DataAccess.Dao.Interfaces;
+using JaTak.BusinessLogic.Services.Interfaces;
 
 namespace JaTak.BusinessLogic.Services
 {
@@ -8,7 +9,7 @@ namespace JaTak.BusinessLogic.Services
     /// Handles the business logic related to reservations.
     /// Validates reservation requests and coordinates user, offer and reservation data.
     /// </summary>
-    public class ReservationService
+    public class ReservationService : IReservationService
     {
         private readonly IReservationDao _reservationDao;
         private readonly IOfferDao _offerDao;

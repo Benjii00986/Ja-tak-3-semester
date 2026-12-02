@@ -1,5 +1,7 @@
-﻿using JaTak.DataAccess.Models;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Dao.Interfaces;
+using JaTak.DataAccess.Models;
+using JaTak.BusinessLogic.Services.Interfaces;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -10,7 +12,7 @@ namespace JaTak.BusinessLogic.Services
     /// Provides business logic for retrieving offers.
     /// Acts as an intermediary between the application and the OfferDao.
     /// </summary>
-    public class OfferService
+    public class OfferService : IOfferService
     {
         private readonly IOfferDao _offerDao;
 
@@ -47,6 +49,16 @@ namespace JaTak.BusinessLogic.Services
         {
             return await
             _offerDao.GetOfferByIdAsync(offerId);
+        }
+
+        /// <summary>
+        /// Retrieves all offers belonging to a specific shop owner.
+        /// </summary>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>A list of offers belonging to the specified shop owner.</returns>
+        public async Task<List<Offer>> GetOffersByShopOwnerIdAsync(int shopOwnerId)
+        {
+            return await _offerDao.GetOffersByShopOwnerIdAsync(shopOwnerId);
         }
     }
 }

@@ -10,5 +10,7 @@ namespace JaTak.DataAccess.Dao.Interfaces
         Task<List<Offer>> GetActiveOffersAsync();
 
         Task<Offer?> GetOfferByIdAsync(int offerId);
+
+        Task<List<Offer>> GetOffersByShopOwnerIdAsync(int shopOwnerId);
     }
 }

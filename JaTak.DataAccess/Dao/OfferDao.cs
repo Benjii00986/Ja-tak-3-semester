@@ -200,5 +200,61 @@ namespace JaTak.DataAccess.Dao
 
             return foundOffer;
         }
+
+        /// <summary>
+        /// Retrieves all offers belonging to a specific shop owner.
+        /// </summary>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>A list of offers belonging to the specified shop owner.</returns>
+        public async Task<List<Offer>> GetOffersByShopOwnerIdAsync(int shopOwnerId)
+        {
+            List<Offer> offers = new List<Offer>();
+
+            using SqlConnection connection = _connectionFactory.CreateConnection();
+
+            await connection.OpenAsync();
+
+            string query = """
+                SELECT OfferId, ProductName, Description,
+                ImageUrl, ShopName, Price, IsActive,
+                PickupPoint, PickupStartDateTime, PickupEndDateTime,
+                OriginalPrice, Quantity, QuantityLeft
+                FROM dbo.JaTakOffers
+                WHERE ShopOwnerId = @ShopOwnerId
+                ORDER BY OfferId
+                """;
+
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ShopOwnerId", shopOwnerId);
+
+            using SqlDataReader reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                Offer offer = new Offer
+                {
+                    OfferId = reader.GetInt32(reader.GetOrdinal("OfferId")),
+                    ProductName = reader["ProductName"].ToString()!,
+                    Description = reader["Description"].ToString()!,
+                    ImageUrl = reader["ImageUrl"].ToString()!,
+                    ShopName = reader["ShopName"].ToString()!,
+                    Price = reader.GetDecimal(reader.GetOrdinal("Price")),
+                    IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                    PickupPoint = reader["PickupPoint"].ToString()!,
+                    PickupStartDateTime = reader.IsDBNull(reader.GetOrdinal("PickupStartDateTime"))
+                        ? null : reader.GetDateTime(reader.GetOrdinal("PickupStartDateTime")),
+                    PickupEndDateTime = reader.IsDBNull(reader.GetOrdinal("PickupEndDateTime"))
+                        ? null : reader.GetDateTime(reader.GetOrdinal("PickupEndDateTime")),
+                    OriginalPrice = reader.GetDecimal(reader.GetOrdinal("OriginalPrice")),
+                    Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
+                    QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft"))
+                };
+
+                offers.Add(offer);
+            }
+
+            return offers;
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿using JaTakDesktop.app;
+﻿using JaTak.DesktopApp.Services;
+using JaTak.WebApi.DTOs;
+using JaTakDesktop.app;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,26 +8,22 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp
 {
     public partial class MainForm : Form
     {
+        private readonly OfferApiService _offerApiService = new OfferApiService();
         public MainForm(string shopName)
         {
             InitializeComponent();
 
-            OfferCard offerCard = new OfferCard
-            {
-                Size = new Size(260, 300),
-                Margin = new Padding(10)
-            };
-
-            flpOffers.Controls.Add(offerCard);
-
             CancelButton = null;
 
             lblShopName.Text = shopName;
+
+            Shown += async (sender, e) => await LoadOffersAsync();
         }
 
         private void lblLoggedInAs_Click(object sender, EventArgs e)
@@ -47,34 +45,40 @@ namespace JaTak.DesktopApp
             loginForm.Show();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        /// <summary>
+        /// Retrieves the shop owner's offers from the API
+        /// and displays them as OfferCard controls.
+        /// </summary>
+        private async Task LoadOffersAsync()
         {
+            try
+            {
+                List<OfferDto> offers =
+                    await _offerApiService.GetOffersByShopOwnerIdAsync(1);
 
-        }
+                flpOffers.Controls.Clear();
 
-        private void pnlHeader_Paint(object sender, PaintEventArgs e)
-        {
+                foreach (OfferDto offer in offers)
+                {
+                    OfferCard card = new OfferCard
+                    {
+                        Size = new Size(260, 300),
+                        Margin = new Padding(10)
+                    };
 
-        }
+                    card.SetOffer(offer);
 
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click_2(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblPrice_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void offerCard1_Load(object sender, EventArgs e)
-        {
-
+                    flpOffers.Controls.Add(card);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Kunne ikke hente tilbud: {ex.Message}",
+                    "Fejl",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }

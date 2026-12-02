@@ -82,7 +82,6 @@
             lblLoggedInAs.Size = new Size(133, 23);
             lblLoggedInAs.TabIndex = 2;
             lblLoggedInAs.Text = "Logget ind som:";
-            lblLoggedInAs.Click += lblLoggedInAs_Click;
             // 
             // btnLogout
             // 
@@ -97,7 +96,6 @@
             btnLogout.TabStop = false;
             btnLogout.Text = "Log ud";
             btnLogout.UseVisualStyleBackColor = true;
-            btnLogout.Click += btnLogout_Click;
             // 
             // lblMenu
             // 
@@ -130,7 +128,6 @@
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(932, 80);
             pnlHeader.TabIndex = 0;
-            pnlHeader.Paint += pnlHeader_Paint;
             // 
             // btnCreateOffer
             // 
@@ -157,7 +154,6 @@
             lblPageTitle.Size = new Size(224, 50);
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "\tMine tilbud";
-            lblPageTitle.Click += label1_Click;
             // 
             // flpOffers
             // 
@@ -179,7 +175,6 @@
             offerCard1.Name = "offerCard1";
             offerCard1.Size = new Size(260, 300);
             offerCard1.TabIndex = 0;
-            offerCard1.Load += offerCard1_Load;
             // 
             // offerCard2
             // 

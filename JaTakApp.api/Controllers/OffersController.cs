@@ -1,6 +1,7 @@
 ﻿using JaTak.BusinessLogic.Services;
 using JaTak.WebApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
+using JaTak.BusinessLogic.Services.Interfaces;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -16,7 +17,7 @@ namespace JaTak.WebApi.Controllers
     [Route("api/[controller]")]
     public class OffersController : ControllerBase
     {
-        private readonly OfferService _offerService;
+        private readonly IOfferService _offerService;
 
         /// <summary>
         /// Initializes a new instance of the OffersController class.
@@ -24,7 +25,7 @@ namespace JaTak.WebApi.Controllers
         /// <param name="offerService">
         /// Service responsible for retrieving offer data.
         /// </param>
-        public OffersController(OfferService offerService)
+        public OffersController(IOfferService offerService)
         {
             _offerService = offerService;
         }
@@ -95,6 +96,37 @@ namespace JaTak.WebApi.Controllers
             };
 
             return Ok(offerDto);
+        }
+
+        /// <summary>
+        /// Retrieves all offers belonging to a specific shop owner.
+        /// </summary>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>
+        /// HTTP 200 OK with a list of the shop owner's offers.
+        /// </returns>
+        [HttpGet("shop-owner/{shopOwnerId}")]
+        public async Task<ActionResult<List<OfferDto>>> GetOffersByShopOwnerId(int shopOwnerId)
+        {
+            var offers = await _offerService.GetOffersByShopOwnerIdAsync(shopOwnerId);
+
+            var offerDtos = offers.Select(offer => new OfferDto
+            {
+                OfferId = offer.OfferId,
+                ProductName = offer.ProductName,
+                Description = offer.Description,
+                ImageUrl = offer.ImageUrl,
+                ShopName = offer.ShopName,
+                Price = offer.Price,
+                PickupPoint = offer.PickupPoint,
+                PickupStartDateTime = offer.PickupStartDateTime,
+                PickupEndDateTime = offer.PickupEndDateTime,
+                OriginalPrice = offer.OriginalPrice,
+                Quantity = offer.Quantity,
+                QuantityLeft = offer.QuantityLeft
+            }).ToList();
+
+            return Ok(offerDtos);
         }
 
     }

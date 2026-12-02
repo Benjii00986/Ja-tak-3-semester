@@ -1,0 +1,13 @@
+﻿using JaTak.DataAccess.Models;
+
+namespace JaTak.BusinessLogic.Services.Interfaces
+{
+    public interface IOfferService
+    {
+        Task<List<Offer>> GetActiveOffersAsync();
+
+        Task<Offer?> GetOfferByIdAsync(int offerId);
+
+        Task<List<Offer>> GetOffersByShopOwnerIdAsync(int shopOwnerId);
+    }
+}

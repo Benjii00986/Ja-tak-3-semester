@@ -1,0 +1,33 @@
+﻿using System.Net.Http;
+using System.Net.Http.Json;
+using JaTak.WebApi.DTOs;
+
+namespace JaTak.DesktopApp.Services
+{
+    /// <summary>
+    /// Handles API requests related to shop owner offers.
+    /// </summary>
+    public class OfferApiService
+    {
+        private readonly HttpClient _httpClient;
+
+        public OfferApiService()
+        {
+            _httpClient = new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:7217/")
+            };
+        }
+
+        /// <summary>
+        /// Retrieves all offers belonging to a specific shop owner.
+        /// </summary>
+        public async Task<List<OfferDto>> GetOffersByShopOwnerIdAsync(int shopOwnerId)
+        {
+            var offers = await _httpClient.GetFromJsonAsync<List<OfferDto>>(
+                $"api/Offers/shop-owner/{shopOwnerId}");
+
+            return offers ?? new List<OfferDto>();
+        }
+    }
+}
