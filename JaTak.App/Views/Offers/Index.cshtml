@@ -54,10 +54,13 @@
 
                     </div>
 
-                    <div class="offer-stock @offer.StockColorClass">
-                        <span class="stock-dot"></span>
-                        <span>@offer.StockText</span>
-                    </div>
+                    @if (!string.IsNullOrWhiteSpace(offer.StockText))
+                    {
+                        <div class="offer-stock @offer.StockColorClass">
+                            <span class="stock-dot"></span>
+                            <span>@offer.StockText</span>
+                        </div>
+                    }
 
                 </div>
 

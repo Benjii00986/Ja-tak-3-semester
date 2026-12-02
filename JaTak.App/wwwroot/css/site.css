@@ -569,21 +569,8 @@ button.reservation-item {
     display: inline-block;
     margin-right: 6px;
 }
-    /* Green: 50–100% remaining */
-    .offer-stock.stock-green {
-        color: #146C43; /* Dark Green */
-        background-color: #D1E7DD; /* Light Green */
-        border-color: #A3CFBB; /* Soft Green */
-    }
 
-    /* Orange: 25–49% remaining */
-    .offer-stock.stock-orange {
-        color: #B75D0B; /* Dark Orange */
-        background-color: #FFF0D9; /* Light Orange */
-        border-color: #F3D3A5; /* Soft Orange */
-    }
-
-    /* Red: 0–24% remaining */
+    /* Red: Low stock or sold out */
     .offer-stock.stock-red {
         color: #A51F2D; /* Dark Red */
         background-color: #F8D7DA; /* Light Red */
@@ -591,7 +578,6 @@ button.reservation-item {
     }
 
 /* Remaining stock badge */
-
 .offer-stock {
     display: inline-flex;
     align-items: center;
@@ -611,7 +597,6 @@ button.reservation-item {
 }
 
 /* Stock indicator dot */
-
 .stock-dot {
     width: 10px;
     height: 10px;

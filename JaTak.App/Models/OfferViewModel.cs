@@ -66,7 +66,7 @@
         public int QuantityLeft { get; set; }
 
         /// <summary>
-        /// Gets the CSS class used to indicate the remaining stock level.
+        /// Gets the CSS class used to indicate the remaining stock level in color.
         /// </summary>
         public string StockColorClass
         {
@@ -81,17 +81,12 @@
                     ? (double)QuantityLeft / Quantity
                     : 0;
 
-                if (ratio < 0.25)
+                if (QuantityLeft <= 5)
                 {
                     return "stock-red";
                 }
 
-                if (ratio < 0.50)
-                {
-                    return "stock-orange";
-                }
-
-                return "stock-green";
+                return string.Empty;
             }
         }
 
@@ -109,10 +104,10 @@
 
                 if (StockColorClass == "stock-red")
                 {
-                    return $"KUN {QuantityLeft} TILBAGE!";
+                    return $"KUN FÅ TILBAGE!";
                 }
 
-                return $"{QuantityLeft} TILBAGE";
+                return string.Empty;
             }
         }
     }
