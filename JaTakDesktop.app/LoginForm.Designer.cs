@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             pnlLogin = new Panel();
+            lblLoginError = new Label();
             textPassword = new TextBox();
-            lblTestCredentials = new Label();
             btnLogin = new Button();
             lblPassword = new Label();
             textEmail = new TextBox();
@@ -45,8 +45,8 @@
             pnlLogin.Anchor = AnchorStyles.None;
             pnlLogin.BackColor = Color.White;
             pnlLogin.BorderStyle = BorderStyle.FixedSingle;
+            pnlLogin.Controls.Add(lblLoginError);
             pnlLogin.Controls.Add(textPassword);
-            pnlLogin.Controls.Add(lblTestCredentials);
             pnlLogin.Controls.Add(btnLogin);
             pnlLogin.Controls.Add(lblPassword);
             pnlLogin.Controls.Add(textEmail);
@@ -58,26 +58,27 @@
             pnlLogin.Size = new Size(620, 560);
             pnlLogin.TabIndex = 0;
             // 
+            // lblLoginError
+            // 
+            lblLoginError.AutoSize = true;
+            lblLoginError.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            lblLoginError.ForeColor = Color.Red;
+            lblLoginError.Location = new Point(79, 172);
+            lblLoginError.Name = "lblLoginError";
+            lblLoginError.Size = new Size(313, 23);
+            lblLoginError.TabIndex = 9;
+            lblLoginError.Text = "⚠ Forkert e-mail eller adgangskode!";
+            lblLoginError.TextAlign = ContentAlignment.MiddleCenter;
+            lblLoginError.Visible = false;
+            // 
             // textPassword
             // 
             textPassword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textPassword.Location = new Point(79, 321);
+            textPassword.Location = new Point(79, 330);
             textPassword.Name = "textPassword";
             textPassword.Size = new Size(460, 34);
-            textPassword.TabIndex = 8;
+            textPassword.TabIndex = 1;
             textPassword.UseSystemPasswordChar = true;
-            // 
-            // lblTestCredentials
-            // 
-            lblTestCredentials.AutoSize = true;
-            lblTestCredentials.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTestCredentials.ForeColor = Color.Gray;
-            lblTestCredentials.Location = new Point(154, 477);
-            lblTestCredentials.Name = "lblTestCredentials";
-            lblTestCredentials.Size = new Size(331, 23);
-            lblTestCredentials.TabIndex = 7;
-            lblTestCredentials.Text = "(tjekkes mod foruddefinerede testbrugere)";
-            lblTestCredentials.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnLogin
             // 
@@ -87,18 +88,19 @@
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogin.ForeColor = Color.White;
-            btnLogin.Location = new Point(208, 393);
+            btnLogin.Location = new Point(210, 416);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(220, 60);
-            btnLogin.TabIndex = 6;
+            btnLogin.TabIndex = 2;
             btnLogin.Text = "Log ind";
             btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
             // 
             // lblPassword
             // 
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPassword.Location = new Point(79, 295);
+            lblPassword.Location = new Point(79, 304);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(121, 23);
             lblPassword.TabIndex = 4;
@@ -110,7 +112,7 @@
             textEmail.Location = new Point(79, 236);
             textEmail.Name = "textEmail";
             textEmail.Size = new Size(460, 34);
-            textEmail.TabIndex = 3;
+            textEmail.TabIndex = 0;
             // 
             // lblEmail
             // 
@@ -127,7 +129,7 @@
             lblDescription.AutoSize = true;
             lblDescription.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDescription.ForeColor = Color.Gray;
-            lblDescription.Location = new Point(106, 162);
+            lblDescription.Location = new Point(106, 131);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(407, 23);
             lblDescription.TabIndex = 1;
@@ -137,7 +139,7 @@
             // lblTitle
             // 
             lblTitle.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(210, 78);
+            lblTitle.Location = new Point(210, 53);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(198, 66);
             lblTitle.TabIndex = 0;
@@ -168,7 +170,7 @@
         private TextBox textEmail;
         private Label lblEmail;
         private Button btnLogin;
-        private Label lblTestCredentials;
         private TextBox textPassword;
+        private Label lblLoginError;
     }
 }

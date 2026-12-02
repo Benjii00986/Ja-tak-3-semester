@@ -44,13 +44,15 @@
             pnlSidebar.Controls.Add(lblLoggedInAs);
             pnlSidebar.Controls.Add(btnLogout);
             pnlSidebar.Controls.Add(lblMenu);
+            pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(250, 693);
+            pnlSidebar.Size = new Size(250, 703);
             pnlSidebar.TabIndex = 0;
             // 
             // lblShopName
             // 
+            lblShopName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblShopName.AutoSize = true;
             lblShopName.BackColor = Color.White;
             lblShopName.ForeColor = Color.Gray;
@@ -61,6 +63,7 @@
             // 
             // lblLoggedInAs
             // 
+            lblLoggedInAs.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblLoggedInAs.AutoSize = true;
             lblLoggedInAs.BackColor = Color.White;
             lblLoggedInAs.ForeColor = Color.Gray;
@@ -73,6 +76,7 @@
             // 
             // btnLogout
             // 
+            btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnLogout.FlatAppearance.BorderColor = Color.Black;
             btnLogout.FlatAppearance.BorderSize = 2;
             btnLogout.FlatStyle = FlatStyle.Flat;
@@ -82,9 +86,11 @@
             btnLogout.TabIndex = 1;
             btnLogout.Text = "Log ud";
             btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // lblMenu
             // 
+            lblMenu.Anchor = AnchorStyles.Top;
             lblMenu.AutoSize = true;
             lblMenu.BackColor = Color.White;
             lblMenu.ForeColor = Color.Gray;
@@ -96,27 +102,25 @@
             // 
             // pnlContent
             // 
-            pnlContent.Dock = DockStyle.Right;
+            pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(250, 0);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(855, 693);
+            pnlContent.Size = new Size(932, 703);
             pnlContent.TabIndex = 1;
-            pnlContent.Paint += pnlContent_Paint;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1105, 693);
+            ClientSize = new Size(1182, 703);
             Controls.Add(pnlContent);
             Controls.Add(pnlSidebar);
             Font = new Font("Segoe UI", 10F);
-            MinimumSize = new Size(1123, 740);
+            MinimumSize = new Size(900, 600);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "JaTak Butik";
-            WindowState = FormWindowState.Maximized;
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
             ResumeLayout(false);
