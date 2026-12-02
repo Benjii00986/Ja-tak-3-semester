@@ -34,7 +34,17 @@
             btnLogout = new Button();
             lblMenu = new Label();
             pnlContent = new Panel();
+            pnlHeader = new Panel();
+            btnCreateOffer = new Button();
+            lblPageTitle = new Label();
+            flpOffers = new FlowLayoutPanel();
+            offerCard1 = new OfferCard();
+            offerCard2 = new OfferCard();
+            offerCard3 = new OfferCard();
             pnlSidebar.SuspendLayout();
+            pnlContent.SuspendLayout();
+            pnlHeader.SuspendLayout();
+            flpOffers.SuspendLayout();
             SuspendLayout();
             // 
             // pnlSidebar
@@ -56,7 +66,7 @@
             lblShopName.AutoSize = true;
             lblShopName.BackColor = Color.White;
             lblShopName.ForeColor = Color.Gray;
-            lblShopName.Location = new Point(25, 570);
+            lblShopName.Location = new Point(25, 588);
             lblShopName.Name = "lblShopName";
             lblShopName.Size = new Size(0, 23);
             lblShopName.TabIndex = 3;
@@ -67,7 +77,7 @@
             lblLoggedInAs.AutoSize = true;
             lblLoggedInAs.BackColor = Color.White;
             lblLoggedInAs.ForeColor = Color.Gray;
-            lblLoggedInAs.Location = new Point(25, 525);
+            lblLoggedInAs.Location = new Point(25, 541);
             lblLoggedInAs.Name = "lblLoggedInAs";
             lblLoggedInAs.Size = new Size(133, 23);
             lblLoggedInAs.TabIndex = 2;
@@ -80,7 +90,7 @@
             btnLogout.FlatAppearance.BorderColor = Color.Black;
             btnLogout.FlatAppearance.BorderSize = 2;
             btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.Location = new Point(25, 622);
+            btnLogout.Location = new Point(25, 634);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(199, 46);
             btnLogout.TabIndex = 1;
@@ -103,11 +113,89 @@
             // 
             // pnlContent
             // 
+            pnlContent.Controls.Add(pnlHeader);
+            pnlContent.Controls.Add(flpOffers);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(250, 0);
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(932, 703);
             pnlContent.TabIndex = 1;
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.Controls.Add(btnCreateOffer);
+            pnlHeader.Controls.Add(lblPageTitle);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(932, 80);
+            pnlHeader.TabIndex = 0;
+            pnlHeader.Paint += pnlHeader_Paint;
+            // 
+            // btnCreateOffer
+            // 
+            btnCreateOffer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCreateOffer.BackColor = Color.FromArgb(1, 90, 62);
+            btnCreateOffer.FlatAppearance.BorderColor = Color.Black;
+            btnCreateOffer.FlatAppearance.BorderSize = 2;
+            btnCreateOffer.FlatStyle = FlatStyle.Flat;
+            btnCreateOffer.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCreateOffer.ForeColor = Color.White;
+            btnCreateOffer.Location = new Point(772, 9);
+            btnCreateOffer.Name = "btnCreateOffer";
+            btnCreateOffer.Size = new Size(151, 60);
+            btnCreateOffer.TabIndex = 1;
+            btnCreateOffer.Text = "Opret tilbud";
+            btnCreateOffer.UseVisualStyleBackColor = false;
+            // 
+            // lblPageTitle
+            // 
+            lblPageTitle.AutoSize = true;
+            lblPageTitle.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPageTitle.Location = new Point(3, 12);
+            lblPageTitle.Name = "lblPageTitle";
+            lblPageTitle.Size = new Size(224, 50);
+            lblPageTitle.TabIndex = 0;
+            lblPageTitle.Text = "\tMine tilbud";
+            lblPageTitle.Click += label1_Click;
+            // 
+            // flpOffers
+            // 
+            flpOffers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            flpOffers.AutoScroll = true;
+            flpOffers.BackColor = Color.White;
+            flpOffers.Controls.Add(offerCard1);
+            flpOffers.Controls.Add(offerCard2);
+            flpOffers.Controls.Add(offerCard3);
+            flpOffers.Location = new Point(0, 80);
+            flpOffers.Name = "flpOffers";
+            flpOffers.Size = new Size(932, 623);
+            flpOffers.TabIndex = 2;
+            // 
+            // offerCard1
+            // 
+            offerCard1.Location = new Point(10, 10);
+            offerCard1.Margin = new Padding(10);
+            offerCard1.Name = "offerCard1";
+            offerCard1.Size = new Size(260, 300);
+            offerCard1.TabIndex = 0;
+            offerCard1.Load += offerCard1_Load;
+            // 
+            // offerCard2
+            // 
+            offerCard2.Location = new Point(290, 10);
+            offerCard2.Margin = new Padding(10);
+            offerCard2.Name = "offerCard2";
+            offerCard2.Size = new Size(260, 300);
+            offerCard2.TabIndex = 1;
+            // 
+            // offerCard3
+            // 
+            offerCard3.Location = new Point(570, 10);
+            offerCard3.Margin = new Padding(10);
+            offerCard3.Name = "offerCard3";
+            offerCard3.Size = new Size(260, 300);
+            offerCard3.TabIndex = 2;
             // 
             // MainForm
             // 
@@ -124,6 +212,10 @@
             Text = "JaTak Butik";
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
+            pnlContent.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            flpOffers.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -135,5 +227,12 @@
         private Button btnLogout;
         private Label lblShopName;
         private Label lblLoggedInAs;
+        private FlowLayoutPanel flpOffers;
+        private Button btnCreateOffer;
+        private Label lblPageTitle;
+        private Panel pnlHeader;
+        private OfferCard offerCard1;
+        private OfferCard offerCard2;
+        private OfferCard offerCard3;
     }
 }

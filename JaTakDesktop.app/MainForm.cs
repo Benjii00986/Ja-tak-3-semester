@@ -15,6 +15,14 @@ namespace JaTak.DesktopApp
         {
             InitializeComponent();
 
+            OfferCard offerCard = new OfferCard
+            {
+                Size = new Size(260, 300),
+                Margin = new Padding(10)
+            };
+
+            flpOffers.Controls.Add(offerCard);
+
             CancelButton = null;
 
             lblShopName.Text = shopName;
@@ -37,6 +45,36 @@ namespace JaTak.DesktopApp
             loginForm.FormClosed += (s, args) => Close();
 
             loginForm.Show();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click_2(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblPrice_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void offerCard1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
