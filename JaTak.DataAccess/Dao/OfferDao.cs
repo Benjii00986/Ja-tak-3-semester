@@ -256,5 +256,63 @@ namespace JaTak.DataAccess.Dao
 
             return offers;
         }
+
+        /// <summary>
+        /// Retrieves a specific offer that belongs to a specific shop owner.
+        /// Used by the desktop app so a shop owner can only see their own offers.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>The offer if found and owned by the shop owner; otherwise, null.</returns>
+        public async Task<Offer?> GetOfferByIdAndShopOwnerIdAsync(int offerId, int shopOwnerId)
+        {
+            Offer? foundOffer = null;
+
+            using SqlConnection connection = _connectionFactory.CreateConnection();
+
+            await connection.OpenAsync();
+
+            string query = """
+                SELECT OfferId, ProductName, Description,
+                ImageUrl, ShopName, ShopAddress, Price, IsActive,
+                PickupPoint, PickupStartDateTime, PickupEndDateTime,
+                OriginalPrice, Quantity, QuantityLeft
+                FROM dbo.JaTakOffers
+                WHERE OfferId = @OfferId AND ShopOwnerId = @ShopOwnerId
+                """;
+
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@OfferId", offerId);
+            command.Parameters.AddWithValue("@ShopOwnerId", shopOwnerId);
+
+            using SqlDataReader reader = await command.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                foundOffer = new Offer
+                {
+                    OfferId = reader.GetInt32(reader.GetOrdinal("OfferId")),
+                    ProductName = reader["ProductName"].ToString()!,
+                    Description = reader["Description"].ToString()!,
+                    ImageUrl = reader["ImageUrl"].ToString()!,
+                    ShopName = reader["ShopName"].ToString()!,
+                    ShopAddress = reader.IsDBNull(reader.GetOrdinal("ShopAddress"))
+                        ? null : reader.GetString(reader.GetOrdinal("ShopAddress")),
+                    Price = reader.GetDecimal(reader.GetOrdinal("Price")),
+                    IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                    PickupPoint = reader["PickupPoint"].ToString()!,
+                    PickupStartDateTime = reader.IsDBNull(reader.GetOrdinal("PickupStartDateTime"))
+                        ? null : reader.GetDateTime(reader.GetOrdinal("PickupStartDateTime")),
+                    PickupEndDateTime = reader.IsDBNull(reader.GetOrdinal("PickupEndDateTime"))
+                        ? null : reader.GetDateTime(reader.GetOrdinal("PickupEndDateTime")),
+                    OriginalPrice = reader.GetDecimal(reader.GetOrdinal("OriginalPrice")),
+                    Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
+                    QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft"))
+                };
+            }
+
+            return foundOffer;
+        }
     }
 }
