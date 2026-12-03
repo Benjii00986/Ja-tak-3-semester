@@ -102,6 +102,9 @@ if (app.Environment.IsDevelopment())
 // Redirects HTTP requests to HTTPS.
 app.UseHttpsRedirection();
 
+// Serves static files such as product images from the wwwroot folder.
+app.UseStaticFiles();
+
 // Validates incoming authentication tokens.
 app.UseAuthentication();
 

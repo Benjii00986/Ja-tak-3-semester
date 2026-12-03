@@ -20,6 +20,8 @@ namespace JaTak.WebApi.Controllers
     {
         private readonly IOfferService _offerService;
 
+        private readonly IWebHostEnvironment _environment;
+
         private const int TestShopOwnerId = 1;
 
         /// <summary>
@@ -28,9 +30,10 @@ namespace JaTak.WebApi.Controllers
         /// <param name="offerService">
         /// Service responsible for retrieving offer data.
         /// </param>
-        public OffersController(IOfferService offerService)
+        public OffersController(IOfferService offerService, IWebHostEnvironment environment)
         {
             _offerService = offerService;
+            _environment = environment;
         }
 
         /// <summary>
@@ -168,6 +171,39 @@ namespace JaTak.WebApi.Controllers
             {
                 return BadRequest(new { message = ex.Message });
             }
+
+        }
+
+        /// <summary>
+        /// Uploads a product image and saves it in the API's images folder.
+        /// </summary>
+        /// <param name="image">The image file sent from the desktop app.</param>
+        /// <returns>
+        /// HTTP 201 Created with the saved file name,
+        /// or HTTP 400 Bad Request if the file is missing or not an image.
+        /// </returns>
+        [HttpPost("image")]
+        public async Task<IActionResult> UploadImage(IFormFile image)
+        {
+            if (image == null || image.Length == 0)
+            {
+                return BadRequest(new { message = "Der er ikke valgt et billede." });
+            }
+
+            string extension = Path.GetExtension(image.FileName).ToLower();
+
+            if (extension != ".jpg" && extension != ".jpeg" && extension != ".png")
+            {
+                return BadRequest(new { message = "Billedet skal være en .jpg- eller .png-fil." });
+            }
+
+            string fileName = Guid.NewGuid() + extension;
+            string filePath = Path.Combine(_environment.WebRootPath, "images", fileName);
+
+            using FileStream stream = new FileStream(filePath, FileMode.Create);
+            await image.CopyToAsync(stream);
+
+            return StatusCode(StatusCodes.Status201Created, new ImageUploadDto { FileName = fileName });
         }
 
     }

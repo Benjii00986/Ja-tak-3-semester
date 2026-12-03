@@ -11,7 +11,7 @@ namespace JaTak.DesktopApp
 
         private readonly string _shopName;
 
-        private string _imageFileName = string.Empty;
+        private string _imageFilePath = string.Empty;
 
         public CreateOfferForm(string shopName)
         {
@@ -38,7 +38,7 @@ namespace JaTak.DesktopApp
             if (ofdProductImage.ShowDialog() == DialogResult.OK)
             {
                 picProductImage.ImageLocation = ofdProductImage.FileName;
-                _imageFileName = Path.GetFileName(ofdProductImage.FileName);
+                _imageFilePath = ofdProductImage.FileName;
             }
         }
 
@@ -53,7 +53,7 @@ namespace JaTak.DesktopApp
             {
                 ProductName = txtProductName.Text.Trim(),
                 Description = txtDescription.Text.Trim(),
-                ImageUrl = _imageFileName,
+                ImageUrl = string.Empty,
                 ShopName = _shopName,
                 OriginalPrice = decimal.Parse(txtOriginalPrice.Text),
                 Price = decimal.Parse(txtOfferPrice.Text),
@@ -65,6 +65,24 @@ namespace JaTak.DesktopApp
 
             try
             {
+                if (_imageFilePath != string.Empty)
+                {
+                    string? uploadedFileName = await _offerApiService.UploadImageAsync(_imageFilePath);
+
+                    if (uploadedFileName == null)
+                    {
+                        MessageBox.Show(
+                            "Billedet kunne ikke uploades. Prøv et andet billede.",
+                            "Fejl",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+
+                        return;
+                    }
+
+                    offer.ImageUrl = uploadedFileName;
+                }
+
                 bool offerCreated = await _offerApiService.CreateOfferAsync(offer);
 
                 if (offerCreated)
