@@ -29,5 +29,11 @@ namespace JaTak.DesktopApp.Services
 
             return offers ?? new List<OfferDto>();
         }
+        public async Task<bool> CreateOfferAsync(CreateOfferDto offer)
+        {
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/Offers", offer);
+
+            return response.IsSuccessStatusCode;
+        }
     }
 }

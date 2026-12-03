@@ -102,6 +102,11 @@ namespace JaTak.DesktopApp
 
         private void btnCreateOffer_Click(object sender, EventArgs e)
         {
+            CreateOfferForm createOfferForm = new CreateOfferForm(lblShopName.Text);
+
+            createOfferForm.FormClosed += async (s, args) => await LoadOffersAsync();
+
+            createOfferForm.Show();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)

@@ -2,6 +2,7 @@
 using JaTak.WebApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using JaTak.BusinessLogic.Services.Interfaces;
+using JaTak.DataAccess.Models;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -18,6 +19,8 @@ namespace JaTak.WebApi.Controllers
     public class OffersController : ControllerBase
     {
         private readonly IOfferService _offerService;
+
+        private const int TestShopOwnerId = 1;
 
         /// <summary>
         /// Initializes a new instance of the OffersController class.
@@ -127,6 +130,44 @@ namespace JaTak.WebApi.Controllers
             }).ToList();
 
             return Ok(offerDtos);
+        }
+
+        /// <summary>
+        /// Creates a new offer as a draft for the test shop owner.
+        /// </summary>
+        /// <param name="createOfferDto">The offer data sent from the desktop app.</param>
+        /// <returns>
+        /// HTTP 201 Created with the ID of the new offer,
+        /// or HTTP 400 Bad Request if the offer contains invalid values.
+        /// </returns>
+        [HttpPost]
+        public async Task<IActionResult> CreateOffer(CreateOfferDto createOfferDto)
+        {
+            var offer = new Offer
+            {
+                ProductName = createOfferDto.ProductName,
+                Description = createOfferDto.Description,
+                ImageUrl = createOfferDto.ImageUrl,
+                ShopName = createOfferDto.ShopName,
+                Price = createOfferDto.Price,
+                OriginalPrice = createOfferDto.OriginalPrice,
+                PickupPoint = createOfferDto.PickupPoint,
+                Quantity = createOfferDto.Quantity,
+                PickupStartDateTime = createOfferDto.PickupStartDateTime,
+                PickupEndDateTime = createOfferDto.PickupEndDateTime,
+                ShopOwnerId = TestShopOwnerId
+            };
+
+            try
+            {
+                int newOfferId = await _offerService.CreateOfferAsync(offer);
+
+                return StatusCode(StatusCodes.Status201Created, new { offerId = newOfferId });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
     }
