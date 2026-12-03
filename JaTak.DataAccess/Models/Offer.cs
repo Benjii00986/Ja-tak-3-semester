@@ -36,5 +36,7 @@ namespace JaTak.DataAccess.Models
         public int Quantity { get; set; }
 
         public int QuantityLeft { get; set; }
+
+        public int ShopOwnerId { get; set; }
     }
 }

@@ -257,6 +257,52 @@ namespace JaTak.DataAccess.Dao
             return offers;
         }
 
+
+        /// <summary>
+        /// Inserts a new offer into the database as a draft.
+        /// </summary>
+        /// <param name="offer">The offer to insert.</param>
+        /// <returns>The ID of the newly created offer.</returns>
+        public async Task<int> CreateOfferAsync(Offer offer)
+        {
+            using SqlConnection connection =
+                _connectionFactory.CreateConnection();
+
+            string query = """
+                INSERT INTO JaTakOffers
+                (ProductName, Description, ImageUrl, ShopName, Price,
+                IsActive, PickupPoint, PickupStartDateTime, PickupEndDateTime,
+                OriginalPrice, Quantity, QuantityLeft, ShopOwnerId)
+                OUTPUT INSERTED.OfferId
+                VALUES
+                (@ProductName, @Description, @ImageUrl, @ShopName, @Price,
+                0, @PickupPoint, @PickupStartDateTime, @PickupEndDateTime,
+                @OriginalPrice, @Quantity, @Quantity, @ShopOwnerId)
+                """;
+
+            using SqlCommand command =
+                new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ProductName", offer.ProductName);
+            command.Parameters.AddWithValue("@Description", offer.Description);
+            command.Parameters.AddWithValue("@ImageUrl", offer.ImageUrl);
+            command.Parameters.AddWithValue("@ShopName", offer.ShopName);
+            command.Parameters.AddWithValue("@Price", offer.Price);
+            command.Parameters.AddWithValue("@PickupPoint", offer.PickupPoint);
+            command.Parameters.AddWithValue("@PickupStartDateTime", offer.PickupStartDateTime);
+            command.Parameters.AddWithValue("@PickupEndDateTime", offer.PickupEndDateTime);
+            command.Parameters.AddWithValue("@OriginalPrice", offer.OriginalPrice);
+            command.Parameters.AddWithValue("@Quantity", offer.Quantity);
+            command.Parameters.AddWithValue("@ShopOwnerId", offer.ShopOwnerId);
+
+            await connection.OpenAsync();
+
+            int newOfferId = Convert.ToInt32(
+                await command.ExecuteScalarAsync());
+
+            return newOfferId;
+        }
+
         /// <summary>
         /// Retrieves a specific offer that belongs to a specific shop owner.
         /// Used by the desktop app so a shop owner can only see their own offers.

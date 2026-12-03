@@ -9,5 +9,7 @@ namespace JaTak.BusinessLogic.Services.Interfaces
         Task<Offer?> GetOfferByIdAsync(int offerId);
 
         Task<List<Offer>> GetOffersByShopOwnerIdAsync(int shopOwnerId);
+
+        Task<int> CreateOfferAsync(Offer offer);
     }
 }

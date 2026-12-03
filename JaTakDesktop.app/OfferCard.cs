@@ -33,16 +33,13 @@ namespace JaTak.DesktopApp
         /// <param name="imageUrl">The filename of the product image.</param>
         private void LoadOfferImage(string imageUrl)
         {
-            string imagePath = Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                "Images",
-                imageUrl);
-
-            if (File.Exists(imagePath))
+            if (string.IsNullOrWhiteSpace(imageUrl))
             {
-                picProduct.ImageLocation = imagePath;
-                picProduct.SizeMode = PictureBoxSizeMode.Zoom;
+                return;
             }
+
+            picProduct.ImageLocation = $"https://localhost:7217/images/{imageUrl}";
+            picProduct.SizeMode = PictureBoxSizeMode.Zoom;
         }
     }
 }

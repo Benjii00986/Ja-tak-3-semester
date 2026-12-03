@@ -3,21 +3,26 @@ using JaTak.WebApi.DTOs;
 using JaTakDesktop.app;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp
 {
     public partial class MainForm : Form
     {
         private readonly OfferApiService _offerApiService = new OfferApiService();
+
         public MainForm(string shopName)
         {
             InitializeComponent();
+
+            btnMyOffers.TabStop = false;
+            btnLogout.TabStop = false;
+            btnCreateOffer.TabStop = false;
+            btnCreateNewOffer.TabStop = false;
+
+            pnlEmptyState.Visible = false;
 
             CancelButton = null;
 
@@ -28,7 +33,6 @@ namespace JaTak.DesktopApp
 
         private void lblLoggedInAs_Click(object sender, EventArgs e)
         {
-
         }
 
         /// <summary>
@@ -58,6 +62,9 @@ namespace JaTak.DesktopApp
 
                 flpOffers.Controls.Clear();
 
+                pnlEmptyState.Visible = offers.Count == 0;
+                flpOffers.Visible = offers.Count > 0;
+
                 foreach (OfferDto offer in offers)
                 {
                     OfferCard card = new OfferCard
@@ -79,6 +86,42 @@ namespace JaTak.DesktopApp
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+
+        private void btnMyOffers_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void lblNoOffers_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnCreateOffer_Click(object sender, EventArgs e)
+        {
+            CreateOfferForm createOfferForm = new CreateOfferForm(lblShopName.Text);
+
+            createOfferForm.FormClosed += async (s, args) => await LoadOffersAsync();
+
+            createOfferForm.Show();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void flpOffers_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void offerCard1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

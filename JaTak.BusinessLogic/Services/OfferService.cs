@@ -60,5 +60,64 @@ namespace JaTak.BusinessLogic.Services
         {
             return await _offerDao.GetOffersByShopOwnerIdAsync(shopOwnerId);
         }
+
+        /// <summary>
+        /// Validates a new offer and saves it as a draft.
+        /// </summary>
+        /// <param name="offer">The offer to create.</param>
+        /// <returns>The ID of the newly created offer.</returns>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the offer contains missing or invalid values.
+        /// </exception>
+        public async Task<int> CreateOfferAsync(Offer offer)
+        {
+            if (string.IsNullOrWhiteSpace(offer.ProductName))
+            {
+                throw new ArgumentException("Produktnavn skal udfyldes.");
+            }
+
+            if (string.IsNullOrWhiteSpace(offer.PickupPoint))
+            {
+                throw new ArgumentException("Afhentningssted skal udfyldes.");
+            }
+
+            if (offer.OriginalPrice <= 0 || offer.Price <= 0)
+            {
+                throw new ArgumentException("Priserne skal være større end 0.");
+            }
+
+            if (offer.Price >= offer.OriginalPrice)
+            {
+                throw new ArgumentException("Tilbudsprisen skal være lavere end normalprisen.");
+            }
+
+            if (offer.Quantity <= 0)
+            {
+                throw new ArgumentException("Antal skal være mindst 1.");
+            }
+
+            if (offer.PickupStartDateTime == null || offer.PickupEndDateTime == null)
+            {
+                throw new ArgumentException("Afhentningstidspunkt skal udfyldes.");
+            }
+
+            if (offer.PickupEndDateTime <= offer.PickupStartDateTime)
+            {
+                throw new ArgumentException("Sluttidspunktet skal være efter starttidspunktet.");
+            }
+
+            // Description and image are optional, so empty values are saved as empty text.
+            if (offer.Description == null)
+            {
+                offer.Description = string.Empty;
+            }
+
+            if (offer.ImageUrl == null)
+            {
+                offer.ImageUrl = string.Empty;
+            }
+
+            return await _offerDao.CreateOfferAsync(offer);
+        }
     }
 }

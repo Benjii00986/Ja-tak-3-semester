@@ -29,5 +29,30 @@ namespace JaTak.DesktopApp.Services
 
             return offers ?? new List<OfferDto>();
         }
+        public async Task<bool> CreateOfferAsync(CreateOfferDto offer)
+        {
+            HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/Offers", offer);
+
+            return response.IsSuccessStatusCode;
+        }
+
+        public async Task<string?> UploadImageAsync(string filePath)
+        {
+            using MultipartFormDataContent content = new MultipartFormDataContent();
+            using FileStream fileStream = File.OpenRead(filePath);
+
+            content.Add(new StreamContent(fileStream), "image", Path.GetFileName(filePath));
+
+            HttpResponseMessage response = await _httpClient.PostAsync("api/Offers/image", content);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            ImageUploadDto? result = await response.Content.ReadFromJsonAsync<ImageUploadDto>();
+
+            return result?.FileName;
+        }
     }
 }
