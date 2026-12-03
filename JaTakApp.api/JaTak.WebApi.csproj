@@ -18,4 +18,11 @@
     <ProjectReference Include="..\JaTak.DataAccess\JaTak.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="wwwroot\images\faxe-kondi-booster.jpg" />
+    <None Include="wwwroot\images\ost.jpg" />
+    <None Include="wwwroot\images\pepsi-max.jpg" />
+    <None Include="wwwroot\images\smor.jpg" />
+  </ItemGroup>
+
 </Project>
