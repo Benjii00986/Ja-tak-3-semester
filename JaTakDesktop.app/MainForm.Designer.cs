@@ -134,6 +134,7 @@
             btnLogout.TabStop = false;
             btnLogout.Text = "Log ud";
             btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
             // 
             // pnlContent
             // 
