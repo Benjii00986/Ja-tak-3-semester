@@ -48,10 +48,10 @@ namespace JaTak.DesktopApp.Forms
 
                     card.OfferClicked += (s, e) =>
                     {
-                        using ViewOfferDetails detailsForm =
-                            new ViewOfferDetails(card.CurrentOffer);
+                        MainForm mainForm = (MainForm)Application.OpenForms["MainForm"];
 
-                        detailsForm.ShowDialog(this);
+                        mainForm.ShowContent(
+                            new ViewOfferDetails(card.CurrentOffer));
                     };
 
                     flpOffers.Controls.Add(card);
@@ -67,13 +67,10 @@ namespace JaTak.DesktopApp.Forms
             }
         }
 
-        private async void btnCreateOffer_Click(object sender, EventArgs e)
+        private void btnCreateOffer_Click(object sender, EventArgs e)
         {
-            using CreateOfferForm createOfferForm = new CreateOfferForm(_shopName);
-
-            createOfferForm.ShowDialog(this);
-
-            await LoadOffersAsync();
+            MainForm mainForm = (MainForm)Application.OpenForms["MainForm"];
+            mainForm.ShowContent(new CreateOfferForm(_shopName));
         }
     }
 }

@@ -25,7 +25,7 @@ namespace JaTak.DesktopApp
         /// <summary>
         /// Displays a form inside the main content panel.
         /// </summary>
-        private void ShowContent(Form form)
+        public void ShowContent(Form form)
         {
             pnlContent.Controls.Clear();
 
