@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Linq;
 
 namespace JaTak.DesktopApp.Forms
 {
@@ -17,11 +18,26 @@ namespace JaTak.DesktopApp.Forms
         {
             InitializeComponent();
 
+            flpOffers.Resize += (s, e) => ResizeOfferCards();
+
             _shopName = shopName;
 
             btnCreateNewOffer.TabStop = false;
 
             Shown += async (sender, e) => await LoadOffersAsync();
+        }
+        private void ResizeOfferCards()
+        {
+            int availableWidth = flpOffers.ClientSize.Width;
+            int cardWidth = 260;
+            int spacing = 20;
+
+            int cardsPerRow = Math.Max(1, availableWidth / (cardWidth + spacing));
+
+            foreach (OfferCard card in flpOffers.Controls.OfType<OfferCard>())
+            {
+                card.Width = cardWidth;
+            }
         }
 
         private async Task LoadOffersAsync()
@@ -55,6 +71,8 @@ namespace JaTak.DesktopApp.Forms
                     };
 
                     flpOffers.Controls.Add(card);
+
+                    ResizeOfferCards();
                 }
             }
             catch (Exception ex)
@@ -65,12 +83,6 @@ namespace JaTak.DesktopApp.Forms
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
-        }
-
-        private void btnCreateOffer_Click(object sender, EventArgs e)
-        {
-            MainForm mainForm = (MainForm)Application.OpenForms["MainForm"];
-            mainForm.ShowContent(new CreateOfferForm(_shopName));
         }
     }
 }
