@@ -46,6 +46,14 @@ namespace JaTak.DesktopApp.Forms
 
                     card.SetOffer(offer);
 
+                    card.OfferClicked += (s, e) =>
+                    {
+                        using ViewOfferDetails detailsForm =
+                            new ViewOfferDetails(card.CurrentOffer);
+
+                        detailsForm.ShowDialog(this);
+                    };
+
                     flpOffers.Controls.Add(card);
                 }
             }
@@ -59,15 +67,13 @@ namespace JaTak.DesktopApp.Forms
             }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private async void btnCreateOffer_Click(object sender, EventArgs e)
         {
+            using CreateOfferForm createOfferForm = new CreateOfferForm(_shopName);
 
-        }
+            createOfferForm.ShowDialog(this);
 
-        private void btnCreateOffer_Click(object sender, EventArgs e)
-        {
-            CreateOfferForm createOfferForm = new CreateOfferForm(_shopName);
-            createOfferForm.ShowDialog();
+            await LoadOffersAsync();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using JaTak.WebApi.DTOs;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +11,7 @@ namespace JaTak.DesktopApp
 {
     public partial class ViewOfferDetails : Form
     {
-        public ViewOfferDetails()
+        public ViewOfferDetails(OfferDto offer)
         {
             InitializeComponent();
         }

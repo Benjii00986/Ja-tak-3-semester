@@ -151,7 +151,6 @@
             lblEmptyTitle.TabIndex = 2;
             lblEmptyTitle.Text = "Du har ikke oprettet nogen tilbud endnu.";
             lblEmptyTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblEmptyTitle.Click += label1_Click;
             // 
             // btnCreateNewOffer
             // 
