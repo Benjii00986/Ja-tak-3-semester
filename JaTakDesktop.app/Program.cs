@@ -1,3 +1,5 @@
+using JaTak.DesktopApp.Forms;
+
 namespace JaTakDesktop.app
 {
     internal static class Program
