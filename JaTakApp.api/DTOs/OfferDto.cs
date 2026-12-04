@@ -69,5 +69,15 @@ namespace JaTak.WebApi.DTOs
         /// Gets or sets the remaining quantity available.
         /// </summary>
         public int QuantityLeft { get; set; }
+
+        /// <summary>
+        /// Gets or sets the address of the shop.
+        /// </summary>
+        public string? ShopAddress { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether the offer is published (true) or a draft (false).
+        /// </summary>
+        public bool IsActive { get; set; }
     }
 }

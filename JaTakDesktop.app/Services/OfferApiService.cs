@@ -29,6 +29,28 @@ namespace JaTak.DesktopApp.Services
 
             return offers ?? new List<OfferDto>();
         }
+
+        /// <summary>
+        /// Retrieves a specific offer belonging to a specific shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>The offer if found; otherwise, null.</returns>
+        public async Task<OfferDto?> GetShopOwnerOfferByIdAsync(int offerId, int shopOwnerId)
+        {
+            HttpResponseMessage response = await _httpClient.GetAsync(
+                $"api/Offers/shop-owner/{shopOwnerId}/{offerId}");
+
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                return null;
+            }
+
+            response.EnsureSuccessStatusCode();
+
+            return await response.Content.ReadFromJsonAsync<OfferDto>();
+        }
+
         public async Task<bool> CreateOfferAsync(CreateOfferDto offer)
         {
             HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/Offers", offer);

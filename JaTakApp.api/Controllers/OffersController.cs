@@ -136,6 +136,46 @@ namespace JaTak.WebApi.Controllers
         }
 
         /// <summary>
+        /// Retrieves a specific offer that belongs to a specific shop owner.
+        /// </summary>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <param name="offerId">The ID of the offer.</param>
+        /// <returns>
+        /// HTTP 200 OK with the offer details if found and owned by the shop owner;
+        /// otherwise, HTTP 404 Not Found.
+        /// </returns>
+        [HttpGet("shop-owner/{shopOwnerId}/{offerId}")]
+        public async Task<ActionResult<OfferDto>> GetShopOwnerOfferById(int shopOwnerId, int offerId)
+        {
+            var offer = await _offerService.GetShopOwnerOfferByIdAsync(offerId, shopOwnerId);
+
+            if (offer == null)
+            {
+                return NotFound();
+            }
+
+            var offerDto = new OfferDto
+            {
+                OfferId = offer.OfferId,
+                ProductName = offer.ProductName,
+                Description = offer.Description,
+                ImageUrl = offer.ImageUrl,
+                ShopName = offer.ShopName,
+                ShopAddress = offer.ShopAddress,
+                Price = offer.Price,
+                PickupPoint = offer.PickupPoint,
+                PickupStartDateTime = offer.PickupStartDateTime,
+                PickupEndDateTime = offer.PickupEndDateTime,
+                OriginalPrice = offer.OriginalPrice,
+                Quantity = offer.Quantity,
+                QuantityLeft = offer.QuantityLeft,
+                IsActive = offer.IsActive
+            };
+
+            return Ok(offerDto);
+        }
+
+        /// <summary>
         /// Creates a new offer as a draft for the test shop owner.
         /// </summary>
         /// <param name="createOfferDto">The offer data sent from the desktop app.</param>
