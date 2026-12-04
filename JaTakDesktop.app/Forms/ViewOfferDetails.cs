@@ -61,7 +61,7 @@ namespace JaTak.DesktopApp
             }
 
             lblPrice.Text = $"Pris: {_offer.Price:0.00} kr. - Original pris: {_offer.OriginalPrice:0.00} kr.";
-            lblQuantity.Text = $"Antal tilbage: {_offer.QuantityLeft} - Start Antal: {_offer.Quantity}";
+            lblQuantity.Text = $"Antal tilbage: {_offer.QuantityLeft} - Antal i alt: {_offer.Quantity}";
 
             LoadOfferImage(_offer.ImageUrl);
         }
