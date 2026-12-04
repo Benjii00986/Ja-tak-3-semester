@@ -30,7 +30,7 @@
         {
             btnEdit = new Button();
             btnPublish = new Button();
-            picProduct = new PictureBox();
+            picProductImage = new PictureBox();
             lblTilbageTilMineTilbud = new Label();
             lblProductName = new Label();
             lblLocation = new Label();
@@ -41,7 +41,7 @@
             lblQuantity = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
             panel1 = new Panel();
-            ((System.ComponentModel.ISupportInitialize)picProduct).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picProductImage).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -64,15 +64,15 @@
             btnPublish.Text = "Publicer tilbud";
             btnPublish.UseVisualStyleBackColor = false;
             // 
-            // picProduct
+            // picProductImage
             // 
-            picProduct.Location = new Point(40, 103);
-            picProduct.Margin = new Padding(3, 2, 3, 2);
-            picProduct.Name = "picProduct";
-            picProduct.Size = new Size(376, 388);
-            picProduct.SizeMode = PictureBoxSizeMode.Zoom;
-            picProduct.TabIndex = 3;
-            picProduct.TabStop = false;
+            picProductImage.Location = new Point(40, 103);
+            picProductImage.Margin = new Padding(3, 2, 3, 2);
+            picProductImage.Name = "picProductImage";
+            picProductImage.Size = new Size(376, 388);
+            picProductImage.SizeMode = PictureBoxSizeMode.Zoom;
+            picProductImage.TabIndex = 3;
+            picProductImage.TabStop = false;
             // 
             // lblTilbageTilMineTilbud
             // 
@@ -158,7 +158,7 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(picProduct);
+            panel1.Controls.Add(picProductImage);
             panel1.Controls.Add(lblQuantity);
             panel1.Controls.Add(lblPrice);
             panel1.Controls.Add(lblTilbageTilMineTilbud);
@@ -185,7 +185,7 @@
             Controls.Add(flowLayoutPanel1);
             Name = "ViewOfferDetails";
             Text = "ViewOfferDetails";
-            ((System.ComponentModel.ISupportInitialize)picProduct).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picProductImage).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -194,7 +194,7 @@
         #endregion
         private Button btnEdit;
         private Button btnPublish;
-        private PictureBox picProduct;
+        private PictureBox picProductImage;
         private Label lblTilbageTilMineTilbud;
         private Label lblProductName;
         private Label lblLocation;
