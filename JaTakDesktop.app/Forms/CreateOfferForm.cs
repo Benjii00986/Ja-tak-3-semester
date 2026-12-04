@@ -1,15 +1,19 @@
 ﻿using JaTak.DesktopApp.Services;
 using JaTak.WebApi.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Net.Http;
+using System.Windows.Forms;
 
 namespace JaTak.DesktopApp
 {
     public partial class CreateOfferForm : Form
     {
-        private readonly List<Control> _invalidControls = new List<Control>();
-
         private readonly OfferApiService _offerApiService = new OfferApiService();
-
         private readonly string _shopName;
+        private readonly List<Control> _invalidControls = new List<Control>();
 
         private string _imageFilePath = string.Empty;
 
@@ -17,9 +21,20 @@ namespace JaTak.DesktopApp
         {
             InitializeComponent();
 
+            if (string.IsNullOrWhiteSpace(shopName))
+                throw new ArgumentException("ShopName cannot be empty.", nameof(shopName));
+
             _shopName = shopName;
 
-            Paint += CreateOfferForm_Paint;
+            txtProductName.TextChanged += ClearValidationHighlight;
+            txtDescription.TextChanged += ClearValidationHighlight;
+            txtOriginalPrice.TextChanged += ClearValidationHighlight;
+            txtOfferPrice.TextChanged += ClearValidationHighlight;
+            txtPickupPoint.TextChanged += ClearValidationHighlight;
+            txtQuantity.TextChanged += ClearValidationHighlight;
+
+            dtpPickupStart.ValueChanged += ClearValidationHighlight;
+            dtpPickupEnd.ValueChanged += ClearValidationHighlight;
         }
 
         private void CreateOfferForm_Load(object sender, EventArgs e)
@@ -35,19 +50,26 @@ namespace JaTak.DesktopApp
 
         private void btnChooseImage_Click(object sender, EventArgs e)
         {
-            if (ofdProductImage.ShowDialog() == DialogResult.OK)
-            {
-                picProductImage.ImageLocation = ofdProductImage.FileName;
-                _imageFilePath = ofdProductImage.FileName;
-            }
+            if (ofdProductImage.ShowDialog() != DialogResult.OK)
+                return;
+
+            _imageFilePath = ofdProductImage.FileName;
+
+            picProductImage.ImageLocation = _imageFilePath;
+
+            lblImageName.Text = Path.GetFileName(_imageFilePath);
+            lblImageName.Visible = true;
+
+            lblImageError.Text = string.Empty;
+            lblImageError.Visible = false;
+
+            picProductImage.BackColor = Color.White;
         }
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!ValidateForm())
-            {
                 return;
-            }
 
             CreateOfferDto offer = new CreateOfferDto
             {
@@ -65,9 +87,10 @@ namespace JaTak.DesktopApp
 
             try
             {
-                if (_imageFilePath != string.Empty)
+                if (!string.IsNullOrEmpty(_imageFilePath))
                 {
-                    string? uploadedFileName = await _offerApiService.UploadImageAsync(_imageFilePath);
+                    string uploadedFileName =
+                        await _offerApiService.UploadImageAsync(_imageFilePath);
 
                     if (uploadedFileName == null)
                     {
@@ -83,7 +106,8 @@ namespace JaTak.DesktopApp
                     offer.ImageUrl = uploadedFileName;
                 }
 
-                bool offerCreated = await _offerApiService.CreateOfferAsync(offer);
+                bool offerCreated =
+                    await _offerApiService.CreateOfferAsync(offer);
 
                 if (offerCreated)
                 {
@@ -116,94 +140,160 @@ namespace JaTak.DesktopApp
 
         private bool ValidateForm()
         {
-            List<string> errors = new List<string>();
-
             _invalidControls.Clear();
+
+            ResetErrorLabels();
+            ResetControlColors();
+
+            bool valid = true;
 
             if (string.IsNullOrWhiteSpace(txtProductName.Text))
             {
-                errors.Add("Produktnavn skal udfyldes.");
-                _invalidControls.Add(txtProductName);
+                SetError(lblProductNameError, "Produktnavn skal udfyldes.");
+                MarkInvalid(txtProductName);
+                valid = false;
             }
 
-            bool originalPriceIsValid = decimal.TryParse(txtOriginalPrice.Text, out decimal originalPrice);
-
-            if (!originalPriceIsValid || originalPrice <= 0)
+            if (string.IsNullOrWhiteSpace(txtDescription.Text))
             {
-                errors.Add("Normalpris skal være et tal større end 0.");
-                _invalidControls.Add(txtOriginalPrice);
+                SetError(lblDescriptionError, "Beskrivelse skal udfyldes.");
+                MarkInvalid(txtDescription);
+                valid = false;
             }
 
-            bool offerPriceIsValid = decimal.TryParse(txtOfferPrice.Text, out decimal offerPrice);
+            bool originalPriceValid =
+                decimal.TryParse(txtOriginalPrice.Text, out decimal originalPrice)
+                && originalPrice > 0;
 
-            if (!offerPriceIsValid || offerPrice <= 0)
+            bool offerPriceValid =
+                decimal.TryParse(txtOfferPrice.Text, out decimal offerPrice)
+                && offerPrice > 0;
+
+            if (!originalPriceValid)
             {
-                errors.Add("Tilbudspris skal være et tal større end 0.");
-                _invalidControls.Add(txtOfferPrice);
+                SetError(
+                    lblOriginalPriceError,
+                    "Normalpris skal være et tal større end 0.");
+
+                MarkInvalid(txtOriginalPrice);
+                valid = false;
             }
-            else if (originalPriceIsValid && offerPrice >= originalPrice)
+
+            if (!offerPriceValid)
             {
-                errors.Add("Tilbudsprisen skal være lavere end normalprisen.");
-                _invalidControls.Add(txtOfferPrice);
+                SetError(
+                    lblDiscountedPriceError,
+                    "Tilbudspris skal være et tal større end 0.");
+
+                MarkInvalid(txtOfferPrice);
+                valid = false;
+            }
+            else if (originalPriceValid && offerPrice >= originalPrice)
+            {
+                SetError(
+                    lblDiscountedPriceError,
+                    "Tilbudsprisen skal være lavere end normalprisen.");
+
+                MarkInvalid(txtOfferPrice);
+                valid = false;
             }
 
             if (string.IsNullOrWhiteSpace(txtPickupPoint.Text))
             {
-                errors.Add("Afhentningssted skal udfyldes.");
-                _invalidControls.Add(txtPickupPoint);
+                SetError(
+                    lblPickupPointError,
+                    "Afhentningssted skal udfyldes.");
+
+                MarkInvalid(txtPickupPoint);
+                valid = false;
             }
 
-            bool quantityIsValid = int.TryParse(txtQuantity.Text, out int quantity);
-
-            if (!quantityIsValid || quantity <= 0)
+            if (!int.TryParse(txtQuantity.Text, out int quantity) || quantity <= 0)
             {
-                errors.Add("Antal skal være et helt tal på mindst 1.");
-                _invalidControls.Add(txtQuantity);
+                SetError(
+                    lblQuantityError,
+                    "Antal skal være et helt tal på mindst 1.");
+
+                MarkInvalid(txtQuantity);
+                valid = false;
             }
 
             if (dtpPickupEnd.Value <= dtpPickupStart.Value)
             {
-                errors.Add("Afhentning slut skal være efter afhentning start.");
-                _invalidControls.Add(dtpPickupEnd);
+                SetError(
+                    lblPickupTimeError,
+                    "Afhentning slut skal være efter afhentning start.");
+
+                MarkInvalid(dtpPickupEnd);
+                valid = false;
             }
 
-            lblValidationErrors.Text = string.Join(Environment.NewLine, errors);
-
-            Invalidate();
-
-            return errors.Count == 0;
-        }
-
-        private void CreateOfferForm_Paint(object? sender, PaintEventArgs e)
-        {
-            using Pen redPen = new Pen(Color.Red, 2);
-
-            foreach (Control control in _invalidControls)
+            if (string.IsNullOrWhiteSpace(_imageFilePath))
             {
-                Rectangle outline = new Rectangle(
-                    control.Left - 2, control.Top - 2,
-                    control.Width + 3, control.Height + 3);
+                SetError(
+                    lblImageError,
+                    "Produktbillede skal vælges.");
 
-                e.Graphics.DrawRectangle(redPen, outline);
+                MarkInvalid(picProductImage);
+                valid = false;
+            }
+
+            return valid;
+        }
+
+        private void SetError(Label label, string message)
+        {
+            label.Text = message;
+            label.Visible = !string.IsNullOrWhiteSpace(message);
+        }
+
+        private void ResetErrorLabels()
+        {
+            Label[] labels =
+            {
+                lblProductNameError,
+                lblDescriptionError,
+                lblOriginalPriceError,
+                lblDiscountedPriceError,
+                lblPickupPointError,
+                lblQuantityError,
+                lblPickupTimeError,
+                lblImageError
+            };
+
+            foreach (Label label in labels)
+            {
+                label.Text = string.Empty;
+                label.Visible = false;
             }
         }
 
-        private void lblProductName_Click(object sender, EventArgs e)
+        private void MarkInvalid(Control control)
         {
+            if (!_invalidControls.Contains(control))
+                _invalidControls.Add(control);
 
+            control.BackColor = Color.MistyRose;
         }
 
-        private void lblPickupStart_Click(object sender, EventArgs e)
+        private void ResetControlColors()
         {
+            txtProductName.BackColor = Color.White;
+            txtDescription.BackColor = Color.White;
+            txtOriginalPrice.BackColor = Color.White;
+            txtOfferPrice.BackColor = Color.White;
+            txtPickupPoint.BackColor = Color.White;
+            txtQuantity.BackColor = Color.White;
+            picProductImage.BackColor = Color.White;
+        }
 
+        private void ClearValidationHighlight(object sender, EventArgs e)
+        {
+            if (sender is Control control)
+                control.BackColor = Color.White;
         }
 
         private void lblPickupEnd_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblProductImage_Click(object sender, EventArgs e)
         {
 
         }

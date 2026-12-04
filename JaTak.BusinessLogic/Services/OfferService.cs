@@ -71,6 +71,11 @@ namespace JaTak.BusinessLogic.Services
         /// </exception>
         public async Task<int> CreateOfferAsync(Offer offer)
         {
+            if (string.IsNullOrWhiteSpace(offer.ShopName))
+            {
+                throw new ArgumentException("ShopName is required.");
+            }
+
             if (string.IsNullOrWhiteSpace(offer.ProductName))
             {
                 throw new ArgumentException("Produktnavn skal udfyldes.");

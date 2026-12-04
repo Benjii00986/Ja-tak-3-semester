@@ -12,6 +12,8 @@ namespace JaTak.DesktopApp
         {
             InitializeComponent();
 
+            _shopName = shopName;
+
             lblShopName.Text = shopName;
 
             btnMyOffers.TabStop = false;
@@ -19,7 +21,7 @@ namespace JaTak.DesktopApp
 
             CancelButton = null;
 
-            Shown += (sender, e) => ShowContent(new MyOffersForm(shopName));
+            Shown += (sender, e) => ShowContent(new MyOffersForm(_shopName));
         }
 
         /// <summary>
