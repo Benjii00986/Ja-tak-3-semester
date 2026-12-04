@@ -1,6 +1,6 @@
-﻿using JaTak.DataAccess.Models;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Dao.Interfaces;
-using JaTak.BusinessLogic.Services.Interfaces;
+using JaTak.DataAccess.Models;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026

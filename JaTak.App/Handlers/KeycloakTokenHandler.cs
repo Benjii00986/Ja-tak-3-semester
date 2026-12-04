@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Authentication;
 using System.Net.Http.Headers;
+using Microsoft.AspNetCore.Authentication;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026

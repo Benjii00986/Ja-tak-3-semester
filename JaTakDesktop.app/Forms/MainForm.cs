@@ -1,7 +1,5 @@
 ﻿using JaTak.DesktopApp.Forms;
 using JaTakDesktop.app;
-using System;
-using System.Windows.Forms;
 
 namespace JaTak.DesktopApp
 {

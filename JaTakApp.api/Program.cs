@@ -1,8 +1,8 @@
+using JaTak.BusinessLogic.Services;
+using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Dao;
 using JaTak.DataAccess.Dao.Interfaces;
-using JaTak.BusinessLogic.Services;
-using JaTak.BusinessLogic.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 

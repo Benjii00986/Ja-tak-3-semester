@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
-using JaTak.DataAccess.Models;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Dao.Interfaces;
-using JaTak.BusinessLogic.Services.Interfaces;
+using JaTak.DataAccess.Models;
 
 namespace JaTak.BusinessLogic.Services
 {

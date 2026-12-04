@@ -1,6 +1,6 @@
 ﻿using JaTak.DataAccess.Connections;
-using JaTak.DataAccess.Models;
 using JaTak.DataAccess.Dao.Interfaces;
+using JaTak.DataAccess.Models;
 using Microsoft.Data.SqlClient;
 
 
@@ -302,7 +302,7 @@ namespace JaTak.DataAccess.Dao
 
             return newOfferId;
         }
-        
+
         /// <summary>
         /// Retrieves a specific offer that belongs to a specific shop owner.
         /// Used by the desktop app so a shop owner can only see their own offers.

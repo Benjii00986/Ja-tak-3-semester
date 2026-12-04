@@ -1,8 +1,7 @@
-﻿using JaTak.BusinessLogic.Services;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
+using JaTak.DataAccess.Models;
 using JaTak.WebApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
-using JaTak.BusinessLogic.Services.Interfaces;
-using JaTak.DataAccess.Models;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026

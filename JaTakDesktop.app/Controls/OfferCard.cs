@@ -1,6 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-using JaTak.WebApi.DTOs;
+﻿using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp
 {

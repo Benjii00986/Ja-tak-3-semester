@@ -1,5 +1,4 @@
-﻿using JaTak.DataAccess.Models;
-using JaTak.DesktopApp.Forms;
+﻿using JaTak.DesktopApp.Forms;
 using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp

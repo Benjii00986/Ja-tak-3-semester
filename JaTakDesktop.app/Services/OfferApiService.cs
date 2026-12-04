@@ -1,6 +1,5 @@
-﻿using System.Net.Http;
+﻿using JaTak.WebApi.DTOs;
 using System.Net.Http.Json;
-using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp.Services
 {

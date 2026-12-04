@@ -1,11 +1,5 @@
 ﻿using JaTak.DesktopApp.Services;
 using JaTak.WebApi.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Linq;
 
 namespace JaTak.DesktopApp.Forms
 {
