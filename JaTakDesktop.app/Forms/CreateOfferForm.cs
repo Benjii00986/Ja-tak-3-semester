@@ -187,5 +187,25 @@ namespace JaTak.DesktopApp
                 e.Graphics.DrawRectangle(redPen, outline);
             }
         }
+
+        private void lblProductName_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblPickupStart_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblPickupEnd_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblProductImage_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
