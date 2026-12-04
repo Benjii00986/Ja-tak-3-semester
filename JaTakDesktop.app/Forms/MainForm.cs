@@ -45,6 +45,14 @@ namespace JaTak.DesktopApp
             ShowContent(new MyOffersForm(_shopName));
         }
 
+        // <summary>
+        /// Opens the Create Offer view.
+        /// </summary>
+        private void btnCreateOffer_Click(object sender, EventArgs e)
+        {
+            ShowContent(new CreateOfferForm(_shopName));
+        }
+
         /// <summary>
         /// Logs out and returns to the login form.
         /// </summary>

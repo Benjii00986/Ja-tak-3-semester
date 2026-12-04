@@ -36,12 +36,14 @@
             btnLogout = new Button();
             pnlContent = new Panel();
             sqlCommandBuilder1 = new Microsoft.Data.SqlClient.SqlCommandBuilder();
+            btnCreateOffer = new Button();
             pnlSidebar.SuspendLayout();
             SuspendLayout();
             // 
             // pnlSidebar
             // 
             pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
+            pnlSidebar.Controls.Add(btnCreateOffer);
             pnlSidebar.Controls.Add(lblShopName);
             pnlSidebar.Controls.Add(lblLoggedInAs);
             pnlSidebar.Controls.Add(lblMenu);
@@ -97,7 +99,7 @@
             btnMyOffers.FlatStyle = FlatStyle.Flat;
             btnMyOffers.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnMyOffers.ForeColor = Color.White;
-            btnMyOffers.Location = new Point(25, 62);
+            btnMyOffers.Location = new Point(25, 70);
             btnMyOffers.Name = "btnMyOffers";
             btnMyOffers.Size = new Size(199, 46);
             btnMyOffers.TabIndex = 2;
@@ -128,6 +130,24 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(932, 703);
             pnlContent.TabIndex = 1;
+            // 
+            // btnCreateOffer
+            // 
+            btnCreateOffer.AutoSize = true;
+            btnCreateOffer.BackColor = Color.FromArgb(1, 90, 62);
+            btnCreateOffer.FlatAppearance.BorderColor = Color.Black;
+            btnCreateOffer.FlatAppearance.BorderSize = 2;
+            btnCreateOffer.FlatStyle = FlatStyle.Flat;
+            btnCreateOffer.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCreateOffer.ForeColor = Color.White;
+            btnCreateOffer.Location = new Point(25, 147);
+            btnCreateOffer.Name = "btnCreateOffer";
+            btnCreateOffer.Size = new Size(199, 46);
+            btnCreateOffer.TabIndex = 4;
+            btnCreateOffer.TabStop = false;
+            btnCreateOffer.Text = "Opret tilbud";
+            btnCreateOffer.UseVisualStyleBackColor = false;
+            btnCreateOffer.Click += btnCreateOffer_Click;
             // 
             // MainForm
             // 
@@ -161,5 +181,6 @@
         private Button btnCreateNewOffer;
         private Label lblEmptyTitle;
         private Label lblEmptyDescription;
+        private Button btnCreateOffer;
     }
 }

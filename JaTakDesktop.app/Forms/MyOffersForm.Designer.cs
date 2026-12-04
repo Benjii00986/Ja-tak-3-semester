@@ -32,7 +32,6 @@
             offerCard1 = new OfferCard();
             offerCard2 = new OfferCard();
             offerCard3 = new OfferCard();
-            btnCreateOffer = new Button();
             lblPageTitle = new Label();
             pnlHeader = new Panel();
             pnlEmptyState = new Panel();
@@ -46,6 +45,7 @@
             // 
             // flpOffers
             // 
+            flpOffers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flpOffers.AutoScroll = true;
             flpOffers.BackColor = Color.White;
             flpOffers.Controls.Add(offerCard1);
@@ -81,38 +81,22 @@
             offerCard3.Size = new Size(260, 300);
             offerCard3.TabIndex = 3;
             // 
-            // btnCreateOffer
-            // 
-            btnCreateOffer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCreateOffer.BackColor = Color.FromArgb(1, 90, 62);
-            btnCreateOffer.FlatAppearance.BorderColor = Color.Black;
-            btnCreateOffer.FlatAppearance.BorderSize = 2;
-            btnCreateOffer.FlatStyle = FlatStyle.Flat;
-            btnCreateOffer.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCreateOffer.ForeColor = Color.White;
-            btnCreateOffer.Location = new Point(769, 12);
-            btnCreateOffer.Name = "btnCreateOffer";
-            btnCreateOffer.Size = new Size(151, 60);
-            btnCreateOffer.TabIndex = 1;
-            btnCreateOffer.TabStop = false;
-            btnCreateOffer.Text = "Opret tilbud";
-            btnCreateOffer.UseVisualStyleBackColor = false;
-            btnCreateOffer.Click += btnCreateOffer_Click;
-            // 
             // lblPageTitle
             // 
+            lblPageTitle.Anchor = AnchorStyles.Left;
             lblPageTitle.AutoSize = true;
             lblPageTitle.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPageTitle.Location = new Point(3, 12);
+            lblPageTitle.ImageAlign = ContentAlignment.MiddleLeft;
+            lblPageTitle.Location = new Point(20, 15);
+            lblPageTitle.Margin = new Padding(0);
             lblPageTitle.Name = "lblPageTitle";
             lblPageTitle.Size = new Size(224, 50);
             lblPageTitle.TabIndex = 0;
-            lblPageTitle.Text = "\tMine tilbud";
+            lblPageTitle.Text = "Mine tilbud";
             // 
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.White;
-            pnlHeader.Controls.Add(btnCreateOffer);
             pnlHeader.Controls.Add(lblPageTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
@@ -191,7 +175,6 @@
         #endregion
 
         private FlowLayoutPanel flpOffers;
-        private Button btnCreateOffer;
         private Label lblPageTitle;
         private Panel pnlHeader;
         private OfferCard offerCard1;
