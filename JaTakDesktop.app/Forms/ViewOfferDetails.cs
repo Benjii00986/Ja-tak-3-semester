@@ -75,10 +75,5 @@ namespace JaTak.DesktopApp
                 mainForm.ShowContent(new MyOffersForm(_offer.ShopName));
             }
         }
-
-        private void lblProductName_Click(object sender, EventArgs e)
-        {
-        }
-
     }
 }

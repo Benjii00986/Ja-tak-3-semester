@@ -93,7 +93,6 @@
             lblProductName.Size = new Size(187, 37);
             lblProductName.TabIndex = 5;
             lblProductName.Text = "Product Name";
-            lblProductName.Click += lblProductName_Click;
             // 
             // lblLocation
             // 
