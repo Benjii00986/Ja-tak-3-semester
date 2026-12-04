@@ -36,7 +36,7 @@
             lblLocation = new Label();
             lblDescription = new Label();
             lblAddress = new Label();
-            lblExperationDate = new Label();
+            lblExpirationDate = new Label();
             lblPrice = new Label();
             lblQuantity = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
@@ -90,63 +90,64 @@
             lblProductName.Font = new Font("Segoe UI", 20F);
             lblProductName.Location = new Point(497, 149);
             lblProductName.Name = "lblProductName";
-            lblProductName.Size = new Size(90, 37);
+            lblProductName.Size = new Size(187, 37);
             lblProductName.TabIndex = 5;
-            lblProductName.Text = "label1";
+            lblProductName.Text = "Product Name";
+            lblProductName.Click += lblProductName_Click;
             // 
             // lblLocation
             // 
             lblLocation.AutoSize = true;
             lblLocation.Location = new Point(507, 228);
             lblLocation.Name = "lblLocation";
-            lblLocation.Size = new Size(38, 15);
+            lblLocation.Size = new Size(53, 15);
             lblLocation.TabIndex = 6;
-            lblLocation.Text = "label2";
+            lblLocation.Text = "Location";
             // 
             // lblDescription
             // 
             lblDescription.AutoSize = true;
             lblDescription.Location = new Point(507, 252);
             lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(38, 15);
+            lblDescription.Size = new Size(67, 15);
             lblDescription.TabIndex = 7;
-            lblDescription.Text = "label3";
+            lblDescription.Text = "Description";
             // 
             // lblAddress
             // 
             lblAddress.AutoSize = true;
             lblAddress.Location = new Point(507, 279);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(38, 15);
+            lblAddress.Size = new Size(49, 15);
             lblAddress.TabIndex = 8;
-            lblAddress.Text = "label4";
+            lblAddress.Text = "Address";
             // 
-            // lblExperationDate
+            // lblExpirationDate
             // 
-            lblExperationDate.AutoSize = true;
-            lblExperationDate.Location = new Point(507, 307);
-            lblExperationDate.Name = "lblExperationDate";
-            lblExperationDate.Size = new Size(38, 15);
-            lblExperationDate.TabIndex = 9;
-            lblExperationDate.Text = "label5";
+            lblExpirationDate.AutoSize = true;
+            lblExpirationDate.Location = new Point(507, 307);
+            lblExpirationDate.Name = "lblExpirationDate";
+            lblExpirationDate.Size = new Size(86, 15);
+            lblExpirationDate.TabIndex = 9;
+            lblExpirationDate.Text = "Expiration Date";
             // 
             // lblPrice
             // 
             lblPrice.AutoSize = true;
             lblPrice.Location = new Point(507, 333);
             lblPrice.Name = "lblPrice";
-            lblPrice.Size = new Size(38, 15);
+            lblPrice.Size = new Size(33, 15);
             lblPrice.TabIndex = 10;
-            lblPrice.Text = "label6";
+            lblPrice.Text = "Price";
             // 
             // lblQuantity
             // 
             lblQuantity.AutoSize = true;
-            lblQuantity.Location = new Point(507, 362);
+            lblQuantity.Location = new Point(507, 357);
             lblQuantity.Name = "lblQuantity";
-            lblQuantity.Size = new Size(38, 15);
+            lblQuantity.Size = new Size(53, 15);
             lblQuantity.TabIndex = 11;
-            lblQuantity.Text = "label7";
+            lblQuantity.Text = "Quantity";
             // 
             // flowLayoutPanel1
             // 
@@ -165,7 +166,7 @@
             panel1.Controls.Add(lblLocation);
             panel1.Controls.Add(lblDescription);
             panel1.Controls.Add(lblAddress);
-            panel1.Controls.Add(lblExperationDate);
+            panel1.Controls.Add(lblExpirationDate);
             panel1.Controls.Add(btnPublish);
             panel1.Controls.Add(btnEdit);
             panel1.Dock = DockStyle.Fill;
@@ -199,7 +200,7 @@
         private Label lblLocation;
         private Label lblDescription;
         private Label lblAddress;
-        private Label lblExperationDate;
+        private Label lblExpirationDate;
         private Label lblPrice;
         private Label lblQuantity;
         private FlowLayoutPanel flowLayoutPanel1;

@@ -15,5 +15,10 @@ namespace JaTak.DesktopApp
         {
             InitializeComponent();
         }
+
+        private void lblProductName_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
