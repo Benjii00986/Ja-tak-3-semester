@@ -119,5 +119,16 @@ namespace JaTak.BusinessLogic.Services
 
             return await _offerDao.CreateOfferAsync(offer);
         }
+
+        /// <summary>
+        /// Retrieves a specific offer that belongs to a specific shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>The offer if found and owned by the shop owner; otherwise, null.</returns>
+        public async Task<Offer?> GetShopOwnerOfferByIdAsync(int offerId, int shopOwnerId)
+        {
+            return await _offerDao.GetOfferByIdAndShopOwnerIdAsync(offerId, shopOwnerId);
+        }
     }
 }
