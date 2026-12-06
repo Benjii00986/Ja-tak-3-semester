@@ -129,7 +129,11 @@ namespace JaTak.DataAccess.Dao
             string query = """
                 SELECT
                     r.ReservationId,
+                    r.Quantity,
                     o.ProductName,
+                    o.ImageUrl,
+                    o.ShopName,
+                    o.PickupStartDateTime,
                     o.PickupEndDateTime
                 FROM JaTakReservations r
                 INNER JOIN JaTakOffers o ON r.OfferId = o.OfferId
@@ -149,6 +153,14 @@ namespace JaTak.DataAccess.Dao
                 {
                     ReservationId = reader.GetInt32(reader.GetOrdinal("ReservationId")),
                     ProductName = reader.GetString(reader.GetOrdinal("ProductName")),
+                    ImageUrl = reader.IsDBNull(reader.GetOrdinal("ImageUrl"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("ImageUrl")),
+                    ShopName = reader.GetString(reader.GetOrdinal("ShopName")),
+                    Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
+                    PickupStartDateTime = reader.IsDBNull(reader.GetOrdinal("PickupStartDateTime"))
+                        ? null
+                        : reader.GetDateTime(reader.GetOrdinal("PickupStartDateTime")),
                     PickupEndDateTime = reader.IsDBNull(reader.GetOrdinal("PickupEndDateTime"))
                         ? null
                         : reader.GetDateTime(reader.GetOrdinal("PickupEndDateTime"))
