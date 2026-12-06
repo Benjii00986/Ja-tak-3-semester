@@ -13,8 +13,8 @@ namespace JaTak.DesktopApp
 
             _offer = offer;
 
-            lblTilbageTilMineTilbud.Cursor = Cursors.Hand;
-            lblTilbageTilMineTilbud.Click += lblTilbageTilMineTilbud_Click;
+            btnReturn.Cursor = Cursors.Hand;
+            btnReturn.Click += btnReturn_Click;
 
             Load += ViewOfferDetails_Load;
         }
@@ -65,7 +65,7 @@ namespace JaTak.DesktopApp
             LoadOfferImage(_offer.ImageUrl);
         }
 
-        private void lblTilbageTilMineTilbud_Click(object? sender, EventArgs e)
+        private void btnReturn_Click(object? sender, EventArgs e)
         {
             MainForm? mainForm = (MainForm?)Application.OpenForms["MainForm"];
 

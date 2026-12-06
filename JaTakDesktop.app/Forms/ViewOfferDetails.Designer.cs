@@ -31,7 +31,6 @@
             btnEdit = new Button();
             btnPublish = new Button();
             picProductImage = new PictureBox();
-            lblTilbageTilMineTilbud = new Label();
             lblLocation = new Label();
             lblDescription = new Label();
             lblAddress = new Label();
@@ -39,17 +38,19 @@
             lblPrice = new Label();
             lblQuantity = new Label();
             pnlBody = new Panel();
-            pnlHeader = new Panel();
-            pnlFooter = new Panel();
-            tableLayoutPanel1 = new TableLayoutPanel();
-            panel1 = new Panel();
+            tblBody = new TableLayoutPanel();
+            pnlProductInfo = new Panel();
             lblProductName = new Label();
+            pnlHeader = new Panel();
+            btnReturn = new Button();
+            pnlFooter = new Panel();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             ((System.ComponentModel.ISupportInitialize)picProductImage).BeginInit();
             pnlBody.SuspendLayout();
+            tblBody.SuspendLayout();
+            pnlProductInfo.SuspendLayout();
             pnlHeader.SuspendLayout();
             pnlFooter.SuspendLayout();
-            tableLayoutPanel1.SuspendLayout();
-            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnEdit
@@ -91,16 +92,6 @@
             picProductImage.SizeMode = PictureBoxSizeMode.Zoom;
             picProductImage.TabIndex = 3;
             picProductImage.TabStop = false;
-            // 
-            // lblTilbageTilMineTilbud
-            // 
-            lblTilbageTilMineTilbud.AutoSize = true;
-            lblTilbageTilMineTilbud.ForeColor = Color.Gray;
-            lblTilbageTilMineTilbud.Location = new Point(12, 23);
-            lblTilbageTilMineTilbud.Name = "lblTilbageTilMineTilbud";
-            lblTilbageTilMineTilbud.Size = new Size(170, 20);
-            lblTilbageTilMineTilbud.TabIndex = 4;
-            lblTilbageTilMineTilbud.Text = "< Tilbage til Mine tilbud";
             // 
             // lblLocation
             // 
@@ -158,64 +149,43 @@
             // 
             // pnlBody
             // 
-            pnlBody.Controls.Add(tableLayoutPanel1);
+            pnlBody.Controls.Add(tblBody);
             pnlBody.Location = new Point(10, 90);
             pnlBody.Margin = new Padding(3, 4, 3, 4);
             pnlBody.Name = "pnlBody";
             pnlBody.Size = new Size(922, 525);
             pnlBody.TabIndex = 13;
             // 
-            // pnlHeader
+            // tblBody
             // 
-            pnlHeader.BackColor = Color.White;
-            pnlHeader.Controls.Add(lblTilbageTilMineTilbud);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(932, 80);
-            pnlHeader.TabIndex = 25;
+            tblBody.ColumnCount = 2;
+            tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tblBody.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tblBody.Controls.Add(picProductImage, 0, 0);
+            tblBody.Controls.Add(pnlProductInfo, 1, 0);
+            tblBody.Dock = DockStyle.Fill;
+            tblBody.Location = new Point(0, 0);
+            tblBody.Name = "tblBody";
+            tblBody.RowCount = 1;
+            tblBody.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tblBody.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tblBody.Size = new Size(922, 525);
+            tblBody.TabIndex = 12;
             // 
-            // pnlFooter
+            // pnlProductInfo
             // 
-            pnlFooter.BackColor = Color.White;
-            pnlFooter.Controls.Add(btnPublish);
-            pnlFooter.Controls.Add(btnEdit);
-            pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 623);
-            pnlFooter.Name = "pnlFooter";
-            pnlFooter.Size = new Size(932, 80);
-            pnlFooter.TabIndex = 26;
-            // 
-            // tableLayoutPanel1
-            // 
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Controls.Add(picProductImage, 0, 0);
-            tableLayoutPanel1.Controls.Add(panel1, 1, 0);
-            tableLayoutPanel1.Dock = DockStyle.Fill;
-            tableLayoutPanel1.Location = new Point(0, 0);
-            tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 1;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Size = new Size(922, 525);
-            tableLayoutPanel1.TabIndex = 12;
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(lblProductName);
-            panel1.Controls.Add(lblExpirationDate);
-            panel1.Controls.Add(lblAddress);
-            panel1.Controls.Add(lblDescription);
-            panel1.Controls.Add(lblLocation);
-            panel1.Controls.Add(lblPrice);
-            panel1.Controls.Add(lblQuantity);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(464, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(455, 519);
-            panel1.TabIndex = 4;
+            pnlProductInfo.Controls.Add(lblProductName);
+            pnlProductInfo.Controls.Add(lblExpirationDate);
+            pnlProductInfo.Controls.Add(lblAddress);
+            pnlProductInfo.Controls.Add(lblDescription);
+            pnlProductInfo.Controls.Add(lblLocation);
+            pnlProductInfo.Controls.Add(lblPrice);
+            pnlProductInfo.Controls.Add(lblQuantity);
+            pnlProductInfo.Dock = DockStyle.Fill;
+            pnlProductInfo.Location = new Point(464, 3);
+            pnlProductInfo.Name = "pnlProductInfo";
+            pnlProductInfo.Size = new Size(455, 519);
+            pnlProductInfo.TabIndex = 4;
             // 
             // lblProductName
             // 
@@ -229,6 +199,41 @@
             lblProductName.Size = new Size(257, 50);
             lblProductName.TabIndex = 12;
             lblProductName.Text = "Produkt navn";
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.White;
+            pnlHeader.Controls.Add(btnReturn);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(932, 80);
+            pnlHeader.TabIndex = 25;
+            // 
+            // btnReturn
+            // 
+            btnReturn.FlatAppearance.BorderColor = Color.Black;
+            btnReturn.FlatAppearance.BorderSize = 0;
+            btnReturn.FlatStyle = FlatStyle.Flat;
+            btnReturn.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnReturn.Location = new Point(12, 23);
+            btnReturn.Margin = new Padding(3, 4, 3, 4);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(220, 35);
+            btnReturn.TabIndex = 27;
+            btnReturn.Text = "< Tilbage til Mine tilbud";
+            btnReturn.UseVisualStyleBackColor = true;
+            // 
+            // pnlFooter
+            // 
+            pnlFooter.BackColor = Color.White;
+            pnlFooter.Controls.Add(btnPublish);
+            pnlFooter.Controls.Add(btnEdit);
+            pnlFooter.Dock = DockStyle.Bottom;
+            pnlFooter.Location = new Point(0, 623);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(932, 80);
+            pnlFooter.TabIndex = 26;
             // 
             // ViewOfferDetails
             // 
@@ -244,12 +249,11 @@
             Text = "ViewOfferDetails";
             ((System.ComponentModel.ISupportInitialize)picProductImage).EndInit();
             pnlBody.ResumeLayout(false);
+            tblBody.ResumeLayout(false);
+            pnlProductInfo.ResumeLayout(false);
+            pnlProductInfo.PerformLayout();
             pnlHeader.ResumeLayout(false);
-            pnlHeader.PerformLayout();
             pnlFooter.ResumeLayout(false);
-            tableLayoutPanel1.ResumeLayout(false);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -257,7 +261,7 @@
         private Button btnEdit;
         private Button btnPublish;
         private PictureBox picProductImage;
-        private Label lblTilbageTilMineTilbud;
+        private Label lblReturn;
         private Label lblLocation;
         private Label lblDescription;
         private Label lblAddress;
@@ -266,9 +270,11 @@
         private Label lblQuantity;
         private Panel pnlBody;
         private Panel pnlHeader;
-        private TableLayoutPanel tableLayoutPanel1;
+        private TableLayoutPanel tblBody;
         private Panel pnlFooter;
-        private Panel panel1;
+        private Panel pnlProductInfo;
         private Label lblProductName;
+        private Button btnReturn;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
     }
 }
