@@ -360,5 +360,36 @@ namespace JaTak.DataAccess.Dao
 
             return foundOffer;
         }
+
+        /// <summary>
+        /// Publishes a draft offer belonging to the specified shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to publish.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>True if the offer was published; otherwise, false.</returns>
+        public async Task<bool> PublishOfferAsync(int offerId, int shopOwnerId)
+        {
+            using SqlConnection connection =
+                _connectionFactory.CreateConnection();
+
+            await connection.OpenAsync();
+
+            string query = """
+                UPDATE dbo.JaTakOffers
+                SET IsActive = 1
+                WHERE OfferId = @OfferId
+                AND ShopOwnerId = @ShopOwnerId
+                AND IsActive = 0
+                """;
+
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@OfferId", offerId);
+            command.Parameters.AddWithValue("@ShopOwnerId", shopOwnerId);
+
+            int rowsAffected = await command.ExecuteNonQueryAsync();
+
+            return rowsAffected > 0;
+        }
     }
 }

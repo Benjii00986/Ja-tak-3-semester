@@ -7,6 +7,8 @@ namespace JaTak.DesktopApp
     {
         private readonly OfferDto _offer;
 
+        private readonly HttpClient _httpClient = new HttpClient();
+
         public ViewOfferDetails(OfferDto offer)
         {
             InitializeComponent();
@@ -72,6 +74,42 @@ namespace JaTak.DesktopApp
             if (mainForm != null)
             {
                 mainForm.ShowContent(new MyOffersForm(_offer.ShopName));
+            }
+        }
+        private async void btnPublish_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                HttpResponseMessage response = await _httpClient.PutAsync(
+                    $"https://localhost:7217/api/Offers/{_offer.OfferId}/publish",
+                    null);
+
+                string responseContent = await response.Content.ReadAsStringAsync();
+
+                if (response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show(
+                        "Tilbuddet er nu publiceret.",
+                        "Publicering lykkedes",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        responseContent,
+                        "Kunne ikke publicere tilbud",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (HttpRequestException)
+            {
+                MessageBox.Show(
+                    "Kunne ikke oprette forbindelse til serveren.",
+                    "Forbindelsesfejl",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
     }

@@ -82,6 +82,7 @@
             btnPublish.TabIndex = 2;
             btnPublish.Text = "Publicer tilbud";
             btnPublish.UseVisualStyleBackColor = false;
+            btnPublish.Click += btnPublish_Click;
             // 
             // picProductImage
             // 

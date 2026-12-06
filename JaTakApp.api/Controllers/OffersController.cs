@@ -21,6 +21,8 @@ namespace JaTak.WebApi.Controllers
 
         private readonly IWebHostEnvironment _environment;
 
+        private readonly IJaTakUserService _jaTakUserService;
+
         private const int TestShopOwnerId = 1;
 
         /// <summary>
@@ -29,10 +31,14 @@ namespace JaTak.WebApi.Controllers
         /// <param name="offerService">
         /// Service responsible for retrieving offer data.
         /// </param>
-        public OffersController(IOfferService offerService, IWebHostEnvironment environment)
+        public OffersController(
+            IOfferService offerService,
+            IWebHostEnvironment environment,
+            IJaTakUserService jaTakUserService)
         {
             _offerService = offerService;
             _environment = environment;
+            _jaTakUserService = jaTakUserService;
         }
 
         /// <summary>
@@ -243,6 +249,52 @@ namespace JaTak.WebApi.Controllers
             await image.CopyToAsync(stream);
 
             return StatusCode(StatusCodes.Status201Created, new ImageUploadDto { FileName = fileName });
+        }
+
+        /// <summary>
+        /// Publishes a draft offer belonging to the development test shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to publish.</param>
+        /// <returns>Result of the publishing operation.</returns>
+        [HttpPut("{offerId:int}/publish")]
+        public async Task<IActionResult> PublishOffer(int offerId)
+        {
+            // Temporary test setup: use the test shop owner's database ID.
+            int shopOwnerId = 1;
+
+            try
+            {
+                bool published = await _offerService.PublishOfferAsync(
+                    offerId,
+                    shopOwnerId);
+
+                if (!published)
+                {
+                    return NotFound(new
+                    {
+                        message = "Tilbuddet kunne ikke publiceres."
+                    });
+                }
+
+                return Ok(new
+                {
+                    message = "Tilbuddet er nu publiceret."
+                });
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound(new
+                {
+                    message = "Tilbuddet blev ikke fundet."
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
 
     }

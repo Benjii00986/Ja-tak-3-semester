@@ -134,5 +134,52 @@ namespace JaTak.BusinessLogic.Services
         {
             return await _offerDao.GetOfferByIdAndShopOwnerIdAsync(offerId, shopOwnerId);
         }
+
+        /// <summary>
+        /// Validates and publishes a draft offer belonging to a shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to publish.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>True if the offer was published; otherwise, false.</returns>
+        /// <exception cref="KeyNotFoundException">
+        /// Thrown when the offer does not exist or does not belong to the shop owner.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown when the offer is already published or contains invalid information.
+        /// </exception>
+        public async Task<bool> PublishOfferAsync(int offerId, int shopOwnerId)
+        {
+            Offer? offer =
+                await _offerDao.GetOfferByIdAndShopOwnerIdAsync(offerId, shopOwnerId);
+
+            if (offer == null)
+            {
+                throw new KeyNotFoundException(
+                    "Tilbuddet blev ikke fundet.");
+            }
+
+            if (offer.IsActive)
+            {
+                throw new InvalidOperationException(
+                    "Tilbuddet er allerede publiceret.");
+            }
+
+            if (string.IsNullOrWhiteSpace(offer.ProductName) ||
+                string.IsNullOrWhiteSpace(offer.Description) ||
+                string.IsNullOrWhiteSpace(offer.ImageUrl) ||
+                string.IsNullOrWhiteSpace(offer.PickupPoint) ||
+                offer.Price <= 0 ||
+                offer.OriginalPrice <= offer.Price ||
+                offer.Quantity <= 0 ||
+                offer.PickupStartDateTime == null ||
+                offer.PickupEndDateTime == null ||
+                offer.PickupEndDateTime <= offer.PickupStartDateTime)
+            {
+                throw new InvalidOperationException(
+                    "Tilbuddet mangler gyldige oplysninger og kan ikke publiceres.");
+            }
+
+            return await _offerDao.PublishOfferAsync(offerId, shopOwnerId);
+        }
     }
 }
