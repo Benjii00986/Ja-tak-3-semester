@@ -129,6 +129,7 @@ namespace JaTak.WebApi.Controllers
                 ImageUrl = offer.ImageUrl,
                 ShopName = offer.ShopName,
                 Price = offer.Price,
+                IsActive = offer.IsActive,
                 PickupPoint = offer.PickupPoint,
                 PickupStartDateTime = offer.PickupStartDateTime,
                 PickupEndDateTime = offer.PickupEndDateTime,

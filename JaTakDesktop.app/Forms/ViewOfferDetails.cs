@@ -6,7 +6,6 @@ namespace JaTak.DesktopApp
     public partial class ViewOfferDetails : Form
     {
         private readonly OfferDto _offer;
-
         private readonly HttpClient _httpClient = new HttpClient();
 
         public ViewOfferDetails(OfferDto offer)
@@ -16,11 +15,14 @@ namespace JaTak.DesktopApp
             _offer = offer;
 
             btnReturn.Cursor = Cursors.Hand;
+            btnPublish.Cursor = Cursors.Hand;
+
             btnReturn.Click += btnReturn_Click;
 
             Load += ViewOfferDetails_Load;
         }
 
+        // Loads the offer image.
         private void LoadOfferImage(string? imageUrl)
         {
             if (string.IsNullOrWhiteSpace(imageUrl))
@@ -28,10 +30,13 @@ namespace JaTak.DesktopApp
                 return;
             }
 
-            picProductImage.ImageLocation = $"https://localhost:7217/images/{imageUrl}";
+            picProductImage.ImageLocation =
+                $"https://localhost:7217/images/{imageUrl}";
+
             picProductImage.SizeMode = PictureBoxSizeMode.Zoom;
         }
 
+        // Loads and displays the offer details.
         private void ViewOfferDetails_Load(object? sender, EventArgs e)
         {
             if (_offer == null)
@@ -43,9 +48,14 @@ namespace JaTak.DesktopApp
             lblLocation.Text = $"Lokation: {_offer.PickupPoint}";
             lblDescription.Text = $"Beskrivelse: {_offer.Description}";
 
-            if (_offer.PickupStartDateTime.HasValue && _offer.PickupEndDateTime.HasValue)
+            if (_offer.PickupStartDateTime.HasValue &&
+                _offer.PickupEndDateTime.HasValue)
             {
-                lblAddress.Text = $"Adresse: {_offer.ShopName} ({_offer.PickupStartDateTime.Value:dd-MM-yyyy} kl. {_offer.PickupStartDateTime.Value:HH:mm}-{_offer.PickupEndDateTime.Value:HH:mm})";
+                lblAddress.Text =
+                    $"Adresse: {_offer.ShopName} " +
+                    $"({_offer.PickupStartDateTime.Value:dd-MM-yyyy} kl. " +
+                    $"{_offer.PickupStartDateTime.Value:HH:mm}-" +
+                    $"{_offer.PickupEndDateTime.Value:HH:mm})";
             }
             else
             {
@@ -54,40 +64,85 @@ namespace JaTak.DesktopApp
 
             if (_offer.PickupEndDateTime.HasValue)
             {
-                lblExpirationDate.Text = $"Udløbsdato: {_offer.PickupEndDateTime.Value:dd-MM-yyyy}";
+                lblExpirationDate.Text =
+                    $"Udløbsdato: {_offer.PickupEndDateTime.Value:dd-MM-yyyy}";
             }
             else
             {
                 lblExpirationDate.Text = "Udløbsdato: Ikke angivet";
             }
 
-            lblPrice.Text = $"Pris: {_offer.Price:0.00} kr. - Original pris: {_offer.OriginalPrice:0.00} kr.";
-            lblQuantity.Text = $"Antal tilbage: {_offer.QuantityLeft} - Antal i alt: {_offer.Quantity}";
+            lblPrice.Text =
+                $"Pris: {_offer.Price:0.00} kr. - " +
+                $"Original pris: {_offer.OriginalPrice:0.00} kr.";
+
+            lblQuantity.Text =
+                $"Antal tilbage: {_offer.QuantityLeft} - " +
+                $"Antal i alt: {_offer.Quantity}";
 
             LoadOfferImage(_offer.ImageUrl);
+
+            UpdateOfferStatus();
         }
 
+        // Updates the visual status indicator and publishing button.
+        private void UpdateOfferStatus()
+        {
+            if (_offer.IsActive)
+            {
+                lblOfferStatus.Text = "PUBLICERET";
+                lblOfferStatus.ForeColor = Color.DarkGreen;
+                lblOfferStatus.BackColor = Color.Honeydew;
+
+                btnPublish.Enabled = false;
+            }
+            else
+            {
+                lblOfferStatus.Text = "KLADDE";
+                lblOfferStatus.ForeColor = Color.DimGray;
+                lblOfferStatus.BackColor = Color.WhiteSmoke;
+
+                btnPublish.Enabled = true;
+            }
+        }
+
+        // Returns to the offers overview.
         private void btnReturn_Click(object? sender, EventArgs e)
         {
-            MainForm? mainForm = (MainForm?)Application.OpenForms["MainForm"];
+            MainForm? mainForm =
+                (MainForm?)Application.OpenForms["MainForm"];
 
             if (mainForm != null)
             {
                 mainForm.ShowContent(new MyOffersForm(_offer.ShopName));
             }
         }
+
+        // Publishes the offer through the API.
         private async void btnPublish_Click(object sender, EventArgs e)
         {
+            if (_offer.IsActive)
+            {
+                return;
+            }
+
+            btnPublish.Enabled = false;
+
             try
             {
                 HttpResponseMessage response = await _httpClient.PutAsync(
                     $"https://localhost:7217/api/Offers/{_offer.OfferId}/publish",
                     null);
 
-                string responseContent = await response.Content.ReadAsStringAsync();
+                string responseContent =
+                    await response.Content.ReadAsStringAsync();
 
                 if (response.IsSuccessStatusCode)
                 {
+                    _offer.IsActive = true;
+
+                    UpdateOfferStatus();
+
                     MessageBox.Show(
                         "Tilbuddet er nu publiceret.",
                         "Publicering lykkedes",
@@ -96,6 +151,8 @@ namespace JaTak.DesktopApp
                 }
                 else
                 {
+                    btnPublish.Enabled = true;
+
                     MessageBox.Show(
                         responseContent,
                         "Kunne ikke publicere tilbud",
@@ -105,6 +162,8 @@ namespace JaTak.DesktopApp
             }
             catch (HttpRequestException)
             {
+                btnPublish.Enabled = true;
+
                 MessageBox.Show(
                     "Kunne ikke oprette forbindelse til serveren.",
                     "Forbindelsesfejl",
