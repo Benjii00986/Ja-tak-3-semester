@@ -126,6 +126,17 @@ namespace JaTak.DesktopApp
                 return;
             }
 
+            DialogResult confirmation = MessageBox.Show(
+                $"Er du sikker på, at du vil publicere {_offer.ProductName}?",
+                "Bekræft publicering",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
+            }
+
             btnPublish.Enabled = false;
 
             try
