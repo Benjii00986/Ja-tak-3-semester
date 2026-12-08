@@ -297,6 +297,40 @@ namespace JaTak.WebApi.Controllers
                 });
             }
         }
+        /// <summary>
+        /// Deletes a draft offer belonging to the development test shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to delete.</param>
+        /// <returns>
+        /// HTTP 204 No Content if the offer was deleted,
+        /// HTTP 404 Not Found if the offer does not exist,
+        /// HTTP 400 Bad Request if the offer is not a draft.
+        /// </returns>
+        [HttpDelete("{offerId:int}")]
+        public async Task<IActionResult> DeleteDraftOffer(int offerId)
+        {
+            try
+            {
+                bool deleted = await _offerService.DeleteDraftOfferAsync(
+                    offerId,
+                    TestShopOwnerId);
+
+                if (!deleted)
+                {
+                    return NotFound(new { message = "Tilbuddet kunne ikke slettes." });
+                }
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
 
     }
 }
