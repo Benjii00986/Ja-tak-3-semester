@@ -220,5 +220,37 @@ namespace JaTak.BusinessLogic.Services
 
             return await _offerDao.UpdateOfferAsync(offer);
         }
+
+        /// <summary>
+        /// Deletes a draft offer belonging to a shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to delete.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>True if the offer was deleted; otherwise, false.</returns>
+        /// <exception cref="KeyNotFoundException">
+        /// Thrown when the offer does not exist or does not belong to the shop owner.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// Thrown when the offer is published and therefore cannot be deleted.
+        /// </exception>
+        public async Task<bool> DeleteDraftOfferAsync(int offerId, int shopOwnerId)
+        {
+            Offer? offer =
+                await _offerDao.GetOfferByIdAndShopOwnerIdAsync(offerId, shopOwnerId);
+
+            if (offer == null)
+            {
+                throw new KeyNotFoundException(
+                    "Tilbuddet blev ikke fundet.");
+            }
+
+            if (offer.IsActive)
+            {
+                throw new InvalidOperationException(
+                    "Publicerede tilbud kan ikke slettes.");
+            }
+
+            return await _offerDao.DeleteDraftOfferAsync(offerId, shopOwnerId);
+        }
     }
 }

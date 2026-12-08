@@ -398,18 +398,18 @@ namespace JaTak.DataAccess.Dao
             await connection.OpenAsync();
 
             const string sql = @"
-        UPDATE dbo.JaTakOffers
-        SET ProductName = @ProductName,
-            Description = @Description,
-            ImageUrl = @ImageUrl,
-            Price = @Price,
-            OriginalPrice = @OriginalPrice,
-            PickupPoint = @PickupPoint,
-            PickupStartDateTime = @PickupStartDateTime,
-            PickupEndDateTime = @PickupEndDateTime,
-            Quantity = @Quantity
-        WHERE OfferId = @OfferId
-        AND ShopOwnerId = @ShopOwnerId";
+                UPDATE dbo.JaTakOffers
+                SET ProductName = @ProductName,
+                    Description = @Description,
+                    ImageUrl = @ImageUrl,
+                    Price = @Price,
+                    OriginalPrice = @OriginalPrice,
+                    PickupPoint = @PickupPoint,
+                    PickupStartDateTime = @PickupStartDateTime,
+                    PickupEndDateTime = @PickupEndDateTime,
+                    Quantity = @Quantity
+                WHERE OfferId = @OfferId
+                AND ShopOwnerId = @ShopOwnerId";
 
             using SqlCommand command = new SqlCommand(sql, connection);
 
@@ -424,6 +424,36 @@ namespace JaTak.DataAccess.Dao
             command.Parameters.AddWithValue("@PickupStartDateTime", offer.PickupStartDateTime);
             command.Parameters.AddWithValue("@PickupEndDateTime", offer.PickupEndDateTime);
             command.Parameters.AddWithValue("@Quantity", offer.Quantity);
+
+            int rowsAffected = await command.ExecuteNonQueryAsync();
+
+            return rowsAffected > 0;
+        }
+
+        /// <summary>
+        /// Deletes a draft offer belonging to the specified shop owner.
+        /// </summary>
+        /// <param name="offerId">The ID of the offer to delete.</param>
+        /// <param name="shopOwnerId">The ID of the shop owner.</param>
+        /// <returns>True if the offer was deleted; otherwise, false.</returns>
+        public async Task<bool> DeleteDraftOfferAsync(int offerId, int shopOwnerId)
+        {
+            using SqlConnection connection =
+                _connectionFactory.CreateConnection();
+
+            await connection.OpenAsync();
+
+            string query = """
+                DELETE FROM dbo.JaTakOffers
+                WHERE OfferId = @OfferId
+                AND ShopOwnerId = @ShopOwnerId
+                AND IsActive = 0
+                """;
+
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@OfferId", offerId);
+            command.Parameters.AddWithValue("@ShopOwnerId", shopOwnerId);
 
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
