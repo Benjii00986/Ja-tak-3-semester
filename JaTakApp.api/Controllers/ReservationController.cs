@@ -1,4 +1,4 @@
-﻿using JaTak.BusinessLogic.Services;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.WebApi.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -19,7 +19,7 @@ namespace JaTak.WebApi.Controllers
     [Authorize]
     public class ReservationsController : ControllerBase
     {
-        private readonly ReservationService _reservationService;
+        private readonly IReservationService _reservationService;
 
         /// <summary>
         /// Initializes a new instance of the ReservationsController class.
@@ -27,7 +27,7 @@ namespace JaTak.WebApi.Controllers
         /// <param name="reservationService">
         /// Service responsible for handling reservation operations.
         /// </param>
-        public ReservationsController(ReservationService reservationService)
+        public ReservationsController(IReservationService reservationService)
         {
             _reservationService = reservationService;
         }

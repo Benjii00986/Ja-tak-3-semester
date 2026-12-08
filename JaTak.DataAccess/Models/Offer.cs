@@ -19,6 +19,8 @@ namespace JaTak.DataAccess.Models
 
         public string ShopName { get; set; }
 
+        public string? ShopAddress { get; set; }
+
         public decimal Price { get; set; }
 
         public bool IsActive { get; set; }
@@ -34,5 +36,11 @@ namespace JaTak.DataAccess.Models
         public int Quantity { get; set; }
 
         public int QuantityLeft { get; set; }
+
+        public int ShopOwnerId { get; set; }
+
+        public int? CategoryId { get; set; }
+
+        public string? CategoryName { get; set; }
     }
 }

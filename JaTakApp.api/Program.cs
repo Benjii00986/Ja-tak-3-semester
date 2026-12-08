@@ -1,7 +1,8 @@
+using JaTak.BusinessLogic.Services;
+using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Connections;
 using JaTak.DataAccess.Dao;
 using JaTak.DataAccess.Dao.Interfaces;
-using JaTak.BusinessLogic.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -22,11 +23,13 @@ builder.Services.AddSingleton(
 builder.Services.AddScoped<IOfferDao, OfferDao>();
 builder.Services.AddScoped<IJaTakUserDao, JaTakUserDao>();
 builder.Services.AddScoped<IReservationDao, ReservationDao>();
+builder.Services.AddScoped<ICategoryDao, CategoryDao>();
 
 // Registers services with scoped lifetimes.
-builder.Services.AddScoped<OfferService>();
-builder.Services.AddScoped<JaTakUserService>();
-builder.Services.AddScoped<ReservationService>();
+builder.Services.AddScoped<IOfferService, OfferService>();
+builder.Services.AddScoped<IJaTakUserService, JaTakUserService>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Registers services for API documentation and Swagger.
 builder.Services.AddEndpointsApiExplorer();
@@ -100,6 +103,9 @@ if (app.Environment.IsDevelopment())
 
 // Redirects HTTP requests to HTTPS.
 app.UseHttpsRedirection();
+
+// Serves static files such as product images from the wwwroot folder.
+app.UseStaticFiles();
 
 // Validates incoming authentication tokens.
 app.UseAuthentication();

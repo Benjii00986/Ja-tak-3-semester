@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
-using JaTak.DataAccess.Models;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using JaTak.DataAccess.Dao.Interfaces;
+using JaTak.DataAccess.Models;
 
 namespace JaTak.BusinessLogic.Services
 {
@@ -8,7 +8,7 @@ namespace JaTak.BusinessLogic.Services
     /// Handles the business logic related to reservations.
     /// Validates reservation requests and coordinates user, offer and reservation data.
     /// </summary>
-    public class ReservationService
+    public class ReservationService : IReservationService
     {
         private readonly IReservationDao _reservationDao;
         private readonly IOfferDao _offerDao;
@@ -79,8 +79,14 @@ namespace JaTak.BusinessLogic.Services
 
             if (quantity > offer.QuantityLeft)
             {
-                throw new InvalidOperationException(
-                    $"Der er kun {offer.QuantityLeft} stk. tilbage.");
+                    if (offer.QuantityLeft == 0)
+                {
+                    throw new InvalidOperationException("Produktet er udsolgt.");
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Der er kun {offer.QuantityLeft} stk. tilbage.");
+                }
             }
 
             Reservation reservation = new Reservation
