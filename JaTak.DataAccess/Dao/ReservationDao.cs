@@ -1,6 +1,6 @@
 ﻿using JaTak.DataAccess.Connections;
-using JaTak.DataAccess.Dao.Interfaces;
 using JaTak.DataAccess.Models;
+using JaTak.DataAccess.Dao.Interfaces;
 using Microsoft.Data.SqlClient;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.

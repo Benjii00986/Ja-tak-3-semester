@@ -7,6 +7,5 @@
   <Project Path="../JaTak.DataAccess/JaTak.DataAccess.csproj" Id="62f081bf-cdac-48ca-bd6c-67caf2cb5cb4" />
   <Project Path="../JaTak.Tests/JaTak.Tests.csproj" Id="4a604431-de74-4409-8afe-12885c476603" />
   <Project Path="../JaTakApp.api/JaTak.WebApi.csproj" />
-  <Project Path="../JaTakDesktop.app/JaTak.DesktopApp.csproj" Id="f861b8f0-cb54-43a7-ba37-1d91d2c0b09b" />
   <Project Path="JaTak.App.csproj" />
 </Solution>

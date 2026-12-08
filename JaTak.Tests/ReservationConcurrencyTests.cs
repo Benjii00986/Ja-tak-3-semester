@@ -1,6 +1,6 @@
 ﻿using JaTak.DataAccess.Connections;
-using JaTak.DataAccess.Dao;
 using JaTak.DataAccess.Models;
+using JaTak.DataAccess.Dao;
 using Microsoft.Data.SqlClient;
 
 namespace JaTak.Tests

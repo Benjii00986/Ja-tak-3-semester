@@ -1,8 +1,9 @@
-using System.Net;
-using JaTak.App.Models;
+﻿using JaTak.App.Models;
 using JaTak.App.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
+using System.Net.Http.Json;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 24-11-2026

@@ -1,6 +1,6 @@
 ﻿using JaTak.BusinessLogic.Services;
-using JaTak.DataAccess.Dao.Interfaces;
 using JaTak.DataAccess.Models;
+using JaTak.DataAccess.Dao.Interfaces;
 using Moq;
 
 namespace JaTak.Tests.Services

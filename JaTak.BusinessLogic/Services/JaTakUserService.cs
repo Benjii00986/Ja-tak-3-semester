@@ -1,6 +1,5 @@
-﻿using JaTak.BusinessLogic.Services.Interfaces;
+﻿using JaTak.DataAccess.Models;
 using JaTak.DataAccess.Dao.Interfaces;
-using JaTak.DataAccess.Models;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 20-11-2026
@@ -10,7 +9,7 @@ namespace JaTak.BusinessLogic.Services
     /// <summary>
     /// Handles business logic related to JaTak users.
     /// </summary>
-    public class JaTakUserService : IJaTakUserService
+    public class JaTakUserService
     {
         private readonly IJaTakUserDao _userDao;
 

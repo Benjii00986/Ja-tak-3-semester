@@ -1,5 +1,4 @@
-﻿using JaTak.BusinessLogic.Services.Interfaces;
-using JaTak.DataAccess.Models;
+﻿using JaTak.BusinessLogic.Services;
 using JaTak.WebApi.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,13 +16,7 @@ namespace JaTak.WebApi.Controllers
     [Route("api/[controller]")]
     public class OffersController : ControllerBase
     {
-        private readonly IOfferService _offerService;
-
-        private readonly IWebHostEnvironment _environment;
-
-        private readonly IJaTakUserService _jaTakUserService;
-
-        private const int TestShopOwnerId = 1;
+        private readonly OfferService _offerService;
 
         /// <summary>
         /// Initializes a new instance of the OffersController class.
@@ -31,14 +24,9 @@ namespace JaTak.WebApi.Controllers
         /// <param name="offerService">
         /// Service responsible for retrieving offer data.
         /// </param>
-        public OffersController(
-            IOfferService offerService,
-            IWebHostEnvironment environment,
-            IJaTakUserService jaTakUserService)
+        public OffersController(OfferService offerService)
         {
             _offerService = offerService;
-            _environment = environment;
-            _jaTakUserService = jaTakUserService;
         }
 
         /// <summary>
@@ -67,8 +55,6 @@ namespace JaTak.WebApi.Controllers
                 OriginalPrice = offer.OriginalPrice,
                 Quantity = offer.Quantity,
                 QuantityLeft = offer.QuantityLeft,
-                CategoryId = offer.CategoryId,
-                CategoryName = offer.CategoryName,
             }).ToList();
 
             return Ok(offerDtos);
@@ -109,229 +95,6 @@ namespace JaTak.WebApi.Controllers
             };
 
             return Ok(offerDto);
-        }
-
-        /// <summary>
-        /// Retrieves all offers belonging to a specific shop owner.
-        /// </summary>
-        /// <param name="shopOwnerId">The ID of the shop owner.</param>
-        /// <returns>
-        /// HTTP 200 OK with a list of the shop owner's offers.
-        /// </returns>
-        [HttpGet("shop-owner/{shopOwnerId}")]
-        public async Task<ActionResult<List<OfferDto>>> GetOffersByShopOwnerId(int shopOwnerId)
-        {
-            var offers = await _offerService.GetOffersByShopOwnerIdAsync(shopOwnerId);
-
-            var offerDtos = offers.Select(offer => new OfferDto
-            {
-                OfferId = offer.OfferId,
-                ProductName = offer.ProductName,
-                Description = offer.Description,
-                ImageUrl = offer.ImageUrl,
-                ShopName = offer.ShopName,
-                Price = offer.Price,
-                IsActive = offer.IsActive,
-                PickupPoint = offer.PickupPoint,
-                PickupStartDateTime = offer.PickupStartDateTime,
-                PickupEndDateTime = offer.PickupEndDateTime,
-                OriginalPrice = offer.OriginalPrice,
-                Quantity = offer.Quantity,
-                QuantityLeft = offer.QuantityLeft
-            }).ToList();
-
-            return Ok(offerDtos);
-        }
-
-        /// <summary>
-        /// Retrieves a specific offer that belongs to a specific shop owner.
-        /// </summary>
-        /// <param name="shopOwnerId">The ID of the shop owner.</param>
-        /// <param name="offerId">The ID of the offer.</param>
-        /// <returns>
-        /// HTTP 200 OK with the offer details if found and owned by the shop owner;
-        /// otherwise, HTTP 404 Not Found.
-        /// </returns>
-        [HttpGet("shop-owner/{shopOwnerId}/{offerId}")]
-        public async Task<ActionResult<OfferDto>> GetShopOwnerOfferById(int shopOwnerId, int offerId)
-        {
-            var offer = await _offerService.GetShopOwnerOfferByIdAsync(offerId, shopOwnerId);
-
-            if (offer == null)
-            {
-                return NotFound();
-            }
-
-            var offerDto = new OfferDto
-            {
-                OfferId = offer.OfferId,
-                ProductName = offer.ProductName,
-                Description = offer.Description,
-                ImageUrl = offer.ImageUrl,
-                ShopName = offer.ShopName,
-                ShopAddress = offer.ShopAddress,
-                Price = offer.Price,
-                PickupPoint = offer.PickupPoint,
-                PickupStartDateTime = offer.PickupStartDateTime,
-                PickupEndDateTime = offer.PickupEndDateTime,
-                OriginalPrice = offer.OriginalPrice,
-                Quantity = offer.Quantity,
-                QuantityLeft = offer.QuantityLeft,
-                IsActive = offer.IsActive
-            };
-
-            return Ok(offerDto);
-        }
-
-        /// <summary>
-        /// Creates a new offer as a draft for the test shop owner.
-        /// </summary>
-        /// <param name="createOfferDto">The offer data sent from the desktop app.</param>
-        /// <returns>
-        /// HTTP 201 Created with the ID of the new offer,
-        /// or HTTP 400 Bad Request if the offer contains invalid values.
-        /// </returns>
-        [HttpPost]
-        public async Task<IActionResult> CreateOffer(CreateOfferDto createOfferDto)
-        {
-            var offer = new Offer
-            {
-                ProductName = createOfferDto.ProductName,
-                Description = createOfferDto.Description,
-                ImageUrl = createOfferDto.ImageUrl,
-                ShopName = createOfferDto.ShopName,
-                Price = createOfferDto.Price,
-                OriginalPrice = createOfferDto.OriginalPrice,
-                PickupPoint = createOfferDto.PickupPoint,
-                Quantity = createOfferDto.Quantity,
-                PickupStartDateTime = createOfferDto.PickupStartDateTime,
-                PickupEndDateTime = createOfferDto.PickupEndDateTime,
-                ShopOwnerId = TestShopOwnerId
-            };
-
-            try
-            {
-                int newOfferId = await _offerService.CreateOfferAsync(offer);
-
-                return StatusCode(StatusCodes.Status201Created, new { offerId = newOfferId });
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-
-        }
-
-        /// <summary>
-        /// Uploads a product image and saves it in the API's images folder.
-        /// </summary>
-        /// <param name="image">The image file sent from the desktop app.</param>
-        /// <returns>
-        /// HTTP 201 Created with the saved file name,
-        /// or HTTP 400 Bad Request if the file is missing or not an image.
-        /// </returns>
-        [HttpPost("image")]
-        public async Task<IActionResult> UploadImage(IFormFile image)
-        {
-            if (image == null || image.Length == 0)
-            {
-                return BadRequest(new { message = "Der er ikke valgt et billede." });
-            }
-
-            string extension = Path.GetExtension(image.FileName).ToLower();
-
-            if (extension != ".jpg" && extension != ".jpeg" && extension != ".png")
-            {
-                return BadRequest(new { message = "Billedet skal være en .jpg- eller .png-fil." });
-            }
-
-            string fileName = Guid.NewGuid() + extension;
-            string filePath = Path.Combine(_environment.WebRootPath, "images", fileName);
-
-            using FileStream stream = new FileStream(filePath, FileMode.Create);
-            await image.CopyToAsync(stream);
-
-            return StatusCode(StatusCodes.Status201Created, new ImageUploadDto { FileName = fileName });
-        }
-
-        /// <summary>
-        /// Publishes a draft offer belonging to the development test shop owner.
-        /// </summary>
-        /// <param name="offerId">The ID of the offer to publish.</param>
-        /// <returns>Result of the publishing operation.</returns>
-        [HttpPut("{offerId:int}/publish")]
-        public async Task<IActionResult> PublishOffer(int offerId)
-        {
-            // Temporary test setup: use the test shop owner's database ID.
-            int shopOwnerId = 1;
-
-            try
-            {
-                bool published = await _offerService.PublishOfferAsync(
-                    offerId,
-                    shopOwnerId);
-
-                if (!published)
-                {
-                    return NotFound(new
-                    {
-                        message = "Tilbuddet kunne ikke publiceres."
-                    });
-                }
-
-                return Ok(new
-                {
-                    message = "Tilbuddet er nu publiceret."
-                });
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound(new
-                {
-                    message = "Tilbuddet blev ikke fundet."
-                });
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new
-                {
-                    message = ex.Message
-                });
-            }
-        }
-        /// <summary>
-        /// Deletes a draft offer belonging to the development test shop owner.
-        /// </summary>
-        /// <param name="offerId">The ID of the offer to delete.</param>
-        /// <returns>
-        /// HTTP 204 No Content if the offer was deleted,
-        /// HTTP 404 Not Found if the offer does not exist,
-        /// HTTP 400 Bad Request if the offer is not a draft.
-        /// </returns>
-        [HttpDelete("{offerId:int}")]
-        public async Task<IActionResult> DeleteDraftOffer(int offerId)
-        {
-            try
-            {
-                bool deleted = await _offerService.DeleteDraftOfferAsync(
-                    offerId,
-                    TestShopOwnerId);
-
-                if (!deleted)
-                {
-                    return NotFound(new { message = "Tilbuddet kunne ikke slettes." });
-                }
-
-                return NoContent();
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(new { message = ex.Message });
-            }
-            catch (InvalidOperationException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
         }
 
     }
