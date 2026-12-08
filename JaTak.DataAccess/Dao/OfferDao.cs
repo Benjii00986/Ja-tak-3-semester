@@ -46,13 +46,15 @@ namespace JaTak.DataAccess.Dao
             await connection.OpenAsync();
 
             string query = """
-                SELECT OfferId, ProductName, Description,
-                ImageUrl, ShopName, Price, IsActive,
-                PickupPoint, PickupStartDateTime, PickupEndDateTime,
-                OriginalPrice, Quantity, QuantityLeft
-                FROM JaTakOffers
-                WHERE IsActive = 1
-                ORDER BY OfferId
+                SELECT o.OfferId, o.ProductName, o.Description,
+                o.ImageUrl, o.ShopName, o.Price, o.IsActive,
+                o.PickupPoint, o.PickupStartDateTime, o.PickupEndDateTime,
+                o.OriginalPrice, o.Quantity, o.QuantityLeft,
+                o.CategoryId, c.Name AS CategoryName
+                FROM JaTakOffers o
+                LEFT JOIN JaTakCategories c ON c.CategoryId = o.CategoryId
+                WHERE o.IsActive = 1
+                ORDER BY o.OfferId
                 """;
 
             using SqlCommand command =
@@ -105,7 +107,16 @@ namespace JaTak.DataAccess.Dao
                         reader.GetOrdinal("Quantity")),
 
                     QuantityLeft = reader.GetInt32(
-                        reader.GetOrdinal("QuantityLeft"))
+                        reader.GetOrdinal("QuantityLeft")),
+
+                    // Category can be NULL if the offer has no category.
+                    CategoryId = reader.IsDBNull(reader.GetOrdinal("CategoryId"))
+                        ? null
+                        : reader.GetInt32(reader.GetOrdinal("CategoryId")),
+
+                    CategoryName = reader.IsDBNull(reader.GetOrdinal("CategoryName"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("CategoryName"))
                 };
 
                 offers.Add(offer);
