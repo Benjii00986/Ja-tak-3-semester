@@ -1,6 +1,6 @@
 ﻿using JaTak.DataAccess.Connections;
-using JaTak.DataAccess.Models;
 using JaTak.DataAccess.Dao.Interfaces;
+using JaTak.DataAccess.Models;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
