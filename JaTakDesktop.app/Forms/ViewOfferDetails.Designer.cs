@@ -33,25 +33,26 @@
             picProductImage = new PictureBox();
             pnlBody = new Panel();
             tblBody = new TableLayoutPanel();
+            flpProductInfo = new FlowLayoutPanel();
+            lblOfferStatus = new Label();
+            lblProductName = new Label();
+            lblLocation = new Label();
+            lblDescription = new Label();
+            lblAddress = new Label();
+            lblExpirationDate = new Label();
+            lblPrice = new Label();
+            lblQuantity = new Label();
             pnlHeader = new Panel();
             btnReturn = new Button();
             pnlFooter = new Panel();
+            btnDelete = new Button();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            flpProductInfo = new FlowLayoutPanel();
-            lblProductName = new Label();
-            lblOfferStatus = new Label();
-            lblExpirationDate = new Label();
-            lblAddress = new Label();
-            lblDescription = new Label();
-            lblLocation = new Label();
-            lblPrice = new Label();
-            lblQuantity = new Label();
             ((System.ComponentModel.ISupportInitialize)picProductImage).BeginInit();
             pnlBody.SuspendLayout();
             tblBody.SuspendLayout();
+            flpProductInfo.SuspendLayout();
             pnlHeader.SuspendLayout();
             pnlFooter.SuspendLayout();
-            flpProductInfo.SuspendLayout();
             SuspendLayout();
             // 
             // btnEdit
@@ -121,6 +122,112 @@
             tblBody.Size = new Size(922, 525);
             tblBody.TabIndex = 12;
             // 
+            // flpProductInfo
+            // 
+            flpProductInfo.AutoScroll = true;
+            flpProductInfo.AutoSize = true;
+            flpProductInfo.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flpProductInfo.Controls.Add(lblOfferStatus);
+            flpProductInfo.Controls.Add(lblProductName);
+            flpProductInfo.Controls.Add(lblLocation);
+            flpProductInfo.Controls.Add(lblDescription);
+            flpProductInfo.Controls.Add(lblAddress);
+            flpProductInfo.Controls.Add(lblExpirationDate);
+            flpProductInfo.Controls.Add(lblPrice);
+            flpProductInfo.Controls.Add(lblQuantity);
+            flpProductInfo.Dock = DockStyle.Fill;
+            flpProductInfo.FlowDirection = FlowDirection.TopDown;
+            flpProductInfo.Location = new Point(464, 3);
+            flpProductInfo.Name = "flpProductInfo";
+            flpProductInfo.Size = new Size(455, 519);
+            flpProductInfo.TabIndex = 14;
+            flpProductInfo.WrapContents = false;
+            // 
+            // lblOfferStatus
+            // 
+            lblOfferStatus.AutoSize = true;
+            lblOfferStatus.BorderStyle = BorderStyle.FixedSingle;
+            lblOfferStatus.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblOfferStatus.Location = new Point(20, 20);
+            lblOfferStatus.Margin = new Padding(20, 20, 20, 10);
+            lblOfferStatus.Name = "lblOfferStatus";
+            lblOfferStatus.Size = new Size(79, 25);
+            lblOfferStatus.TabIndex = 13;
+            lblOfferStatus.Text = "KLADDE";
+            // 
+            // lblProductName
+            // 
+            lblProductName.Anchor = AnchorStyles.Left;
+            lblProductName.AutoSize = true;
+            lblProductName.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblProductName.ImageAlign = ContentAlignment.MiddleLeft;
+            lblProductName.Location = new Point(10, 65);
+            lblProductName.Margin = new Padding(10, 10, 10, 15);
+            lblProductName.Name = "lblProductName";
+            lblProductName.Size = new Size(257, 50);
+            lblProductName.TabIndex = 12;
+            lblProductName.Text = "Produkt navn";
+            // 
+            // lblLocation
+            // 
+            lblLocation.AutoSize = true;
+            lblLocation.Location = new Point(17, 130);
+            lblLocation.Margin = new Padding(17, 0, 3, 15);
+            lblLocation.Name = "lblLocation";
+            lblLocation.Size = new Size(66, 20);
+            lblLocation.TabIndex = 6;
+            lblLocation.Text = "Location";
+            // 
+            // lblDescription
+            // 
+            lblDescription.AutoSize = true;
+            lblDescription.Location = new Point(17, 165);
+            lblDescription.Margin = new Padding(17, 0, 3, 15);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new Size(85, 20);
+            lblDescription.TabIndex = 7;
+            lblDescription.Text = "Description";
+            // 
+            // lblAddress
+            // 
+            lblAddress.AutoSize = true;
+            lblAddress.Location = new Point(17, 200);
+            lblAddress.Margin = new Padding(17, 0, 3, 15);
+            lblAddress.Name = "lblAddress";
+            lblAddress.Size = new Size(62, 20);
+            lblAddress.TabIndex = 8;
+            lblAddress.Text = "Address";
+            // 
+            // lblExpirationDate
+            // 
+            lblExpirationDate.AutoSize = true;
+            lblExpirationDate.Location = new Point(17, 235);
+            lblExpirationDate.Margin = new Padding(17, 0, 3, 15);
+            lblExpirationDate.Name = "lblExpirationDate";
+            lblExpirationDate.Size = new Size(112, 20);
+            lblExpirationDate.TabIndex = 9;
+            lblExpirationDate.Text = "Expiration Date";
+            // 
+            // lblPrice
+            // 
+            lblPrice.AutoSize = true;
+            lblPrice.Location = new Point(17, 270);
+            lblPrice.Margin = new Padding(17, 0, 3, 15);
+            lblPrice.Name = "lblPrice";
+            lblPrice.Size = new Size(41, 20);
+            lblPrice.TabIndex = 10;
+            lblPrice.Text = "Price";
+            // 
+            // lblQuantity
+            // 
+            lblQuantity.AutoSize = true;
+            lblQuantity.Location = new Point(17, 305);
+            lblQuantity.Margin = new Padding(17, 0, 3, 15);
+            lblQuantity.Name = "lblQuantity";
+            lblQuantity.Size = new Size(65, 20);
+            lblQuantity.TabIndex = 11;
+            lblQuantity.Text = "Quantity";
+            // 
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.White;
@@ -148,6 +255,7 @@
             // pnlFooter
             // 
             pnlFooter.BackColor = Color.White;
+            pnlFooter.Controls.Add(btnDelete);
             pnlFooter.Controls.Add(btnPublish);
             pnlFooter.Controls.Add(btnEdit);
             pnlFooter.Dock = DockStyle.Bottom;
@@ -156,111 +264,22 @@
             pnlFooter.Size = new Size(932, 80);
             pnlFooter.TabIndex = 26;
             // 
-            // flpProductInfo
+            // btnDelete
             // 
-            flpProductInfo.AutoScroll = true;
-            flpProductInfo.AutoSize = true;
-            flpProductInfo.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            flpProductInfo.Controls.Add(lblOfferStatus);
-            flpProductInfo.Controls.Add(lblProductName);
-            flpProductInfo.Controls.Add(lblLocation);
-            flpProductInfo.Controls.Add(lblDescription);
-            flpProductInfo.Controls.Add(lblAddress);
-            flpProductInfo.Controls.Add(lblExpirationDate);
-            flpProductInfo.Controls.Add(lblPrice);
-            flpProductInfo.Controls.Add(lblQuantity);
-            flpProductInfo.Dock = DockStyle.Fill;
-            flpProductInfo.FlowDirection = FlowDirection.TopDown;
-            flpProductInfo.Location = new Point(464, 3);
-            flpProductInfo.Name = "flpProductInfo";
-            flpProductInfo.Size = new Size(455, 519);
-            flpProductInfo.TabIndex = 14;
-            flpProductInfo.WrapContents = false;
-            // 
-            // lblProductName
-            // 
-            lblProductName.Anchor = AnchorStyles.Left;
-            lblProductName.AutoSize = true;
-            lblProductName.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblProductName.ImageAlign = ContentAlignment.MiddleLeft;
-            lblProductName.Location = new Point(10, 65);
-            lblProductName.Margin = new Padding(10, 10, 10, 15);
-            lblProductName.Name = "lblProductName";
-            lblProductName.Size = new Size(257, 50);
-            lblProductName.TabIndex = 12;
-            lblProductName.Text = "Produkt navn";
-            // 
-            // lblOfferStatus
-            // 
-            lblOfferStatus.AutoSize = true;
-            lblOfferStatus.BorderStyle = BorderStyle.FixedSingle;
-            lblOfferStatus.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblOfferStatus.Location = new Point(20, 20);
-            lblOfferStatus.Margin = new Padding(20, 20, 20, 10);
-            lblOfferStatus.Name = "lblOfferStatus";
-            lblOfferStatus.Size = new Size(79, 25);
-            lblOfferStatus.TabIndex = 13;
-            lblOfferStatus.Text = "KLADDE";
-            // 
-            // lblExpirationDate
-            // 
-            lblExpirationDate.AutoSize = true;
-            lblExpirationDate.Location = new Point(17, 235);
-            lblExpirationDate.Margin = new Padding(17, 0, 3, 15);
-            lblExpirationDate.Name = "lblExpirationDate";
-            lblExpirationDate.Size = new Size(112, 20);
-            lblExpirationDate.TabIndex = 9;
-            lblExpirationDate.Text = "Expiration Date";
-            // 
-            // lblAddress
-            // 
-            lblAddress.AutoSize = true;
-            lblAddress.Location = new Point(17, 200);
-            lblAddress.Margin = new Padding(17, 0, 3, 15);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(62, 20);
-            lblAddress.TabIndex = 8;
-            lblAddress.Text = "Address";
-            // 
-            // lblDescription
-            // 
-            lblDescription.AutoSize = true;
-            lblDescription.Location = new Point(17, 165);
-            lblDescription.Margin = new Padding(17, 0, 3, 15);
-            lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(85, 20);
-            lblDescription.TabIndex = 7;
-            lblDescription.Text = "Description";
-            // 
-            // lblLocation
-            // 
-            lblLocation.AutoSize = true;
-            lblLocation.Location = new Point(17, 130);
-            lblLocation.Margin = new Padding(17, 0, 3, 15);
-            lblLocation.Name = "lblLocation";
-            lblLocation.Size = new Size(66, 20);
-            lblLocation.TabIndex = 6;
-            lblLocation.Text = "Location";
-            // 
-            // lblPrice
-            // 
-            lblPrice.AutoSize = true;
-            lblPrice.Location = new Point(17, 270);
-            lblPrice.Margin = new Padding(17, 0, 3, 15);
-            lblPrice.Name = "lblPrice";
-            lblPrice.Size = new Size(41, 20);
-            lblPrice.TabIndex = 10;
-            lblPrice.Text = "Price";
-            // 
-            // lblQuantity
-            // 
-            lblQuantity.AutoSize = true;
-            lblQuantity.Location = new Point(17, 305);
-            lblQuantity.Margin = new Padding(17, 0, 3, 15);
-            lblQuantity.Name = "lblQuantity";
-            lblQuantity.Size = new Size(65, 20);
-            lblQuantity.TabIndex = 11;
-            lblQuantity.Text = "Quantity";
+            btnDelete.BackColor = Color.Red;
+            btnDelete.FlatAppearance.BorderColor = Color.Black;
+            btnDelete.FlatAppearance.BorderSize = 2;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(398, 0);
+            btnDelete.Margin = new Padding(3, 4, 3, 4);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(193, 61);
+            btnDelete.TabIndex = 3;
+            btnDelete.Text = "Slet kladde";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // ViewOfferDetails
             // 
@@ -278,10 +297,10 @@
             pnlBody.ResumeLayout(false);
             tblBody.ResumeLayout(false);
             tblBody.PerformLayout();
-            pnlHeader.ResumeLayout(false);
-            pnlFooter.ResumeLayout(false);
             flpProductInfo.ResumeLayout(false);
             flpProductInfo.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            pnlFooter.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -305,5 +324,6 @@
         private Label lblExpirationDate;
         private Label lblPrice;
         private Label lblQuantity;
+        private Button btnDelete;
     }
 }

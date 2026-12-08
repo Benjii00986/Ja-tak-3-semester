@@ -94,24 +94,24 @@ namespace JaTak.DesktopApp
         // Updates the visual status indicator and publishing button.
         private void UpdateOfferStatus()
         {
+            bool isDraft = !_offer.IsActive;
+
             if (_offer.IsActive)
             {
                 lblOfferStatus.Text = "PUBLICERET";
                 lblOfferStatus.ForeColor = Color.DarkGreen;
                 lblOfferStatus.BackColor = Color.Honeydew;
-
-                // btnDelete.Visible = false;
-                btnPublish.Enabled = false;
             }
             else
             {
                 lblOfferStatus.Text = "KLADDE";
                 lblOfferStatus.ForeColor = Color.DimGray;
                 lblOfferStatus.BackColor = Color.WhiteSmoke;
-
-                // btnDelete.Visible = true;
-                btnPublish.Enabled = true;
             }
+
+            btnPublish.Enabled = isDraft;
+            btnDelete.Visible = isDraft;
+            btnEdit.Enabled = isDraft;
         }
 
         // Returns to the offers overview.
@@ -190,7 +190,6 @@ namespace JaTak.DesktopApp
                     MessageBoxIcon.Error);
             }
         }
-
         private void btnEdit_Click(object sender, EventArgs e)
         {
             _mainForm.ShowContent(new EditOfferForm(_offer, _mainForm));

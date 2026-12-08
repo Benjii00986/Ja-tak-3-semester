@@ -66,20 +66,14 @@ namespace JaTak.DesktopApp.Services
                 $"api/Offers/{offer.OfferId}",
                 offer);
 
-            string responseContent = await response.Content.ReadAsStringAsync();
+            return response.IsSuccessStatusCode;
+        }
+        public async Task<bool> DeleteDraftOfferAsync(int offerId)
+        {
+            HttpResponseMessage response = await _httpClient.DeleteAsync(
+                $"api/Offers/{offerId}/draft");
 
-            if (!response.IsSuccessStatusCode)
-            {
-                MessageBox.Show(
-                    $"Status: {(int)response.StatusCode}\n{responseContent}",
-                    "API Update Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-
-                return false;
-            }
-
-            return true;
+            return response.IsSuccessStatusCode;
         }
 
         public async Task<string?> UploadImageAsync(string filePath)

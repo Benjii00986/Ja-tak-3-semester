@@ -22,6 +22,5 @@ namespace JaTak.DataAccess.Dao.Interfaces
         Task<bool> UpdateOfferAsync(Offer offer);
 
         Task<bool> DeleteDraftOfferAsync(int offerId, int shopOwnerId);
-
     }
 }
