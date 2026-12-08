@@ -298,5 +298,60 @@ namespace JaTak.WebApi.Controllers
             }
         }
 
+        /// <summary>
+        /// Updates an existing offer belonging to the development test shop owner.
+        /// </summary>
+        [HttpPut("{offerId:int}")]
+        public async Task<IActionResult> UpdateOffer(
+            int offerId,
+            [FromBody] OfferDto offerDto)
+        {
+            if (offerId != offerDto.OfferId)
+                return BadRequest("Offer ID mismatch.");
+
+            int shopOwnerId = 1; // Temporary development test owner.
+
+            try
+            {
+                Offer offer = new Offer
+                {
+                    OfferId = offerDto.OfferId,
+                    ProductName = offerDto.ProductName,
+                    Description = offerDto.Description,
+                    ImageUrl = offerDto.ImageUrl,
+                    ShopName = offerDto.ShopName,
+                    Price = offerDto.Price,
+                    OriginalPrice = offerDto.OriginalPrice,
+                    PickupPoint = offerDto.PickupPoint,
+                    PickupStartDateTime = offerDto.PickupStartDateTime,
+                    PickupEndDateTime = offerDto.PickupEndDateTime,
+                    Quantity = offerDto.Quantity,
+                    QuantityLeft = offerDto.QuantityLeft,
+                    IsActive = offerDto.IsActive,
+                    ShopOwnerId = shopOwnerId
+                };
+
+                bool updated = await _offerService.UpdateOfferAsync(
+                    offer,
+                    shopOwnerId);
+
+                if (!updated)
+                    return NotFound("Tilbuddet kunne ikke opdateres.");
+
+                return Ok(new
+                {
+                    message = "Tilbuddet er blevet opdateret."
+                });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
     }
 }

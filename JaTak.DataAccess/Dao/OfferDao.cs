@@ -391,5 +391,43 @@ namespace JaTak.DataAccess.Dao
 
             return rowsAffected > 0;
         }
+
+        public async Task<bool> UpdateOfferAsync(Offer offer)
+        {
+            using SqlConnection connection = _connectionFactory.CreateConnection();
+            await connection.OpenAsync();
+
+            const string sql = @"
+        UPDATE dbo.JaTakOffers
+        SET ProductName = @ProductName,
+            Description = @Description,
+            ImageUrl = @ImageUrl,
+            Price = @Price,
+            OriginalPrice = @OriginalPrice,
+            PickupPoint = @PickupPoint,
+            PickupStartDateTime = @PickupStartDateTime,
+            PickupEndDateTime = @PickupEndDateTime,
+            Quantity = @Quantity
+        WHERE OfferId = @OfferId
+        AND ShopOwnerId = @ShopOwnerId";
+
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            command.Parameters.AddWithValue("@OfferId", offer.OfferId);
+            command.Parameters.AddWithValue("@ShopOwnerId", offer.ShopOwnerId);
+            command.Parameters.AddWithValue("@ProductName", offer.ProductName);
+            command.Parameters.AddWithValue("@Description", offer.Description);
+            command.Parameters.AddWithValue("@ImageUrl", offer.ImageUrl);
+            command.Parameters.AddWithValue("@Price", offer.Price);
+            command.Parameters.AddWithValue("@OriginalPrice", offer.OriginalPrice);
+            command.Parameters.AddWithValue("@PickupPoint", offer.PickupPoint);
+            command.Parameters.AddWithValue("@PickupStartDateTime", offer.PickupStartDateTime);
+            command.Parameters.AddWithValue("@PickupEndDateTime", offer.PickupEndDateTime);
+            command.Parameters.AddWithValue("@Quantity", offer.Quantity);
+
+            int rowsAffected = await command.ExecuteNonQueryAsync();
+
+            return rowsAffected > 0;
+        }
     }
 }

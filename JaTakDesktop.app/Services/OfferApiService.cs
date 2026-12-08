@@ -57,6 +57,31 @@ namespace JaTak.DesktopApp.Services
             return response.IsSuccessStatusCode;
         }
 
+        /// <summary>
+        /// Updates an existing offer.
+        /// </summary>
+        public async Task<bool> UpdateOfferAsync(OfferDto offer)
+        {
+            HttpResponseMessage response = await _httpClient.PutAsJsonAsync(
+                $"api/Offers/{offer.OfferId}",
+                offer);
+
+            string responseContent = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                MessageBox.Show(
+                    $"Status: {(int)response.StatusCode}\n{responseContent}",
+                    "API Update Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return false;
+            }
+
+            return true;
+        }
+
         public async Task<string?> UploadImageAsync(string filePath)
         {
             using MultipartFormDataContent content = new MultipartFormDataContent();

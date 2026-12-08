@@ -19,7 +19,7 @@ namespace JaTak.DesktopApp
 
             CancelButton = null;
 
-            Shown += (sender, e) => ShowContent(new MyOffersForm(_shopName));
+            Shown += (sender, e) => ShowContent(new MyOffersForm(_shopName, this));
         }
 
         /// <summary>
@@ -42,7 +42,7 @@ namespace JaTak.DesktopApp
         /// </summary>
         private void btnMyOffers_Click(object sender, EventArgs e)
         {
-            ShowContent(new MyOffersForm(_shopName));
+            ShowContent(new MyOffersForm(_shopName, this));
         }
 
         // <summary>

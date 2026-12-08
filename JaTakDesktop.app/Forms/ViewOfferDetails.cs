@@ -8,11 +8,14 @@ namespace JaTak.DesktopApp
         private readonly OfferDto _offer;
         private readonly HttpClient _httpClient = new HttpClient();
 
-        public ViewOfferDetails(OfferDto offer)
+        private readonly MainForm _mainForm;
+
+        public ViewOfferDetails(OfferDto offer, MainForm mainForm)
         {
             InitializeComponent();
 
             _offer = offer;
+            _mainForm = mainForm;
 
             btnReturn.Cursor = Cursors.Hand;
             btnPublish.Cursor = Cursors.Hand;
@@ -114,7 +117,7 @@ namespace JaTak.DesktopApp
 
             if (mainForm != null)
             {
-                mainForm.ShowContent(new MyOffersForm(_offer.ShopName));
+                mainForm.ShowContent(new MyOffersForm(_offer.ShopName, mainForm));
             }
         }
 
@@ -181,6 +184,10 @@ namespace JaTak.DesktopApp
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            _mainForm.ShowContent(new EditOfferForm(_offer, _mainForm));
         }
     }
 }

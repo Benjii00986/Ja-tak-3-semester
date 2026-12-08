@@ -181,5 +181,44 @@ namespace JaTak.BusinessLogic.Services
 
             return await _offerDao.PublishOfferAsync(offerId, shopOwnerId);
         }
+
+        public async Task<bool> UpdateOfferAsync(Offer offer, int shopOwnerId)
+        {
+            if (offer == null)
+                throw new ArgumentNullException(nameof(offer));
+
+            if (string.IsNullOrWhiteSpace(offer.ProductName))
+                throw new InvalidOperationException("Produktnavn skal udfyldes.");
+
+            if (string.IsNullOrWhiteSpace(offer.Description))
+                throw new InvalidOperationException("Beskrivelse skal udfyldes.");
+
+            if (offer.Price <= 0)
+                throw new InvalidOperationException("Tilbudsprisen skal være større end 0.");
+
+            if (offer.OriginalPrice <= 0)
+                throw new InvalidOperationException("Normalprisen skal være større end 0.");
+
+            if (offer.Price >= offer.OriginalPrice)
+                throw new InvalidOperationException("Tilbudsprisen skal være lavere end normalprisen.");
+
+            if (offer.Quantity <= 0)
+                throw new InvalidOperationException("Antal skal være større end 0.");
+
+            if (offer.PickupEndDateTime <= offer.PickupStartDateTime)
+                throw new InvalidOperationException("Afhentning slut skal være efter afhentning start.");
+
+            Offer? existingOffer =
+                await _offerDao.GetOfferByIdAndShopOwnerIdAsync(
+                    offer.OfferId,
+                    shopOwnerId);
+
+            if (existingOffer == null)
+                throw new KeyNotFoundException("Tilbuddet blev ikke fundet.");
+
+            offer.ShopOwnerId = shopOwnerId;
+
+            return await _offerDao.UpdateOfferAsync(offer);
+        }
     }
 }

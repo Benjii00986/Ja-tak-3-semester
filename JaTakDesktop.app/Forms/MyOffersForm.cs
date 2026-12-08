@@ -8,13 +8,16 @@ namespace JaTak.DesktopApp.Forms
         private readonly string _shopName;
         private readonly OfferApiService _offerApiService = new OfferApiService();
 
-        public MyOffersForm(string shopName)
+        private readonly MainForm _mainForm;
+
+        public MyOffersForm(string shopName, MainForm mainForm)
         {
             InitializeComponent();
 
             flpOffers.Resize += (s, e) => ResizeOfferCards();
 
             _shopName = shopName;
+            _mainForm = mainForm;
 
             btnCreateNewOffer.TabStop = false;
 
@@ -58,10 +61,8 @@ namespace JaTak.DesktopApp.Forms
 
                     card.OfferClicked += (s, e) =>
                     {
-                        MainForm mainForm = (MainForm)Application.OpenForms["MainForm"];
-
-                        mainForm.ShowContent(
-                            new ViewOfferDetails(card.CurrentOffer));
+                        _mainForm.ShowContent(
+                            new ViewOfferDetails(card.CurrentOffer, _mainForm));
                     };
 
                     flpOffers.Controls.Add(card);
