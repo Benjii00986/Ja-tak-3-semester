@@ -1,4 +1,4 @@
-﻿namespace JaTak.App.Models
+namespace JaTak.App.Models
 {
     /// <summary>
     /// Represents the offer information displayed in the application's user interface.
@@ -110,5 +110,15 @@
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the category identifier of the offer.
+        /// </summary>
+        public int CategoryId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the display name of the offer's category.
+        /// </summary>
+        public int CategoryName { get; set; }
     }
 }
