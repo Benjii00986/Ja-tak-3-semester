@@ -67,6 +67,8 @@ namespace JaTak.WebApi.Controllers
                 OriginalPrice = offer.OriginalPrice,
                 Quantity = offer.Quantity,
                 QuantityLeft = offer.QuantityLeft,
+                CategoryId = offer.CategoryId,
+                CategoryName = offer.CategoryName,
             }).ToList();
 
             return Ok(offerDtos);

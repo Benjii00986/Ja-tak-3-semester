@@ -79,5 +79,15 @@ namespace JaTak.WebApi.DTOs
         /// Gets or sets whether the offer is published (true) or a draft (false).
         /// </summary>
         public bool IsActive { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the offer's category.
+        /// </summary>
+        public int? CategoryId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the offer's category.
+        /// </summary>
+        public string? CategoryName { get; set; }
     }
 }

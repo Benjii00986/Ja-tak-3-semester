@@ -23,11 +23,13 @@ builder.Services.AddSingleton(
 builder.Services.AddScoped<IOfferDao, OfferDao>();
 builder.Services.AddScoped<IJaTakUserDao, JaTakUserDao>();
 builder.Services.AddScoped<IReservationDao, ReservationDao>();
+builder.Services.AddScoped<ICategoryDao, CategoryDao>();
 
 // Registers services with scoped lifetimes.
 builder.Services.AddScoped<IOfferService, OfferService>();
 builder.Services.AddScoped<IJaTakUserService, JaTakUserService>();
 builder.Services.AddScoped<IReservationService, ReservationService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Registers services for API documentation and Swagger.
 builder.Services.AddEndpointsApiExplorer();
