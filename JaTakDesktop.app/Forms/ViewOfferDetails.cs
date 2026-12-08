@@ -1,4 +1,5 @@
 ﻿using JaTak.DesktopApp.Forms;
+using JaTak.DesktopApp.Services;
 using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp
@@ -6,6 +7,8 @@ namespace JaTak.DesktopApp
     public partial class ViewOfferDetails : Form
     {
         private readonly OfferDto _offer;
+
+        private readonly OfferApiService _offerApiService = new OfferApiService();
         private readonly HttpClient _httpClient = new HttpClient();
 
         public ViewOfferDetails(OfferDto offer)
@@ -94,6 +97,7 @@ namespace JaTak.DesktopApp
                 lblOfferStatus.ForeColor = Color.DarkGreen;
                 lblOfferStatus.BackColor = Color.Honeydew;
 
+                btnDelete.Visible = false;
                 btnPublish.Enabled = false;
             }
             else
@@ -102,6 +106,7 @@ namespace JaTak.DesktopApp
                 lblOfferStatus.ForeColor = Color.DimGray;
                 lblOfferStatus.BackColor = Color.WhiteSmoke;
 
+                btnDelete.Visible = true;
                 btnPublish.Enabled = true;
             }
         }
@@ -175,6 +180,52 @@ namespace JaTak.DesktopApp
             {
                 btnPublish.Enabled = true;
 
+                MessageBox.Show(
+                    "Kunne ikke oprette forbindelse til serveren.",
+                    "Forbindelsesfejl",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private async void btnDelete_Click(object sender, EventArgs e)
+        {
+            DialogResult confirmation = MessageBox.Show(
+                $"Er du sikker på, at du vil slette {_offer.ProductName}? Det kan ikke fortrydes.",
+                "Bekræft sletning",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                bool offerDeleted = await _offerApiService.DeleteDraftOfferAsync(_offer.OfferId);
+
+                if (offerDeleted)
+                {
+                    MessageBox.Show(
+                        "Kladden er slettet.",
+                        "Sletning lykkedes",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    btnReturn_Click(sender, e);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "Kladden kunne ikke slettes.",
+                        "Kunne ikke slette",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            catch (HttpRequestException)
+            {
                 MessageBox.Show(
                     "Kunne ikke oprette forbindelse til serveren.",
                     "Forbindelsesfejl",
