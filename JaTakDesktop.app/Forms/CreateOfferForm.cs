@@ -1,4 +1,5 @@
-﻿using JaTak.DesktopApp.Services;
+﻿using JaTak.DesktopApp.Forms;
+using JaTak.DesktopApp.Services;
 using JaTak.WebApi.DTOs;
 
 namespace JaTak.DesktopApp
@@ -111,7 +112,14 @@ namespace JaTak.DesktopApp
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
-                    Close();
+                    MainForm? mainForm = Application.OpenForms
+                        .OfType<MainForm>()
+                        .FirstOrDefault();
+
+                    if (mainForm != null)
+                    {
+                        mainForm.ShowContent(new MyOffersForm(_shopName, mainForm));
+                    }
                 }
                 else
                 {
@@ -281,7 +289,7 @@ namespace JaTak.DesktopApp
             picProductImage.BackColor = Color.White;
         }
 
-        private void ClearValidationHighlight(object sender, EventArgs e)
+        private void ClearValidationHighlight(object? sender, EventArgs e)
         {
             if (sender is Control control)
                 control.BackColor = Color.White;
