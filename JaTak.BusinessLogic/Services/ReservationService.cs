@@ -79,8 +79,14 @@ namespace JaTak.BusinessLogic.Services
 
             if (quantity > offer.QuantityLeft)
             {
-                throw new InvalidOperationException(
-                    $"Der er kun {offer.QuantityLeft} stk. tilbage.");
+                    if (offer.QuantityLeft == 0)
+                {
+                    throw new InvalidOperationException("Produktet er udsolgt.");
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Der er kun {offer.QuantityLeft} stk. tilbage.");
+                }
             }
 
             Reservation reservation = new Reservation
