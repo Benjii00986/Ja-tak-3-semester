@@ -19,5 +19,6 @@ namespace JaTak.BusinessLogic.Services.Interfaces
         Task<bool> UpdateOfferAsync(Offer offer, int shopOwnerId);
 
         Task<bool> DeleteDraftOfferAsync(int offerId, int shopOwnerId);
+
     }
 }

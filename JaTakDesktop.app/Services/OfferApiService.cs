@@ -100,11 +100,5 @@ namespace JaTak.DesktopApp.Services
 
             return result?.FileName;
         }
-        public async Task<bool> DeleteDraftOfferAsync(int offerId)
-        {
-            HttpResponseMessage response = await _httpClient.DeleteAsync($"api/Offers/{offerId}");
-
-            return response.IsSuccessStatusCode;
-        }
     }
 }
