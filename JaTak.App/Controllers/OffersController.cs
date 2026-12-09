@@ -31,9 +31,11 @@ namespace JaTak.App.Controllers
 
         /// <summary>
         /// Retrieves active offers and groups them into homepage sections.
+        /// If a category is selected, only offers in that category are retrieved.
         /// Synchronizes the authenticated user with the API.
         /// </summary>
-        public async Task<IActionResult> Index()
+        /// <param name="categoryId">Optional category ID used to filter the offers.</param>
+        public async Task<IActionResult> Index(int? categoryId)
         {
             if (User.Identity?.IsAuthenticated == true)
             {
@@ -59,8 +61,13 @@ namespace JaTak.App.Controllers
 
             var client = _httpClientFactory.CreateClient("JaTakApi");
 
+            // Uses the category filter from the API if a category is selected.
+            string offersUrl = categoryId.HasValue
+                ? $"api/Offers?categoryId={categoryId}"
+                : "api/Offers";
+
             var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
-                "api/Offers") ?? new List<OfferViewModel>();
+                offersUrl) ?? new List<OfferViewModel>();
 
             // Retrieves all categories so they can be shown on the offers page.
             var categories = await client.GetFromJsonAsync<List<CategoryViewModel>>(
@@ -69,6 +76,8 @@ namespace JaTak.App.Controllers
             var sections = new OfferSectionsViewModel
             {
                 Categories = categories,
+                SelectedCategoryId = categoryId,
+                CategoryOffers = offers,
 
                 // Temporary placeholder: first four offers.
                 PopularOffers = offers.Take(4).ToList(),

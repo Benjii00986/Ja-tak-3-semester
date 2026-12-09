@@ -3,8 +3,13 @@
 @{
     ViewData["Title"] = "Ja Tak tilbud";
 
+    // The category the user has clicked on, or null if "Alle" is selected.
+    var selectedCategory = Model.Categories
+        .FirstOrDefault(c => c.CategoryId == Model.SelectedCategoryId);
+
     var allOffers = Model.PopularOffers
         .Concat(Model.NewOffers)
+        .Concat(Model.CategoryOffers)
         .Concat(Model.AlmostSoldOutOffers)
         .GroupBy(o => o.OfferId)
         .Select(g => g.First())
@@ -33,7 +38,7 @@
 
             <a asp-controller="Offers"
                asp-action="Index"
-               class="category-chip active">
+               class="category-chip @(Model.SelectedCategoryId == null ? "active" : "")">
                 Alle
             </a>
 
@@ -42,7 +47,7 @@
                 <a asp-controller="Offers"
                    asp-action="Index"
                    asp-route-categoryId="@category.CategoryId"
-                   class="category-chip">
+                   class="category-chip @(category.CategoryId == Model.SelectedCategoryId ? "active" : "")">
                     @category.Name
                 </a>
             }
@@ -51,7 +56,22 @@
 
     }
 
-    @if (Model.PopularOffers.Any())
+    @if (selectedCategory != null)
+    {
+        <!-- Shows only the offers in the selected category. -->
+        <section class="offer-section">
+            <h2>@selectedCategory.Name</h2>
+
+            <div class="offers-grid">
+                @foreach (var offer in Model.CategoryOffers)
+                {
+                    @await Html.PartialAsync("_OfferCard", offer)
+                }
+            </div>
+        </section>
+    }
+
+    @if (selectedCategory == null && Model.PopularOffers.Any())
     {
         <section class="offer-section">
             <h2>Populære tilbud</h2>
@@ -65,7 +85,7 @@
         </section>
     }
 
-    @if (Model.NewOffers.Any())
+    @if (selectedCategory == null && Model.NewOffers.Any())
     {
         <section class="offer-section">
             <h2>Nyeste tilbud</h2>
@@ -79,7 +99,7 @@
         </section>
     }
 
-    @if (Model.AlmostSoldOutOffers.Any())
+    @if (selectedCategory == null && Model.AlmostSoldOutOffers.Any())
     {
         <section class="offer-section">
             <h2>Snart udsolgt</h2>

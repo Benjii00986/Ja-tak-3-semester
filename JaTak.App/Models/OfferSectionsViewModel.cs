@@ -9,5 +9,9 @@ namespace JaTak.App.Models
         public List<OfferViewModel> AlmostSoldOutOffers { get; set; } = new();
 
         public List<CategoryViewModel> Categories { get; set; } = new();
+
+        public int? SelectedCategoryId { get; set; }
+
+        public List<OfferViewModel> CategoryOffers { get; set; } = new();
     }
 }
