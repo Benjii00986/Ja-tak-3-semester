@@ -1,0 +1,48 @@
+﻿@model List<OfferViewModel>
+<div class="offers-grid">
+
+    @foreach (var offer in Model)
+    {
+        <!-- Clickable offer card that opens the corresponding modal. -->
+        <div class="offer-card"
+             role="button"
+             tabindex="0"
+             data-bs-toggle="modal"
+             data-bs-target="#offer-@offer.OfferId">
+
+            <div class="offer-image">
+                <img src="~/images/@offer.ImageUrl"
+                     alt="@offer.ProductName" />
+            </div>
+
+            <div class="offer-information">
+
+                <h3>@offer.ProductName</h3>
+
+                <div class="offer-bottom">
+
+                    <span class="offer-location">
+                        @offer.ShopName
+                    </span>
+
+                    <span class="offer-price">
+                        @offer.Price.ToString("N2",
+                            new System.Globalization.CultureInfo("da-DK")) kr.
+                    </span>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(offer.StockText))
+                {
+                    <div class="offer-stock @offer.StockColorClass">
+                        <span class="stock-dot"></span>
+                        <span>@offer.StockText</span>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+</div>
