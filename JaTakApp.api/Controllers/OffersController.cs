@@ -45,13 +45,14 @@ namespace JaTak.WebApi.Controllers
         /// Retrieves all active offers.
         /// Converts the offers into DTOs before returning them.
         /// </summary>
+        /// <param name="categoryId">Optional category ID used to filter the offers.</param>
         /// <returns>
         /// HTTP 200 OK with a list of active offers.
         /// </returns>
         [HttpGet]
-        public async Task<ActionResult<List<OfferDto>>> GetActiveOffers()
+        public async Task<ActionResult<List<OfferDto>>> GetActiveOffers([FromQuery] int? categoryId)
         {
-            var offers = await _offerService.GetActiveOffersAsync();
+            var offers = await _offerService.GetActiveOffersAsync(categoryId);
 
             var offerDtos = offers.Select(offer => new OfferDto
             {

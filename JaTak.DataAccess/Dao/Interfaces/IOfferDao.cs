@@ -7,7 +7,7 @@ namespace JaTak.DataAccess.Dao.Interfaces
     /// </summary>
     public interface IOfferDao
     {
-        Task<List<Offer>> GetActiveOffersAsync();
+        Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null);
 
         Task<Offer?> GetOfferByIdAsync(int offerId);
 

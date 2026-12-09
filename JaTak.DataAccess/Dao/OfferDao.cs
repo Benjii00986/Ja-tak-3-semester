@@ -36,7 +36,7 @@ namespace JaTak.DataAccess.Dao
         /// A list containing all active offers.
         /// Returns an empty list if no active offers are found.
         /// </returns>
-        public async Task<List<Offer>> GetActiveOffersAsync()
+        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null)
         {
             List<Offer> offers = new List<Offer>();
 
@@ -54,11 +54,15 @@ namespace JaTak.DataAccess.Dao
                 FROM JaTakOffers o
                 LEFT JOIN JaTakCategories c ON c.CategoryId = o.CategoryId
                 WHERE o.IsActive = 1
+                AND (@CategoryId IS NULL OR o.CategoryId = @CategoryId)
                 ORDER BY o.OfferId
                 """;
 
             using SqlCommand command =
                 new SqlCommand(query, connection);
+
+            // Sends the chosen category to SQL, or NULL if all offers should be shown.
+            command.Parameters.AddWithValue("@CategoryId", (object?)categoryId ?? DBNull.Value);
 
             using SqlDataReader reader =
                 await command.ExecuteReaderAsync();
