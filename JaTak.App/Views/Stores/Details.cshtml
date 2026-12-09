@@ -1,0 +1,18 @@
+﻿@model StoreDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Store.Name;
+}
+
+<div class="offers-container">
+
+    <h1 class="offers-title">@Model.Store.Name</h1>
+
+    <ul>
+        @foreach (var offer in Model.Offers)
+        {
+            <li>@offer.ProductName</li>
+        }
+    </ul>
+
+</div>
