@@ -26,6 +26,31 @@
         </div>
     }
 
+    <!-- Shows all available categories. -->
+    @if (Model.Categories.Any())
+    {
+        <nav class="category-list" aria-label="Kategorier">
+
+            <a asp-controller="Offers"
+               asp-action="Index"
+               class="category-chip active">
+                Alle
+            </a>
+
+            @foreach (var category in Model.Categories)
+            {
+                <a asp-controller="Offers"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.CategoryId"
+                   class="category-chip">
+                    @category.Name
+                </a>
+            }
+
+        </nav>
+
+    }
+
     @if (Model.PopularOffers.Any())
     {
         <section class="offer-section">

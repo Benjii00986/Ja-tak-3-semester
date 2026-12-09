@@ -62,8 +62,14 @@ namespace JaTak.App.Controllers
             var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
                 "api/Offers") ?? new List<OfferViewModel>();
 
+            // Retrieves all categories so they can be shown on the offers page.
+            var categories = await client.GetFromJsonAsync<List<CategoryViewModel>>(
+                "api/Categories") ?? new List<CategoryViewModel>();
+
             var sections = new OfferSectionsViewModel
             {
+                Categories = categories,
+
                 // Temporary placeholder: first four offers.
                 PopularOffers = offers.Take(4).ToList(),
 
