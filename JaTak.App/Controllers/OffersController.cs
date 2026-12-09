@@ -19,9 +19,6 @@ namespace JaTak.App.Controllers
         private readonly UserApiService _userApiService;
         private readonly ILogger<OffersController> _logger;
 
-        /// <summary>
-        /// Initializes a new instance of the OffersController class.
-        /// </summary>
         public OffersController(
             IHttpClientFactory httpClientFactory,
             UserApiService userApiService,
@@ -33,10 +30,9 @@ namespace JaTak.App.Controllers
         }
 
         /// <summary>
-        /// Retrieves active offers from the Web API.
+        /// Retrieves active offers and groups them into homepage sections.
         /// Synchronizes the authenticated user with the API.
         /// </summary>
-        /// <returns>The offers overview.</returns>
         public async Task<IActionResult> Index()
         {
             if (User.Identity?.IsAuthenticated == true)
@@ -51,12 +47,12 @@ namespace JaTak.App.Controllers
                 }
                 catch (HttpRequestException ex)
                 {
-                    _logger.LogError(ex,
-                        "User synchronization failed.");
+                    _logger.LogError(ex, "User synchronization failed.");
                 }
                 catch (TaskCanceledException ex)
                 {
-                    _logger.LogError(ex,
+                    _logger.LogError(
+                        ex,
                         "User synchronization request was cancelled.");
                 }
             }
@@ -64,18 +60,29 @@ namespace JaTak.App.Controllers
             var client = _httpClientFactory.CreateClient("JaTakApi");
 
             var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
-                "api/Offers");
+                "api/Offers") ?? new List<OfferViewModel>();
 
-            return View(offers ?? new List<OfferViewModel>());
+            var sections = new OfferSectionsViewModel
+            {
+                // Temporary placeholder: first four offers.
+                PopularOffers = offers.Take(4).ToList(),
+
+                // Temporary placeholder: API's current ordering.
+                NewOffers = offers.Take(4).ToList(),
+
+                // Offers with 1-5 units remaining.
+                AlmostSoldOutOffers = offers
+                    .Where(o => o.QuantityLeft >= 1 &&
+                                o.QuantityLeft <= 5)
+                    .ToList()
+            };
+
+            return View(sections);
         }
 
         /// <summary>
         /// Creates a reservation for the authenticated user.
-        /// Displays a login-required message if the user is not authenticated.
         /// </summary>
-        /// <param name="offerId">The ID of the offer to reserve.</param>
-        /// <param name="quantity">The number of items to reserve.</param>
-        /// <returns>A success or error message.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateReservation(
@@ -147,9 +154,7 @@ namespace JaTak.App.Controllers
 
         /// <summary>
         /// Starts the Keycloak login process.
-        /// Redirects the user back to the offers overview after login.
         /// </summary>
-        /// <returns>A challenge to the OpenID Connect provider.</returns>
         [HttpGet]
         public IActionResult Login()
         {

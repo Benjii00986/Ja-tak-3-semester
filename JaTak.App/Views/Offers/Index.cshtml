@@ -1,12 +1,17 @@
-﻿@model List<OfferViewModel>
+﻿@model OfferSectionsViewModel
 
 @{
     ViewData["Title"] = "Ja Tak tilbud";
+
+    var allOffers = Model.PopularOffers
+        .Concat(Model.NewOffers)
+        .Concat(Model.AlmostSoldOutOffers)
+        .GroupBy(o => o.OfferId)
+        .Select(g => g.First())
+        .ToList();
 }
 
 <div class="offers-container">
-
-    <h1 class="offers-title">Ja Tak tilbud</h1>
 
     @if (TempData["ErrorMessage"] != null)
     {
@@ -21,58 +26,52 @@
         </div>
     }
 
-    <div class="offers-grid"> 
+    @if (Model.PopularOffers.Any())
+    {
+        <section class="offer-section">
+            <h2>Populære tilbud</h2>
 
-        @foreach (var offer in Model)
-        {
-            <!-- Clickable offer card that opens the corresponding modal. -->
-            <div class="offer-card"
-                 role="button"
-                 tabindex="0"
-                 data-bs-toggle="modal"
-                 data-bs-target="#offer-@offer.OfferId">
-
-                <div class="offer-image">
-                    <img src="https://localhost:7217/images/@offer.ImageUrl"
-                         alt="@offer.ProductName" />
-                </div>
-
-                <div class="offer-information">
-
-                    <h3>@offer.ProductName</h3>
-
-                    <div class="offer-bottom">
-
-                        <span class="offer-location">
-                            @offer.ShopName
-                        </span>
-
-                        <span class="offer-price">
-                            @offer.Price.ToString("N2",
-                                new System.Globalization.CultureInfo("da-DK")) kr.
-                        </span>
-
-                    </div>
-
-                    @if (!string.IsNullOrWhiteSpace(offer.StockText))
-                    {
-                        <div class="offer-stock @offer.StockColorClass">
-                            <span class="stock-dot"></span>
-                            <span>@offer.StockText</span>
-                        </div>
-                    }
-
-                </div>
-
+            <div class="offers-grid">
+                @foreach (var offer in Model.PopularOffers)
+                {
+                    @await Html.PartialAsync("_OfferCard", offer)
+                }
             </div>
-        }
+        </section>
+    }
 
-    </div>
+    @if (Model.NewOffers.Any())
+    {
+        <section class="offer-section">
+            <h2>Nyeste tilbud</h2>
+
+            <div class="offers-grid">
+                @foreach (var offer in Model.NewOffers)
+                {
+                    @await Html.PartialAsync("_OfferCard", offer)
+                }
+            </div>
+        </section>
+    }
+
+    @if (Model.AlmostSoldOutOffers.Any())
+    {
+        <section class="offer-section">
+            <h2>Snart udsolgt</h2>
+
+            <div class="offers-grid">
+                @foreach (var offer in Model.AlmostSoldOutOffers)
+                {
+                    @await Html.PartialAsync("_OfferCard", offer)
+                }
+            </div>
+        </section>
+    }
 
 </div>
 
 <!-- Creates a separate details modal for each offer. -->
-@foreach (var offer in Model)
+@foreach (var offer in allOffers)
 {
     <div class="modal fade"
          id="offer-@offer.OfferId"

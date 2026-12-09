@@ -1,0 +1,41 @@
+﻿@model JaTak.App.Models.OfferViewModel
+
+<div class="offer-card"
+     role="button"
+     tabindex="0"
+     data-bs-toggle="modal"
+     data-bs-target="#offer-@Model.OfferId">
+
+    <div class="offer-image">
+        <img src="https://localhost:7217/images/@Model.ImageUrl"
+             alt="@Model.ProductName" />
+    </div>
+
+    <div class="offer-information">
+
+        <h3>@Model.ProductName</h3>
+
+        <div class="offer-bottom">
+
+            <span class="offer-location">
+                @Model.ShopName
+            </span>
+
+            <span class="offer-price">
+                @Model.Price.ToString("N2",
+                    new System.Globalization.CultureInfo("da-DK")) kr.
+            </span>
+
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.StockText))
+        {
+            <div class="offer-stock @Model.StockColorClass">
+                <span class="stock-dot"></span>
+                <span>@Model.StockText</span>
+            </div>
+        }
+
+    </div>
+
+</div>
