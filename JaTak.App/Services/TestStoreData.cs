@@ -16,7 +16,7 @@ namespace JaTak.App.Services
             new StoreViewModel { StoreId = 2, Name = "Spar Vejgaard", ImageUrl = "spar.png" },
             new StoreViewModel { StoreId = 3, Name = "Min Købmand Nørhalne", ImageUrl = "min-koebmand.png" },
             new StoreViewModel { StoreId = 4, Name = "Super Brugsen Vejgaard", ImageUrl = "super-brugsen.png" },
-            new StoreViewModel { StoreId = 5, Name = "Test Butik" }
+            new StoreViewModel { StoreId = 5, Name = "Test Butik" },
         };
 
         public static List<StoreViewModel> GetAll()
