@@ -1,0 +1,41 @@
+﻿@model List<StoreViewModel>
+
+@{
+    ViewData["Title"] = "Butikker";
+}
+
+<div class="offers-container">
+
+    <h1 class="offers-title">Butikker</h1>
+
+    <div class="offers-grid">
+
+        @foreach (var store in Model)
+        {
+            <a class="offer-card store-card"
+               asp-controller="Stores"
+               asp-action="Details"
+               asp-route-id="@store.StoreId">
+
+                <div class="offer-image">
+                    @if (!string.IsNullOrWhiteSpace(store.ImageUrl))
+                    {
+                        <img src="~/images/logo/@store.ImageUrl"
+                             alt="@store.Name" />
+                    }
+                    else
+                    {
+                        <span class="store-initial">@store.Name.Substring(0, 1)</span>
+                    }
+                </div>
+
+                <div class="offer-information">
+                    <h3>@store.Name</h3>
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+</div>

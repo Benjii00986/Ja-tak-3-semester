@@ -32,9 +32,9 @@ namespace JaTak.BusinessLogic.Services
         /// <returns>
         /// A list containing all active offers.
         /// </returns>
-        public async Task<List<Offer>> GetActiveOffersAsync()
+        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null)
         {
-            return await _offerDao.GetActiveOffersAsync();
+            return await _offerDao.GetActiveOffersAsync(categoryId);
         }
 
         /// <summary>

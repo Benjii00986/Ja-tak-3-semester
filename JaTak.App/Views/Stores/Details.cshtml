@@ -1,0 +1,30 @@
+﻿@model StoreDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Store.Name;
+}
+
+<div class="offers-container">
+    
+    <a class="btn btn-outline-secondary rounded-pill px-4 mb-3"
+       asp-controller="Stores"
+       asp-action="Index">
+        ← Tilbage til butikker
+    </a>
+
+    <h1 class="offers-title">@Model.Store.Name</h1>
+
+    @if (Model.Offers.Count == 0)
+    {
+        <p class="no-reservations-message">
+            Denne butik har ingen aktive tilbud lige nu.
+        </p>
+    }
+    else
+    {
+        <partial name="_OfferCards" model="Model.Offers" />
+    }
+
+</div>
+
+<partial name="_OfferModals" model="Model.Offers" />

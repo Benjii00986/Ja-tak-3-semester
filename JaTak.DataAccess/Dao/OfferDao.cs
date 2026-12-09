@@ -36,7 +36,7 @@ namespace JaTak.DataAccess.Dao
         /// A list containing all active offers.
         /// Returns an empty list if no active offers are found.
         /// </returns>
-        public async Task<List<Offer>> GetActiveOffersAsync()
+        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null)
         {
             List<Offer> offers = new List<Offer>();
 
@@ -45,13 +45,24 @@ namespace JaTak.DataAccess.Dao
 
             await connection.OpenAsync();
 
-            string query = """
+            string query = @"
     SELECT
-        o.OfferId, o.ProductName, o.Description,
-        o.ImageUrl, o.ShopName, o.Price, o.IsActive,
-        o.PickupPoint, o.PickupStartDateTime, o.PickupEndDateTime,
-        o.OriginalPrice, o.Quantity, o.QuantityLeft,
-        o.CategoryId, c.Name AS CategoryName, o.CreatedAt,
+        o.OfferId,
+        o.ProductName,
+        o.Description,
+        o.ImageUrl,
+        o.ShopName,
+        o.Price,
+        o.IsActive,
+        o.PickupPoint,
+        o.PickupStartDateTime,
+        o.PickupEndDateTime,
+        o.OriginalPrice,
+        o.Quantity,
+        o.QuantityLeft,
+        o.CategoryId,
+        c.Name AS CategoryName,
+        o.CreatedAt,
         ISNULL(r.UnitsReservedToday, 0) AS UnitsReservedToday
     FROM JaTakOffers o
     LEFT JOIN JaTakCategories c
@@ -59,16 +70,19 @@ namespace JaTak.DataAccess.Dao
     LEFT JOIN (
         SELECT OfferId, SUM(Quantity) AS UnitsReservedToday
         FROM JaTakReservations
-        WHERE ReservedAt >= CAST(SYSUTCDATETIME() AS DATE)
-          AND ReservedAt < DATEADD(DAY, 1, CAST(SYSUTCDATETIME() AS DATE))
+        WHERE ReservedAt >= CAST(GETDATE() AS DATE)
+          AND ReservedAt < DATEADD(DAY, 1, CAST(GETDATE() AS DATE))
         GROUP BY OfferId
     ) r ON r.OfferId = o.OfferId
     WHERE o.IsActive = 1
-    ORDER BY UnitsReservedToday DESC, o.CreatedAt DESC
-    """;
+        AND (@CategoryId IS NULL OR o.CategoryId = @CategoryId)
+    ORDER BY UnitsReservedToday DESC, o.CreatedAt DESC;";
 
             using SqlCommand command =
                 new SqlCommand(query, connection);
+
+            // Sends the chosen category to SQL, or NULL if all offers should be shown.
+            command.Parameters.AddWithValue("@CategoryId", (object?)categoryId ?? DBNull.Value);
 
             using SqlDataReader reader =
                 await command.ExecuteReaderAsync();

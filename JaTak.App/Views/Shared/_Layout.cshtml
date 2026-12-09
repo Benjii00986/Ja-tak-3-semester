@@ -37,6 +37,13 @@
                                 Forside
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium"
+                               asp-controller="Stores"
+                               asp-action="Index">
+                                Butikker
+                            </a>
+                        </li>
 
                         @if (User.Identity?.IsAuthenticated == true)
                         {
@@ -49,7 +56,57 @@
                         }
                     </ul>
 
+                    @{
+                        var cities = new[]
+                        {
+                            "København", "Aarhus", "Odense", "Aalborg", "Esbjerg",
+                            "Randers", "Kolding", "Horsens", "Vejle", "Roskilde"
+                        };
+
+                        var selectedCity = Context.Request.Query["city"].ToString();
+                        var hasSelectedCity = cities.Contains(selectedCity);
+                        var buttonText = hasSelectedCity ? selectedCity : "Vælg by";
+                    }
+
                     <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 py-3 py-sm-0">
+
+                        <div class="dropdown">
+                            <button class="btn btn-jatak rounded-pill px-4 dropdown-toggle"
+                                    type="button"
+                                    id="cityDropdownButton"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                @buttonText
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end"
+                                aria-labelledby="cityDropdownButton">
+                                @if (hasSelectedCity)
+                                {
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Offers"
+                                           asp-action="Index">
+                                            Alle byer
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                }
+
+                                @foreach (var city in cities)
+                                {
+                                    <li>
+                                        <a class="dropdown-item @(selectedCity == city ? "active" : "")"
+                                           asp-controller="Offers"
+                                           asp-action="Index"
+                                           asp-route-city="@city">
+                                            @city
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             string email = User.FindFirst("email")?.Value ?? "";
