@@ -62,12 +62,27 @@
         <section class="offer-section">
             <h2>@selectedCategory.Name</h2>
 
-            <div class="offers-grid">
-                @foreach (var offer in Model.CategoryOffers)
-                {
-                    @await Html.PartialAsync("_OfferCard", offer)
-                }
-            </div>
+            @if (Model.CategoryOffers.Any())
+            {
+                <div class="offers-grid">
+                    @foreach (var offer in Model.CategoryOffers)
+                    {
+                        @await Html.PartialAsync("_OfferCard", offer)
+                    }
+                </div>
+            }
+            else
+            {
+                <!-- Shown when the selected category has no offers -->
+                <div class="empty-category">
+                    <p class="empty-category-title">
+                        Der er ingen tilbud i "@selectedCategory.Name" lige nu
+                    </p>
+                    <p class="empty-category-text">
+                        Prøv en anden kategori, eller vælg "Alle" for at se alle tilbud.
+                    </p>
+                </div>
+            }
         </section>
     }
 
