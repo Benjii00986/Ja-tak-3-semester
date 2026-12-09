@@ -1,4 +1,4 @@
-﻿namespace JaTak.App.Models
+namespace JaTak.App.Models
 {
     /// <summary>
     /// Represents the offer information displayed in the application's user interface.
@@ -64,6 +64,21 @@
         /// Gets or sets the remaining quantity available.
         /// </summary>
         public int QuantityLeft { get; set; }
+
+        /// <summary>
+        /// Gets the CSS class used to indicate the remaining stock level in color.
+        /// </summary>
+
+        /// <summary>
+        /// Gets or sets the creation DateTime of the offer.
+        /// </summary>
+        public DateTime CreatedAt { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the number of units reserved today for the offer.
+        /// </summary>
+        public int UnitsReservedToday { get; set; }
 
         /// <summary>
         /// Gets the CSS class used to indicate the remaining stock level in color.

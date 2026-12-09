@@ -46,16 +46,26 @@ namespace JaTak.DataAccess.Dao
             await connection.OpenAsync();
 
             string query = """
-                SELECT o.OfferId, o.ProductName, o.Description,
-                o.ImageUrl, o.ShopName, o.Price, o.IsActive,
-                o.PickupPoint, o.PickupStartDateTime, o.PickupEndDateTime,
-                o.OriginalPrice, o.Quantity, o.QuantityLeft,
-                o.CategoryId, c.Name AS CategoryName
-                FROM JaTakOffers o
-                LEFT JOIN JaTakCategories c ON c.CategoryId = o.CategoryId
-                WHERE o.IsActive = 1
-                ORDER BY o.OfferId
-                """;
+    SELECT
+        o.OfferId, o.ProductName, o.Description,
+        o.ImageUrl, o.ShopName, o.Price, o.IsActive,
+        o.PickupPoint, o.PickupStartDateTime, o.PickupEndDateTime,
+        o.OriginalPrice, o.Quantity, o.QuantityLeft,
+        o.CategoryId, c.Name AS CategoryName, o.CreatedAt,
+        ISNULL(r.UnitsReservedToday, 0) AS UnitsReservedToday
+    FROM JaTakOffers o
+    LEFT JOIN JaTakCategories c
+        ON c.CategoryId = o.CategoryId
+    LEFT JOIN (
+        SELECT OfferId, SUM(Quantity) AS UnitsReservedToday
+        FROM JaTakReservations
+        WHERE ReservedAt >= CAST(SYSUTCDATETIME() AS DATE)
+          AND ReservedAt < DATEADD(DAY, 1, CAST(SYSUTCDATETIME() AS DATE))
+        GROUP BY OfferId
+    ) r ON r.OfferId = o.OfferId
+    WHERE o.IsActive = 1
+    ORDER BY UnitsReservedToday DESC, o.CreatedAt DESC
+    """;
 
             using SqlCommand command =
                 new SqlCommand(query, connection);
@@ -109,6 +119,12 @@ namespace JaTak.DataAccess.Dao
                     QuantityLeft = reader.GetInt32(
                         reader.GetOrdinal("QuantityLeft")),
 
+                    CreatedAt = reader.GetDateTime(
+                        reader.GetOrdinal("CreatedAt")),
+
+                    UnitsReservedToday = reader.GetInt32(
+                        reader.GetOrdinal("UnitsReservedToday")),
+
                     // Category can be NULL if the offer has no category.
                     CategoryId = reader.IsDBNull(reader.GetOrdinal("CategoryId"))
                         ? null
@@ -143,7 +159,7 @@ namespace JaTak.DataAccess.Dao
                 SELECT OfferId, ProductName, Description,
                 ImageUrl, ShopName, Price, IsActive,
                 PickupPoint, PickupStartDateTime, PickupEndDateTime,
-                OriginalPrice, Quantity, QuantityLeft
+                OriginalPrice, Quantity, QuantityLeft, CreatedAt
                 FROM JaTakOffers
                 WHERE OfferId = @OfferId
                 """;
@@ -205,7 +221,10 @@ namespace JaTak.DataAccess.Dao
                         reader.GetOrdinal("Quantity")),
 
                     QuantityLeft = reader.GetInt32(
-                        reader.GetOrdinal("QuantityLeft"))
+                        reader.GetOrdinal("QuantityLeft")),
+
+                    CreatedAt = reader.GetDateTime(
+                        reader.GetOrdinal("CreatedAt"))
                 };
             }
 
@@ -229,7 +248,7 @@ namespace JaTak.DataAccess.Dao
                 SELECT OfferId, ProductName, Description,
                 ImageUrl, ShopName, Price, IsActive,
                 PickupPoint, PickupStartDateTime, PickupEndDateTime,
-                OriginalPrice, Quantity, QuantityLeft
+                OriginalPrice, Quantity, QuantityLeft, CreatedAt
                 FROM dbo.JaTakOffers
                 WHERE ShopOwnerId = @ShopOwnerId
                 ORDER BY OfferId
@@ -259,7 +278,9 @@ namespace JaTak.DataAccess.Dao
                         ? null : reader.GetDateTime(reader.GetOrdinal("PickupEndDateTime")),
                     OriginalPrice = reader.GetDecimal(reader.GetOrdinal("OriginalPrice")),
                     Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
-                    QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft"))
+                    QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft")),
+                    UnitsReservedToday = reader.GetInt32(reader.GetOrdinal("UnitsReservedToday")),
+                    CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt")),
                 };
 
                 offers.Add(offer);

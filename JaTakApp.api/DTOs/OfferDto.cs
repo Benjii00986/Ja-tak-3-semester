@@ -89,5 +89,16 @@ namespace JaTak.WebApi.DTOs
         /// Gets or sets the name of the offer's category.
         /// </summary>
         public string? CategoryName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the creation DateTime of the offer.
+        /// </summary>
+        public DateTime CreatedAt { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the number of units reserved today for the offer.
+        /// </summary>
+        public int UnitsReservedToday { get; set; }
     }
 }

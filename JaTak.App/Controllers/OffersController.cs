@@ -64,17 +64,30 @@ namespace JaTak.App.Controllers
 
             var sections = new OfferSectionsViewModel
             {
-                // Temporary placeholder: first four offers.
-                PopularOffers = offers.Take(4).ToList(),
+                // Displays the 4 offers with the highest quantity as a temporary popularity indicator.
+                PopularOffers = offers
+                    .Where(o => o.QuantityLeft > 0 && o.UnitsReservedToday > 0)
+                    .OrderByDescending(o => o.UnitsReservedToday)
+                    .Take(4)
+                    .ToList(),
 
-                // Temporary placeholder: API's current ordering.
-                NewOffers = offers.Take(4).ToList(),
+                // Displays the four most recently created active offers.
+                NewOffers = offers
+                    .Where(o => o.QuantityLeft > 0)
+                    .OrderByDescending(o => o.CreatedAt)
+                    .Take(4)
+                    .ToList(),
 
                 // Offers with 1-5 units remaining.
                 AlmostSoldOutOffers = offers
-                    .Where(o => o.QuantityLeft >= 1 &&
-                                o.QuantityLeft <= 5)
-                    .ToList()
+                   .Where(o => o.QuantityLeft > 0 && o.QuantityLeft <= 5)
+                   .ToList(),
+
+                // Displays all active offers, ordered by creation date.
+                AllOffers = offers
+                   .Where(o => o.QuantityLeft > 0)
+                   .OrderByDescending(o => o.CreatedAt)
+                   .ToList(),
             };
 
             return View(sections);

@@ -62,6 +62,9 @@ builder.Services.AddScoped<UserApiService>();
 // Registers MVC controllers and views.
 builder.Services.AddControllersWithViews();
 
+// Registers the category service for dependency injection.
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+
 // Builds the application.
 var app = builder.Build();
 

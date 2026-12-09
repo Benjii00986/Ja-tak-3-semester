@@ -7,5 +7,7 @@ namespace JaTak.App.Models
         public List<OfferViewModel> NewOffers { get; set; } = new();
 
         public List<OfferViewModel> AlmostSoldOutOffers { get; set; } = new();
+
+        public List<OfferViewModel> AllOffers { get; set; } = new();
     }
 }

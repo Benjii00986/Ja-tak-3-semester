@@ -10,7 +10,9 @@ namespace JaTak.App.Controllers
     {
         private readonly IHttpClientFactory _httpClientFactory;
 
-        public MyReservationsController(IHttpClientFactory httpClientFactory)
+        public MyReservationsController(
+            IHttpClientFactory httpClientFactory,
+            IConfiguration configuration)
         {
             _httpClientFactory = httpClientFactory;
         }
