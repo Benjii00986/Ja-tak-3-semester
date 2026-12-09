@@ -69,5 +69,16 @@ namespace JaTak.WebApi.DTOs
         /// Gets or sets the remaining quantity available.
         /// </summary>
         public int QuantityLeft { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the ID of the offer's category.
+        /// </summary>
+        public int? CategoryId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the offer's category.
+        /// </summary>
+        public string? CategoryName { get; set; }
     }
 }

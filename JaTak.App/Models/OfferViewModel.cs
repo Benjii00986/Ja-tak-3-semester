@@ -114,11 +114,11 @@ namespace JaTak.App.Models
         /// <summary>
         /// Gets or sets the category identifier of the offer.
         /// </summary>
-        public int CategoryId { get; set; }
+        public int? CategoryId { get; set; }
 
         /// <summary>
         /// Gets or sets the display name of the offer's category.
         /// </summary>
-        public int CategoryName { get; set; }
+        public string? CategoryName { get; set; }
     }
 }
