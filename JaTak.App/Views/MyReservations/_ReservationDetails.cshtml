@@ -2,7 +2,7 @@
 
 <div class="reservation-details">
 
-    <img src="~/images/@Model.ImageUrl" alt="@Model.ProductName" class="reservation-details-image" />
+    <img src="@($"https://localhost:7217/images/{Model.ImageUrl}")" alt="@Model.ProductName" class="reservation-details-image" />
 
     <h4>@Model.ProductName</h4>
 

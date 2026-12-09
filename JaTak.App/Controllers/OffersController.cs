@@ -61,7 +61,6 @@ namespace JaTak.App.Controllers
 
             var client = _httpClientFactory.CreateClient("JaTakApi");
 
-            // Uses the category filter from the API if a category is selected.
             string offersUrl = categoryId.HasValue
                 ? $"api/Offers?categoryId={categoryId}"
                 : "api/Offers";
@@ -69,7 +68,6 @@ namespace JaTak.App.Controllers
             var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
                 offersUrl) ?? new List<OfferViewModel>();
 
-            // Retrieves all categories so they can be shown on the offers page.
             var categories = await client.GetFromJsonAsync<List<CategoryViewModel>>(
                 "api/Categories") ?? new List<CategoryViewModel>();
 
@@ -80,48 +78,30 @@ namespace JaTak.App.Controllers
                 SelectedCategoryId = categoryId,
                 CategoryOffers = offers,
 
-                // Popular offers: top 4 by reservations today
+                // Popular offers
                 PopularOffers = offers
-        .Where(o => o.QuantityLeft > 0 && o.UnitsReservedToday > 0)
-        .OrderByDescending(o => o.UnitsReservedToday)
-        .Take(4)
-        .ToList(),
+                    .Where(o => o.QuantityLeft > 0 && o.UnitsReservedToday > 0)
+                    .OrderByDescending(o => o.UnitsReservedToday)
+                    .Take(4)
+                    .ToList(),
 
-                // Newest offers: 4 most recently created
+                // Newest offers
                 NewOffers = offers
-        .Where(o => o.QuantityLeft > 0)
-        .OrderByDescending(o => o.CreatedAt)
-        .Take(4)
-        .ToList(),
-
-                // Almost sold out: 1–5 remaining
-                AlmostSoldOutOffers = offers
-        .Where(o => o.QuantityLeft >= 1 && o.QuantityLeft <= 5)
-        .ToList(),
-
-                // All available offers
-                AllOffers = offers
-        .Where(o => o.QuantityLeft > 0)
-        .ToList()
-            };
-
-            // Displays the four most recently created active offers.
-            NewOffers = offers
                     .Where(o => o.QuantityLeft > 0)
                     .OrderByDescending(o => o.CreatedAt)
                     .Take(4)
                     .ToList(),
 
-                // Offers with 1-5 units remaining.
+                // Almost sold out
                 AlmostSoldOutOffers = offers
-                   .Where(o => o.QuantityLeft > 0 && o.QuantityLeft <= 5)
-                   .ToList(),
+                    .Where(o => o.QuantityLeft >= 1 && o.QuantityLeft <= 5)
+                    .ToList(),
 
-                // Displays all active offers, ordered by creation date.
+                // All available offers
                 AllOffers = offers
-                   .Where(o => o.QuantityLeft > 0)
-                   .OrderByDescending(o => o.CreatedAt)
-                   .ToList(),
+                    .Where(o => o.QuantityLeft > 0)
+                    .OrderByDescending(o => o.CreatedAt)
+                    .ToList()
             };
 
             return View(sections);
