@@ -628,7 +628,7 @@ body {
         justify-content: center;
     }
 
-/* Category list on the offers page (US-21) */
+/* Category list on the offers page */
 .category-list {
     display: flex;
     flex-wrap: wrap;
@@ -651,3 +651,23 @@ body {
         background-color: #015a3e; /* Dark Green */
         color: #fff; /* White */
     }
+
+
+/* Message when a category has no offers */
+.empty-category {
+    padding: 48px 24px;
+    border: 2px dashed #adb5bd; /* Gray */
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty-category-title {
+    margin-bottom: 8px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.empty-category-text {
+    margin-bottom: 0;
+    color: #6c757d; /* Dark Gray */
+}
