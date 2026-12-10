@@ -38,6 +38,7 @@
 
             <a asp-controller="Offers"
                asp-action="Index"
+               asp-route-city="@Model.SelectedCity"
                class="category-chip @(Model.SelectedCategoryId == null ? "active" : "")">
                 Alle
             </a>
@@ -47,6 +48,7 @@
                 <a asp-controller="Offers"
                    asp-action="Index"
                    asp-route-categoryId="@category.CategoryId"
+                   asp-route-city="@Model.SelectedCity"
                    class="category-chip @(category.CategoryId == Model.SelectedCategoryId ? "active" : "")">
                     @category.Name
                 </a>

@@ -39,6 +39,8 @@ namespace JaTak.DataAccess.Models
 
         public int ShopOwnerId { get; set; }
 
+        public string? City { get; set; }
+
         public int? CategoryId { get; set; }
 
         public string? CategoryName { get; set; }

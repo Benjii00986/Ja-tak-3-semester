@@ -4,7 +4,7 @@ namespace JaTak.BusinessLogic.Services.Interfaces
 {
     public interface IOfferService
     {
-        Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null);
+        Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null, string? city = null);
 
         Task<Offer?> GetOfferByIdAsync(int offerId);
 
