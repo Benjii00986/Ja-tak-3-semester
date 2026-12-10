@@ -31,12 +31,19 @@ namespace JaTak.DesktopApp
             dtpPickupStart.ValueChanged += ClearValidationHighlight;
             dtpPickupEnd.ValueChanged += ClearValidationHighlight;
             cmbCategory.SelectedIndexChanged += ClearValidationHighlight;
+            cmbCity.SelectedIndexChanged += ClearValidationHighlight;
         }
 
         private async void CreateOfferForm_Load(object sender, EventArgs e)
         {
             dtpPickupStart.Value = DateTime.Now.AddHours(1);
             dtpPickupEnd.Value = DateTime.Now.AddHours(3);
+
+            cmbCity.Items.Clear();
+            cmbCity.Items.AddRange(new object[]
+            {
+                "København", "Aarhus", "Odense", "Aalborg"
+            });
 
             await LoadCategoriesAsync();
         }
@@ -108,7 +115,8 @@ namespace JaTak.DesktopApp
                 Quantity = int.Parse(txtQuantity.Text),
                 PickupStartDateTime = dtpPickupStart.Value,
                 PickupEndDateTime = dtpPickupEnd.Value,
-                CategoryId = (int?)cmbCategory.SelectedValue
+                CategoryId = (int?)cmbCategory.SelectedValue,
+                City = cmbCity.SelectedItem?.ToString()?.Trim()
             };
 
             try
@@ -279,6 +287,13 @@ namespace JaTak.DesktopApp
                 valid = false;
             }
 
+            if (cmbCity.SelectedIndex < 0)
+            {
+                SetError(lblCityError, "By skal vælges.");
+                MarkInvalid(cmbCity);
+                valid = false;
+            }
+
             return valid;
         }
 
@@ -300,7 +315,8 @@ namespace JaTak.DesktopApp
                 lblQuantityError,
                 lblPickupTimeError,
                 lblImageError,
-                lblCategoryError
+                lblCategoryError,
+                lblCityError
             };
 
             foreach (Label label in labels)
@@ -328,6 +344,7 @@ namespace JaTak.DesktopApp
             txtQuantity.BackColor = Color.White;
             picProductImage.BackColor = Color.White;
             cmbCategory.BackColor = Color.White;
+            cmbCity.BackColor = Color.White;
         }
 
         private void ClearValidationHighlight(object? sender, EventArgs e)

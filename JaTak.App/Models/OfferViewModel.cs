@@ -130,5 +130,10 @@ namespace JaTak.App.Models
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the City.
+        /// </summary>
+        public string? City { get; set; }
     }
 }

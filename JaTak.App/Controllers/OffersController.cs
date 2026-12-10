@@ -35,7 +35,8 @@ namespace JaTak.App.Controllers
         /// Synchronizes the authenticated user with the API.
         /// </summary>
         /// <param name="categoryId">Optional category ID used to filter the offers.</param>
-        public async Task<IActionResult> Index(int? categoryId)
+        /// <param name="city"> Optional city name used to filter the offers.</param>
+        public async Task<IActionResult> Index(int? categoryId, string? city)
         {
             if (User.Identity?.IsAuthenticated == true)
             {
@@ -61,8 +62,18 @@ namespace JaTak.App.Controllers
 
             var client = _httpClientFactory.CreateClient("JaTakApi");
 
-            string offersUrl = categoryId.HasValue
-                ? $"api/Offers?categoryId={categoryId}"
+            var queryParams = new List<string>();
+            if (categoryId.HasValue)
+            {
+                queryParams.Add($"categoryId={categoryId.Value}");
+            }
+            if (!string.IsNullOrWhiteSpace(city))
+            {
+                queryParams.Add($"city={Uri.EscapeDataString(city.Trim())}");
+            }
+
+            string offersUrl = queryParams.Count > 0
+                ? $"api/Offers?{string.Join("&", queryParams)}"
                 : "api/Offers";
 
             var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
@@ -76,20 +87,19 @@ namespace JaTak.App.Controllers
                 // Category filtering
                 Categories = categories,
                 SelectedCategoryId = categoryId,
+                SelectedCity = string.IsNullOrWhiteSpace(city) ? null : city.Trim(),
                 CategoryOffers = offers,
 
                 // Popular offers
                 PopularOffers = offers
                     .Where(o => o.QuantityLeft > 0 && o.UnitsReservedToday > 0)
                     .OrderByDescending(o => o.UnitsReservedToday)
-                    .Take(4)
                     .ToList(),
 
                 // Newest offers
                 NewOffers = offers
                     .Where(o => o.QuantityLeft > 0)
                     .OrderByDescending(o => o.CreatedAt)
-                    .Take(4)
                     .ToList(),
 
                 // Almost sold out
@@ -199,6 +209,58 @@ namespace JaTak.App.Controllers
         private class ErrorResponse
         {
             public string? Message { get; set; }
+        }
+
+        /// <summary>
+        /// Retrieves active offers and filters them according to the selected homepage section.
+        /// Displays the matching offers with a corresponding section title.
+        /// </summary>
+        /// <param name="section">The homepage offer section used to filter and sort offers.</param>
+        /// <returns>
+        /// The ShowAll view containing filtered offers, or NotFound if the section is invalid.
+        /// </returns>
+        [HttpGet]
+        public async Task<IActionResult> ShowAll(string section)
+        {
+            var client = _httpClientFactory.CreateClient("JaTakApi");
+
+            var offers = await client.GetFromJsonAsync<List<OfferViewModel>>(
+                "api/Offers");
+
+            if (offers == null)
+                return NotFound();
+
+            var filteredOffers = section switch
+            {
+                "popularOffers" => offers
+                    .Where(o => o.QuantityLeft > 0 && o.UnitsReservedToday > 0)
+                    .OrderByDescending(o => o.UnitsReservedToday)
+                    .ToList(),
+
+                "newOffers" => offers
+                    .Where(o => o.QuantityLeft > 0)
+                    .OrderByDescending(o => o.CreatedAt)
+                    .ToList(),
+
+                "almostSoldOutOffers" => offers
+                    .Where(o => o.QuantityLeft >= 1 && o.QuantityLeft <= 5)
+                    .ToList(),
+
+                _ => null
+            };
+
+            if (filteredOffers == null)
+                return NotFound();
+
+            ViewBag.SectionTitle = section switch
+            {
+                "popularOffers" => "Mest populære tilbud i dag",
+                "newOffers" => "Nyeste tilbud",
+                "almostSoldOutOffers" => "Snart udsolgt",
+                _ => "Tilbud"
+            };
+
+            return View(filteredOffers);
         }
     }
 }

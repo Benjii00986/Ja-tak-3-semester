@@ -32,9 +32,9 @@ namespace JaTak.BusinessLogic.Services
         /// <returns>
         /// A list containing all active offers.
         /// </returns>
-        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null)
+        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null, string? city = null)
         {
-            return await _offerDao.GetActiveOffersAsync(categoryId);
+            return await _offerDao.GetActiveOffersAsync(categoryId, city);
         }
 
         /// <summary>
@@ -108,6 +108,11 @@ namespace JaTak.BusinessLogic.Services
             if (offer.PickupEndDateTime <= offer.PickupStartDateTime)
             {
                 throw new ArgumentException("Sluttidspunktet skal være efter starttidspunktet.");
+            }
+
+            if (string.IsNullOrWhiteSpace(offer.City))
+            {
+                throw new ArgumentException("By skal udfyldes");
             }
 
             // Description and image are optional, so empty values are saved as empty text.

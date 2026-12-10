@@ -24,7 +24,7 @@ namespace JaTak.DataAccess.Dao
         /// Retrieves active offers, optionally filtered by category, including
         /// the number of units reserved today.
         /// </summary>
-        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null)
+        public async Task<List<Offer>> GetActiveOffersAsync(int? categoryId = null, string? city = null)
         {
             var offers = new List<Offer>();
 
@@ -49,7 +49,8 @@ namespace JaTak.DataAccess.Dao
                     o.CategoryId,
                     c.Name AS CategoryName,
                     o.CreatedAt,
-                    ISNULL(r.UnitsReservedToday, 0) AS UnitsReservedToday
+                    ISNULL(r.UnitsReservedToday, 0) AS UnitsReservedToday,
+                    o.City
                 FROM dbo.JaTakOffers AS o
                 LEFT JOIN dbo.JaTakCategories AS c
                     ON c.CategoryId = o.CategoryId
@@ -64,6 +65,7 @@ namespace JaTak.DataAccess.Dao
                     ON r.OfferId = o.OfferId
                 WHERE o.IsActive = 1
                   AND (@CategoryId IS NULL OR o.CategoryId = @CategoryId)
+                  AND (@City IS NULL OR LTRIM(RTRIM(@City)) = '' OR o.City = @City)
                 ORDER BY ISNULL(r.UnitsReservedToday, 0) DESC, o.CreatedAt DESC;";
 
             await using SqlCommand command = new(query, connection);
@@ -71,6 +73,8 @@ namespace JaTak.DataAccess.Dao
             {
                 Value = categoryId.HasValue ? categoryId.Value : DBNull.Value
             });
+
+            command.Parameters.AddWithValue("@City", string.IsNullOrWhiteSpace(city) ? DBNull.Value : city.Trim());
 
             await using SqlDataReader reader = await command.ExecuteReaderAsync();
             while (await reader.ReadAsync())
@@ -97,7 +101,10 @@ namespace JaTak.DataAccess.Dao
                         ? null
                         : reader.GetString(reader.GetOrdinal("CategoryName")),
                     CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt")),
-                    UnitsReservedToday = reader.GetInt32(reader.GetOrdinal("UnitsReservedToday"))
+                    UnitsReservedToday = reader.GetInt32(reader.GetOrdinal("UnitsReservedToday")),
+                    City = reader.IsDBNull(reader.GetOrdinal("City"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("City"))
                 });
             }
 
@@ -199,12 +206,12 @@ namespace JaTak.DataAccess.Dao
                 INSERT INTO dbo.JaTakOffers
                     (ProductName, Description, ImageUrl, ShopName, Price, IsActive,
                      PickupPoint, PickupStartDateTime, PickupEndDateTime, OriginalPrice,
-                     Quantity, QuantityLeft, ShopOwnerId, CategoryId)
+                     Quantity, QuantityLeft, ShopOwnerId, CategoryId, City)
                 OUTPUT INSERTED.OfferId
                 VALUES
                     (@ProductName, @Description, @ImageUrl, @ShopName, @Price, 0,
                      @PickupPoint, @PickupStartDateTime, @PickupEndDateTime, @OriginalPrice,
-                     @Quantity, @Quantity, @ShopOwnerId, @CategoryId);";
+                     @Quantity, @Quantity, @ShopOwnerId, @CategoryId, @City);";
 
             await using SqlConnection connection = _connectionFactory.CreateConnection();
             await connection.OpenAsync();
@@ -227,6 +234,7 @@ namespace JaTak.DataAccess.Dao
             command.Parameters.AddWithValue("@Quantity", offer.Quantity);
             command.Parameters.AddWithValue("@ShopOwnerId", offer.ShopOwnerId);
             command.Parameters.AddWithValue("@CategoryId", (object?)offer.CategoryId ?? DBNull.Value);
+            command.Parameters.AddWithValue("@City", string.IsNullOrWhiteSpace(offer.City) ? DBNull.Value : offer.City.Trim());
 
             object? result = await command.ExecuteScalarAsync();
             return Convert.ToInt32(result);

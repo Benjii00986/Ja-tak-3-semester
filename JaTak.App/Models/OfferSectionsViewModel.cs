@@ -15,5 +15,7 @@ namespace JaTak.App.Models
         public int? SelectedCategoryId { get; set; }
 
         public List<OfferViewModel> CategoryOffers { get; set; } = new();
+
+        public string? SelectedCity { get; set; }
     }
 }

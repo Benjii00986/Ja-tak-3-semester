@@ -38,6 +38,7 @@
 
             <a asp-controller="Offers"
                asp-action="Index"
+               asp-route-city="@Model.SelectedCity"
                class="category-chip @(Model.SelectedCategoryId == null ? "active" : "")">
                 Alle
             </a>
@@ -47,6 +48,7 @@
                 <a asp-controller="Offers"
                    asp-action="Index"
                    asp-route-categoryId="@category.CategoryId"
+                   asp-route-city="@Model.SelectedCity"
                    class="category-chip @(category.CategoryId == Model.SelectedCategoryId ? "active" : "")">
                     @category.Name
                 </a>
@@ -88,44 +90,38 @@
 
     @if (selectedCategory == null && Model.PopularOffers.Any())
     {
-        <section class="offer-section">
-            <h2>Mest populære tilbud i dag</h2>
-
-            <div class="offers-grid">
-                @foreach (var offer in Model.PopularOffers)
-                {
-                    @await Html.PartialAsync("_OfferCard", offer)
-                }
-            </div>
-        </section>
+        @await Html.PartialAsync(
+            "_OfferNavigation",
+            Model.PopularOffers,
+            new ViewDataDictionary(ViewData)
+            {
+                ["SectionTitle"] = "Mest populære tilbud i dag",
+                ["SectionId"] = "popularOffers"
+            })
     }
 
     @if (selectedCategory == null && Model.NewOffers.Any())
     {
-        <section class="offer-section">
-            <h2>Nyeste tilbud</h2>
-
-            <div class="offers-grid">
-                @foreach (var offer in Model.NewOffers)
-                {
-                    @await Html.PartialAsync("_OfferCard", offer)
-                }
-            </div>
-        </section>
+        @await Html.PartialAsync(
+            "_OfferNavigation",
+            Model.NewOffers,
+            new ViewDataDictionary(ViewData)
+            {
+                ["SectionTitle"] = "Nyeste tilbud",
+                ["SectionId"] = "newOffers"
+            })
     }
 
     @if (selectedCategory == null && Model.AlmostSoldOutOffers.Any())
     {
-        <section class="offer-section">
-            <h2>Snart udsolgt</h2>
-
-            <div class="offers-grid">
-                @foreach (var offer in Model.AlmostSoldOutOffers)
-                {
-                    @await Html.PartialAsync("_OfferCard", offer)
-                }
-            </div>
-        </section>
+        @await Html.PartialAsync(
+            "_OfferNavigation",
+            Model.AlmostSoldOutOffers,
+            new ViewDataDictionary(ViewData)
+            {
+                ["SectionTitle"] = "Snart udsolgt",
+                ["SectionId"] = "almostSoldOutOffers"
+            })
     }
 
 </div>
