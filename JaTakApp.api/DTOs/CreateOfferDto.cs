@@ -27,5 +27,7 @@ namespace JaTak.WebApi.DTOs
         public DateTime? PickupStartDateTime { get; set; }
 
         public DateTime? PickupEndDateTime { get; set; }
+
+        public int? CategoryId { get; set; }
     }
 }

@@ -199,12 +199,12 @@ namespace JaTak.DataAccess.Dao
                 INSERT INTO dbo.JaTakOffers
                     (ProductName, Description, ImageUrl, ShopName, Price, IsActive,
                      PickupPoint, PickupStartDateTime, PickupEndDateTime, OriginalPrice,
-                     Quantity, QuantityLeft, ShopOwnerId)
+                     Quantity, QuantityLeft, ShopOwnerId, CategoryId)
                 OUTPUT INSERTED.OfferId
                 VALUES
                     (@ProductName, @Description, @ImageUrl, @ShopName, @Price, 0,
                      @PickupPoint, @PickupStartDateTime, @PickupEndDateTime, @OriginalPrice,
-                     @Quantity, @Quantity, @ShopOwnerId);";
+                     @Quantity, @Quantity, @ShopOwnerId, @CategoryId);";
 
             await using SqlConnection connection = _connectionFactory.CreateConnection();
             await connection.OpenAsync();
@@ -226,6 +226,7 @@ namespace JaTak.DataAccess.Dao
             command.Parameters.AddWithValue("@OriginalPrice", offer.OriginalPrice);
             command.Parameters.AddWithValue("@Quantity", offer.Quantity);
             command.Parameters.AddWithValue("@ShopOwnerId", offer.ShopOwnerId);
+            command.Parameters.AddWithValue("@CategoryId", (object?)offer.CategoryId ?? DBNull.Value);
 
             object? result = await command.ExecuteScalarAsync();
             return Convert.ToInt32(result);
