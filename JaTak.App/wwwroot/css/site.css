@@ -85,7 +85,7 @@ body {
     background: white;
     min-width: 0;
     width: 100%;
-    height: 310px;
+    height: auto;
     min-height: 310px;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -175,6 +175,13 @@ body {
 }
 
 /* Responsive layout */
+
+
+@media (max-width: 1200px) {
+    .offers-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
 
 @media (max-width: 992px) {
     .offers-grid {
@@ -609,24 +616,25 @@ body {
 }
 /* Store cards */
 
-    .store-card {
-        height: 300px;
-        text-decoration: none;
-        color: inherit;
+.store-card {
+    height: auto;
+    min-height: 0;
+    text-decoration: none;
+    color: inherit;
 }
 
-    .store-initial {
-        width: 110px;
-        height: 110px;
-        border-radius: 50%;
-        background: #015a3e; /* Dark Green */
-        color: white;
-        font-size: 56px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+.store-initial {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #015a3e; /* Dark Green */
+    color: white;
+    font-size: 56px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 /* Category list on the offers page */
 .category-list {
@@ -670,4 +678,80 @@ body {
 .empty-category-text {
     margin-bottom: 0;
     color: #6c757d; /* Dark Gray */
+}
+
+/* Navigation buttons (US-25) */
+
+.jatak-header .navbar-nav {
+    gap: 8px;
+}
+
+    .jatak-header .navbar-nav .nav-link {
+        border: 2px solid #015a3e; /* Dark Green */
+        border-radius: 999px;
+        padding: 6px 16px;
+        text-align: center;
+    }
+
+        .jatak-header .navbar-nav .nav-link:hover {
+            background-color: #015a3e; /* Dark Green */
+            color: #fff !important; /* White */
+        }
+
+/* Larger navigation buttons on mobile. */
+
+@media (max-width: 767px) {
+    .jatak-header .navbar-nav {
+        padding-top: 12px;
+    }
+
+        .jatak-header .navbar-nav .nav-link {
+            padding: 10px 18px;
+        }
+
+    #cityDropdownButton {
+        width: 100%;
+    }
+}
+
+/* Mobile layout and spacing (US-25) */
+
+@media (max-width: 576px) {
+    .my-reservations-container {
+        min-height: 0;
+        border-radius: 24px;
+    }
+
+    .my-reservations-header {
+        padding: 24px 16px 20px;
+    }
+
+        .my-reservations-header h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+    .reservation-tabs {
+        gap: 10px;
+    }
+
+    .reservation-tab {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 18px;
+    }
+
+    .reservations-content {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .offer-details-footer {
+        grid-template-columns: auto 1fr;
+    }
+
+    .jatak-reserve-button {
+        justify-self: end;
+    }
 }
