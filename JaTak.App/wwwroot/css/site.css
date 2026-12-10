@@ -616,8 +616,7 @@ body {
     margin-bottom: 0;
     color: #6c757d; /* Dark Gray */
 }
-
-/* Offer section header */
+    /* Offer section header */
 
 .offer-section-header {
     display: flex;
@@ -820,7 +819,8 @@ body {
         grid-template-columns: auto 1fr;
     }
 
-    .jatak-reserve-button {
-        justify-self: end;
+        .jatak-reserve-button {
+            justify-self: end;
+        }
     }
 }
