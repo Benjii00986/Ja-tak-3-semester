@@ -136,3 +136,20 @@ document.querySelectorAll(".reservation-card").forEach(function (item) {
         bootstrap.Modal.getOrCreateInstance(modalElement).show();
     });
 });
+
+// Scrolls the offers carousel left or right by 4 cards.
+function scrollOffers(button, direction) {
+    const section = button.closest(".offer-section");
+    const carousel = section.querySelector(".offers-carousel");
+    const card = carousel.querySelector(".offer-card");
+
+    if (!card) return;
+
+    const gap = 16;
+    const scrollAmount = (card.offsetWidth + gap) * 4;
+
+    carousel.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+    });
+}
