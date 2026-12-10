@@ -30,12 +30,20 @@ namespace JaTak.DesktopApp
 
             dtpPickupStart.ValueChanged += ClearValidationHighlight;
             dtpPickupEnd.ValueChanged += ClearValidationHighlight;
+
+            cmbCity.SelectedIndexChanged += ClearValidationHighlight;
         }
 
         private void CreateOfferForm_Load(object sender, EventArgs e)
         {
             dtpPickupStart.Value = DateTime.Now.AddHours(1);
             dtpPickupEnd.Value = DateTime.Now.AddHours(3);
+
+            cmbCity.Items.Clear();
+            cmbCity.Items.AddRange(new object[]
+            {
+                "København", "Aarhus", "Odense", "Aalborg"
+            });
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -77,7 +85,8 @@ namespace JaTak.DesktopApp
                 PickupPoint = txtPickupPoint.Text.Trim(),
                 Quantity = int.Parse(txtQuantity.Text),
                 PickupStartDateTime = dtpPickupStart.Value,
-                PickupEndDateTime = dtpPickupEnd.Value
+                PickupEndDateTime = dtpPickupEnd.Value,
+                City = cmbCity.SelectedItem?.ToString()?.Trim()
             };
 
             try
@@ -240,6 +249,13 @@ namespace JaTak.DesktopApp
                 valid = false;
             }
 
+            if (cmbCity.SelectedIndex < 0)
+            {
+                SetError(lblCityError, "By skal vælges.");
+                MarkInvalid(cmbCity);
+                valid = false;
+            }
+
             return valid;
         }
 
@@ -260,7 +276,8 @@ namespace JaTak.DesktopApp
                 lblPickupPointError,
                 lblQuantityError,
                 lblPickupTimeError,
-                lblImageError
+                lblImageError,
+                lblCityError
             };
 
             foreach (Label label in labels)
@@ -287,6 +304,7 @@ namespace JaTak.DesktopApp
             txtPickupPoint.BackColor = Color.White;
             txtQuantity.BackColor = Color.White;
             picProductImage.BackColor = Color.White;
+            cmbCity.BackColor = Color.White;
         }
 
         private void ClearValidationHighlight(object? sender, EventArgs e)

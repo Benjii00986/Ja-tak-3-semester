@@ -110,6 +110,11 @@ namespace JaTak.BusinessLogic.Services
                 throw new ArgumentException("Sluttidspunktet skal være efter starttidspunktet.");
             }
 
+            if (string.IsNullOrWhiteSpace(offer.City))
+            {
+                throw new ArgumentException("By skal udfyldes");
+            }
+
             // Description and image are optional, so empty values are saved as empty text.
             if (offer.Description == null)
             {

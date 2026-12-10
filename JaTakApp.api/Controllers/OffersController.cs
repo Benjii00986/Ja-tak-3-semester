@@ -210,7 +210,8 @@ namespace JaTak.WebApi.Controllers
                 Quantity = createOfferDto.Quantity,
                 PickupStartDateTime = createOfferDto.PickupStartDateTime,
                 PickupEndDateTime = createOfferDto.PickupEndDateTime,
-                ShopOwnerId = TestShopOwnerId
+                ShopOwnerId = TestShopOwnerId,
+                City = createOfferDto.City
             };
 
             try
