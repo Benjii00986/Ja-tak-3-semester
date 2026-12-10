@@ -176,7 +176,6 @@ body {
 
 /* Responsive layout */
 
-
 @media (max-width: 1200px) {
     .offers-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -616,210 +615,212 @@ body {
 .empty-category-text {
     margin-bottom: 0;
     color: #6c757d; /* Dark Gray */
+}
 
-    /* Offer section header */
+/* Offer section header */
 
-    .offer-section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
+.offer-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .offer-section-header h2 {
+        margin-bottom: 0;
     }
 
-        .offer-section-header h2 {
-            margin-bottom: 0;
-        }
+.carousel-controls {
+    display: flex;
+    gap: 8px;
+}
 
-    .carousel-controls {
-        display: flex;
-        gap: 8px;
+/* Previous and next carousel buttons */
+
+.carousel-arrow {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #015a3e; /* Dark Green */
+    border-radius: 50%;
+    background: white;
+    color: #015a3e; /* Dark Green */
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .carousel-arrow:hover {
+        background: #015a3e; /* Dark Green */
+        color: white;
     }
-    /* Previous and next carousel buttons */
 
-    .carousel-arrow {
-        width: 40px;
-        height: 40px;
-        border: 2px solid #015a3e; /* Dark Green */
-        border-radius: 50%;
-        background: white;
-        color: #015a3e; /* Dark Green */
-        cursor: pointer;
-        font-size: 20px;
-        transition: background 0.2s, color 0.2s;
+/* Horizontal offers carousel */
+
+.offers-carousel {
+    display: grid;
+    padding: 8px;
+    margin: -8px;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 48px) / 4);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+    .offers-carousel::-webkit-scrollbar {
+        display: none;
     }
 
-        .carousel-arrow:hover {
-            background: #015a3e; /* Dark Green */
-            color: white;
-        }
+    .offers-carousel .offer-card {
+        width: 100%;
+        min-width: 0;
+    }
 
-    /* Horizontal offers carousel */
+/* Responsive carousel layout */
 
+@media (max-width: 992px) {
     .offers-carousel {
-        display: grid;
-        padding: 8px;
-        margin: -8px;
-        grid-auto-flow: column;
-        grid-auto-columns: calc((100% - 48px) / 4);
-        gap: 16px;
-        overflow-x: auto;
-        scroll-behavior: smooth;
-        scrollbar-width: none;
+        grid-auto-columns: calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width: 576px) {
+    .offers-carousel {
+        grid-auto-columns: 85%;
+    }
+}
+
+/* Offer section actions */
+
+.offer-section-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Se alle button */
+
+.show-all-link {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 2px solid #015a3e; /* Dark Green */
+    border-radius: 6px;
+    color: #015a3e; /* Dark Green */
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .show-all-link:hover {
+        background-color: #015a3e; /* Dark Green */
+        color: white;
+        text-decoration: none;
     }
 
-        .offers-carousel::-webkit-scrollbar {
-            display: none;
-        }
+/* Back to Frontpage button */
 
-        .offers-carousel .offer-card {
-            width: 100%;
-            min-width: 0;
-        }
+.back-to-home {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 24px;
+    border: 1px solid #6c757d; /* Gray */
+    border-radius: 999px;
+    background-color: white;
+    color: #6c757d; /* Gray */
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-    /* Responsive carousel layout */
-
-    @media (max-width: 992px) {
-        .offers-carousel {
-            grid-auto-columns: calc((100% - 16px) / 2);
-        }
+    .back-to-home:hover {
+        background-color: #6c757d; /* Gray */
+        color: white;
+        text-decoration: none;
     }
 
-    @media (max-width: 576px) {
-        .offers-carousel {
-            grid-auto-columns: 85%;
-        }
+/* Show All page heading spacing */
+
+.show-all-header {
+    margin-bottom: 24px;
+}
+
+    .show-all-header h1 {
+        margin-bottom: 0;
     }
 
-    /* Offer section actions */
+/* Navigation buttons */
 
-    .offer-section-actions {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-    }
-    /* Se alle button */
+.jatak-header .navbar-nav {
+    gap: 8px;
+}
 
-    .show-all-link {
-        display: inline-block;
-        padding: 6px 14px;
+    .jatak-header .navbar-nav .nav-link {
         border: 2px solid #015a3e; /* Dark Green */
-        border-radius: 6px;
-        color: #015a3e; /* Dark Green */
-        font-weight: 600;
-        text-decoration: none;
-        transition: background-color 0.2s, color 0.2s;
-    }
-
-        .show-all-link:hover {
-            background-color: #015a3e; /* Dark Green */
-            color: white;
-            text-decoration: none;
-        }
-
-    /* Back to Frontpage button */
-
-    .back-to-home {
-        display: inline-block;
-        margin-bottom: 20px;
-        padding: 6px 24px;
-        border: 1px solid #6c757d; /* Gray */
         border-radius: 999px;
-        background-color: white;
-        color: #6c757d; /* Gray */
-        font-size: 15px;
-        text-decoration: none;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        padding: 6px 16px;
+        text-align: center;
     }
 
-        .back-to-home:hover {
-            background-color: #6c757d; /* Gray */
-            color: white;
-            text-decoration: none;
+        .jatak-header .navbar-nav .nav-link:hover {
+            background-color: #015a3e; /* Dark Green */
+            color: #fff !important; /* White */
         }
 
-    /* Show All page heading spacing */
+/* Larger navigation buttons on mobile. */
 
-    .show-all-header {
-        margin-bottom: 24px;
-    }
-
-        .show-all-header h1 {
-            margin-bottom: 0;
-        }
-
-    /* Navigation buttons (US-25) */
-
+@media (max-width: 767px) {
     .jatak-header .navbar-nav {
-        gap: 8px;
+        padding-top: 12px;
     }
 
         .jatak-header .navbar-nav .nav-link {
-            border: 2px solid #015a3e; /* Dark Green */
-            border-radius: 999px;
-            padding: 6px 16px;
-            text-align: center;
+            padding: 10px 18px;
         }
 
-            .jatak-header .navbar-nav .nav-link:hover {
-                background-color: #015a3e; /* Dark Green */
-                color: #fff !important; /* White */
-            }
+    #cityDropdownButton {
+        width: 100%;
+    }
+}
 
-    /* Larger navigation buttons on mobile. */
+/* Mobile layout and spacing */
 
-    @media (max-width: 767px) {
-        .jatak-header .navbar-nav {
-            padding-top: 12px;
-        }
-
-            .jatak-header .navbar-nav .nav-link {
-                padding: 10px 18px;
-            }
-
-        #cityDropdownButton {
-            width: 100%;
-        }
+@media (max-width: 576px) {
+    .my-reservations-container {
+        min-height: 0;
+        border-radius: 24px;
     }
 
-    /* Mobile layout and spacing (US-25) */
+    .my-reservations-header {
+        padding: 24px 16px 20px;
+    }
 
-    @media (max-width: 576px) {
-        .my-reservations-container {
-            min-height: 0;
-            border-radius: 24px;
+        .my-reservations-header h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
         }
 
-        .my-reservations-header {
-            padding: 24px 16px 20px;
-        }
+    .reservation-tabs {
+        gap: 10px;
+    }
 
-            .my-reservations-header h1 {
-                font-size: 28px;
-                margin-bottom: 20px;
-            }
+    .reservation-tab {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 18px;
+    }
 
-        .reservation-tabs {
-            gap: 10px;
-        }
+    .reservations-content {
+        min-height: 0;
+        padding: 16px;
+    }
 
-        .reservation-tab {
-            min-width: 0;
-            flex: 1;
-            padding: 8px 10px;
-            font-size: 18px;
-        }
+    .offer-details-footer {
+        grid-template-columns: auto 1fr;
+    }
 
-        .reservations-content {
-            min-height: 0;
-            padding: 16px;
-        }
-
-        .offer-details-footer {
-            grid-template-columns: auto 1fr;
-        }
-
-        .jatak-reserve-button {
-            justify-self: end;
-        }
+    .jatak-reserve-button {
+        justify-self: end;
     }
 }
