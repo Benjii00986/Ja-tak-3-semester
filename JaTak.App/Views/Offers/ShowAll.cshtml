@@ -1,0 +1,18 @@
+﻿@model IEnumerable<JaTak.App.Models.OfferViewModel>
+
+<a class="back-to-home"
+   asp-controller="Offers"
+   asp-action="Index">
+    ← Tilbage til forsiden
+</a>
+
+<div class="show-all-header">
+    <h1>@ViewBag.SectionTitle</h1>
+</div>
+
+<div class="offers-grid">
+    @foreach (var offer in Model)
+    {
+        @await Html.PartialAsync("_OfferCard", offer)
+    }
+</div>

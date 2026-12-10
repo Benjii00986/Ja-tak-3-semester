@@ -1,0 +1,54 @@
+﻿@model IEnumerable<JaTak.App.Models.OfferViewModel>
+
+@{
+    var sectionTitle = ViewData["SectionTitle"]?.ToString() ?? "";
+    var sectionId = ViewData["SectionId"]?.ToString() ?? "";
+}
+
+<section class="offer-section">
+
+    <div class="offer-section-header">
+
+        <h2>@sectionTitle</h2>
+
+        <div class="offer-section-actions">
+
+            <a asp-controller="Offers"
+               asp-action="ShowAll"
+               asp-route-section="@sectionId"
+               class="show-all-link">
+                Se alle
+            </a>
+
+            <div class="carousel-controls">
+
+                <button type="button"
+                        class="carousel-arrow"
+                        aria-label="Vis tidligere tilbud"
+                        onclick="scrollOffers(this, -1)">
+                    &#10094;
+                </button>
+
+                <button type="button"
+                        class="carousel-arrow"
+                        aria-label="Vis flere tilbud"
+                        onclick="scrollOffers(this, 1)">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="offers-carousel" id="@sectionId">
+
+        @foreach (var offer in Model)
+        {
+            @await Html.PartialAsync("_OfferCard", offer)
+        }
+
+    </div>
+
+</section>
