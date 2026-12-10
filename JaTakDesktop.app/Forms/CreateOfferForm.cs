@@ -30,12 +30,42 @@ namespace JaTak.DesktopApp
 
             dtpPickupStart.ValueChanged += ClearValidationHighlight;
             dtpPickupEnd.ValueChanged += ClearValidationHighlight;
+            cmbCategory.SelectedIndexChanged += ClearValidationHighlight;
         }
 
-        private void CreateOfferForm_Load(object sender, EventArgs e)
+        private async void CreateOfferForm_Load(object sender, EventArgs e)
         {
             dtpPickupStart.Value = DateTime.Now.AddHours(1);
             dtpPickupEnd.Value = DateTime.Now.AddHours(3);
+
+            await LoadCategoriesAsync();
+        }
+
+        /// <summary>
+        /// Fills the category dropdown with categories from the API.
+        /// </summary>
+        private async Task LoadCategoriesAsync()
+        {
+            try
+            {
+                List<CategoryDto> categories = await _offerApiService.GetCategoriesAsync();
+
+                // Shows the name in the list, but uses the ID as the selected value.
+                cmbCategory.DisplayMember = "Name";
+                cmbCategory.ValueMember = "CategoryId";
+                cmbCategory.DataSource = categories;
+
+                // No category is selected until the shop owner chooses one.
+                cmbCategory.SelectedIndex = -1;
+            }
+            catch (HttpRequestException ex)
+            {
+                MessageBox.Show(
+                    $"Kategorierne kunne ikke hentes: {ex.Message}",
+                    "Fejl",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -77,7 +107,8 @@ namespace JaTak.DesktopApp
                 PickupPoint = txtPickupPoint.Text.Trim(),
                 Quantity = int.Parse(txtQuantity.Text),
                 PickupStartDateTime = dtpPickupStart.Value,
-                PickupEndDateTime = dtpPickupEnd.Value
+                PickupEndDateTime = dtpPickupEnd.Value,
+                CategoryId = (int?)cmbCategory.SelectedValue
             };
 
             try
@@ -230,6 +261,14 @@ namespace JaTak.DesktopApp
                 valid = false;
             }
 
+            if (cmbCategory.SelectedIndex < 0)
+            {
+                SetError(lblCategoryError, "Kategori skal vælges.");
+                MarkInvalid(cmbCategory);
+                valid = false;
+            }
+
+
             if (string.IsNullOrWhiteSpace(_imageFilePath))
             {
                 SetError(
@@ -260,7 +299,8 @@ namespace JaTak.DesktopApp
                 lblPickupPointError,
                 lblQuantityError,
                 lblPickupTimeError,
-                lblImageError
+                lblImageError,
+                lblCategoryError
             };
 
             foreach (Label label in labels)
@@ -287,17 +327,13 @@ namespace JaTak.DesktopApp
             txtPickupPoint.BackColor = Color.White;
             txtQuantity.BackColor = Color.White;
             picProductImage.BackColor = Color.White;
+            cmbCategory.BackColor = Color.White;
         }
 
         private void ClearValidationHighlight(object? sender, EventArgs e)
         {
             if (sender is Control control)
                 control.BackColor = Color.White;
-        }
-
-        private void lblPickupEnd_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

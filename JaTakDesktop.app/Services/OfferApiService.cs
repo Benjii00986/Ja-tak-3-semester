@@ -50,6 +50,17 @@ namespace JaTak.DesktopApp.Services
             return await response.Content.ReadFromJsonAsync<OfferDto>();
         }
 
+        /// <summary>
+        /// Retrieves all categories the shop owner can choose from.
+        /// </summary>
+        public async Task<List<CategoryDto>> GetCategoriesAsync()
+        {
+            var categories = await _httpClient.GetFromJsonAsync<List<CategoryDto>>(
+                "api/Categories");
+
+            return categories ?? new List<CategoryDto>();
+        }
+
         public async Task<bool> CreateOfferAsync(CreateOfferDto offer)
         {
             HttpResponseMessage response = await _httpClient.PostAsJsonAsync("api/Offers", offer);

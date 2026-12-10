@@ -63,6 +63,9 @@
             lblImageName = new Label();
             lblPageTitle = new Label();
             pnlHeader = new Panel();
+            lblCategory = new Label();
+            cmbCategory = new ComboBox();
+            lblCategoryError = new Label();
             ((System.ComponentModel.ISupportInitialize)picProductImage).BeginInit();
             pnlBody.SuspendLayout();
             pnlHeader.SuspendLayout();
@@ -284,6 +287,9 @@
             // pnlBody
             // 
             pnlBody.BackColor = Color.White;
+            pnlBody.Controls.Add(lblCategoryError);
+            pnlBody.Controls.Add(cmbCategory);
+            pnlBody.Controls.Add(lblCategory);
             pnlBody.Controls.Add(lblOriginalPriceError);
             pnlBody.Controls.Add(lblPickupTimeError);
             pnlBody.Controls.Add(lblImageError);
@@ -458,6 +464,35 @@
             pnlHeader.Size = new Size(932, 80);
             pnlHeader.TabIndex = 24;
             // 
+            // lblCategory
+            // 
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point(190, 509);
+            lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(66, 20);
+            lblCategory.TabIndex = 33;
+            lblCategory.Text = "Kategori";
+            // 
+            // cmbCategory
+            // 
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(194, 533);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(271, 28);
+            cmbCategory.TabIndex = 34;
+            // 
+            // lblCategoryError
+            // 
+            lblCategoryError.AutoSize = true;
+            lblCategoryError.Font = new Font("Segoe UI", 9.2F, FontStyle.Bold);
+            lblCategoryError.ForeColor = Color.Red;
+            lblCategoryError.Location = new Point(190, 488);
+            lblCategoryError.Name = "lblCategoryError";
+            lblCategoryError.Size = new Size(0, 21);
+            lblCategoryError.TabIndex = 35;
+            lblCategoryError.Visible = false;
+            // 
             // CreateOfferForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -519,5 +554,8 @@
         private Label lblPickupTimeError;
         private Label lblPickupPointError;
         private Label lblOriginalPriceError;
+        private Label lblCategory;
+        private Label lblCategoryError;
+        private ComboBox cmbCategory;
     }
 }
