@@ -616,7 +616,7 @@ body {
 .empty-category-text {
     margin-bottom: 0;
     color: #6c757d; /* Dark Gray */
-
+}
     /* Offer section header */
 
     .offer-section-header {
@@ -783,43 +783,78 @@ body {
 
     /* Mobile layout and spacing (US-25) */
 
-    @media (max-width: 576px) {
-        .my-reservations-container {
-            min-height: 0;
-            border-radius: 24px;
+@media (max-width: 576px) {
+    .my-reservations-container {
+        min-height: 0;
+        border-radius: 24px;
+    }
+
+    .my-reservations-header {
+        padding: 24px 16px 20px;
+    }
+
+        .my-reservations-header h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
         }
 
-        .my-reservations-header {
-            padding: 24px 16px 20px;
+    .reservation-tabs {
+        gap: 10px;
+    }
+
+    .reservation-tab {
+        min-width: 0;
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 18px;
+    }
+
+    .reservations-content {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .offer-details-footer {
+        grid-template-columns: auto 1fr;
+    }
+
+    .jatak-reserve-button {
+        justify-self: end;
+    }
+
+    /* Swipe instead of arrow buttons on mobile. */
+
+    .carousel-controls {
+        display: none;
+    }
+
+    .show-all-link {
+        white-space: nowrap;
+    }
+
+    .offers-carousel {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 8px;
+    }
+
+        .offers-carousel .offer-card {
+            scroll-snap-align: start;
         }
 
-            .my-reservations-header h1 {
-                font-size: 28px;
-                margin-bottom: 20px;
-            }
+    /* Categories on one swipeable row. */
 
-        .reservation-tabs {
-            gap: 10px;
+    .category-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+        .category-list::-webkit-scrollbar {
+            display: none;
         }
 
-        .reservation-tab {
-            min-width: 0;
-            flex: 1;
-            padding: 8px 10px;
-            font-size: 18px;
-        }
-
-        .reservations-content {
-            min-height: 0;
-            padding: 16px;
-        }
-
-        .offer-details-footer {
-            grid-template-columns: auto 1fr;
-        }
-
-        .jatak-reserve-button {
-            justify-self: end;
-        }
+    .category-chip {
+        flex: 0 0 auto;
+        white-space: nowrap;
     }
 }
