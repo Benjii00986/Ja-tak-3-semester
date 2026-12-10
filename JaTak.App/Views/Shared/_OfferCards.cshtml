@@ -17,6 +17,11 @@
 
             <div class="offer-information">
 
+                @if (!string.IsNullOrWhiteSpace(offer.CategoryName))
+                {
+                    <span class="offer-category">@offer.CategoryName</span>
+                }
+
                 <h3>@offer.ProductName</h3>
 
                 <div class="offer-bottom">

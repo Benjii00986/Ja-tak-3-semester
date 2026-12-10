@@ -671,3 +671,15 @@ body {
     margin-bottom: 0;
     color: #6c757d; /* Dark Gray */
 }
+
+/* Category label on offer cards */
+.offer-category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #015a3e;
+    background-color: #e6f2ee;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+}

@@ -81,6 +81,11 @@ namespace JaTak.App.Models
         public int UnitsReservedToday { get; set; }
 
         /// <summary>
+        /// Gets or sets the name of the offer's category.
+        /// </summary>
+        public string? CategoryName { get; set; }
+
+        /// <summary>
         /// Gets the CSS class used to indicate the remaining stock level in color.
         /// </summary>
         public string StockColorClass
