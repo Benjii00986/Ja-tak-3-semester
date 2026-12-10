@@ -51,34 +51,35 @@
             flpOffers.Controls.Add(offerCard1);
             flpOffers.Controls.Add(offerCard2);
             flpOffers.Controls.Add(offerCard3);
-            flpOffers.Location = new Point(10, 90);
+            flpOffers.Location = new Point(9, 68);
+            flpOffers.Margin = new Padding(3, 2, 3, 2);
             flpOffers.Name = "flpOffers";
-            flpOffers.Padding = new Padding(10);
-            flpOffers.Size = new Size(922, 610);
+            flpOffers.Padding = new Padding(9, 8, 9, 8);
+            flpOffers.Size = new Size(807, 458);
             flpOffers.TabIndex = 3;
             // 
             // offerCard1
             // 
-            offerCard1.Location = new Point(20, 20);
-            offerCard1.Margin = new Padding(10);
+            offerCard1.Location = new Point(18, 16);
+            offerCard1.Margin = new Padding(9, 8, 9, 8);
             offerCard1.Name = "offerCard1";
-            offerCard1.Size = new Size(260, 300);
+            offerCard1.Size = new Size(228, 225);
             offerCard1.TabIndex = 1;
             // 
             // offerCard2
             // 
-            offerCard2.Location = new Point(300, 20);
-            offerCard2.Margin = new Padding(10);
+            offerCard2.Location = new Point(264, 16);
+            offerCard2.Margin = new Padding(9, 8, 9, 8);
             offerCard2.Name = "offerCard2";
-            offerCard2.Size = new Size(260, 300);
+            offerCard2.Size = new Size(228, 225);
             offerCard2.TabIndex = 2;
             // 
             // offerCard3
             // 
-            offerCard3.Location = new Point(580, 20);
-            offerCard3.Margin = new Padding(10);
+            offerCard3.Location = new Point(510, 16);
+            offerCard3.Margin = new Padding(9, 8, 9, 8);
             offerCard3.Name = "offerCard3";
-            offerCard3.Size = new Size(260, 300);
+            offerCard3.Size = new Size(228, 225);
             offerCard3.TabIndex = 3;
             // 
             // lblPageTitle
@@ -87,21 +88,23 @@
             lblPageTitle.AutoSize = true;
             lblPageTitle.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPageTitle.ImageAlign = ContentAlignment.MiddleLeft;
-            lblPageTitle.Location = new Point(20, 15);
+            lblPageTitle.Location = new Point(18, 11);
             lblPageTitle.Margin = new Padding(0);
             lblPageTitle.Name = "lblPageTitle";
-            lblPageTitle.Size = new Size(224, 50);
+            lblPageTitle.Size = new Size(184, 41);
             lblPageTitle.TabIndex = 0;
             lblPageTitle.Text = "Mine tilbud";
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.White;
+            pnlHeader.BackColor = Color.FromArgb(1, 90, 62);
             pnlHeader.Controls.Add(lblPageTitle);
             pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.ForeColor = SystemColors.ControlLightLight;
             pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(932, 80);
+            pnlHeader.Size = new Size(816, 60);
             pnlHeader.TabIndex = 4;
             // 
             // pnlEmptyState
@@ -109,9 +112,10 @@
             pnlEmptyState.Controls.Add(lblEmptyDescription);
             pnlEmptyState.Controls.Add(lblEmptyTitle);
             pnlEmptyState.Controls.Add(btnCreateNewOffer);
-            pnlEmptyState.Location = new Point(166, 201);
+            pnlEmptyState.Location = new Point(145, 151);
+            pnlEmptyState.Margin = new Padding(3, 2, 3, 2);
             pnlEmptyState.Name = "pnlEmptyState";
-            pnlEmptyState.Size = new Size(600, 300);
+            pnlEmptyState.Size = new Size(525, 225);
             pnlEmptyState.TabIndex = 4;
             pnlEmptyState.Visible = false;
             // 
@@ -119,9 +123,9 @@
             // 
             lblEmptyDescription.AutoSize = true;
             lblEmptyDescription.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblEmptyDescription.Location = new Point(124, 140);
+            lblEmptyDescription.Location = new Point(108, 105);
             lblEmptyDescription.Name = "lblEmptyDescription";
-            lblEmptyDescription.Size = new Size(353, 25);
+            lblEmptyDescription.Size = new Size(294, 20);
             lblEmptyDescription.TabIndex = 3;
             lblEmptyDescription.Text = "Klik på \"Opret tilbud\" for at komme i gang.";
             // 
@@ -129,9 +133,9 @@
             // 
             lblEmptyTitle.AutoSize = true;
             lblEmptyTitle.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            lblEmptyTitle.Location = new Point(20, 102);
+            lblEmptyTitle.Location = new Point(18, 76);
             lblEmptyTitle.Name = "lblEmptyTitle";
-            lblEmptyTitle.Size = new Size(561, 38);
+            lblEmptyTitle.Size = new Size(439, 30);
             lblEmptyTitle.TabIndex = 2;
             lblEmptyTitle.Text = "Du har ikke oprettet nogen tilbud endnu.";
             lblEmptyTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -145,9 +149,10 @@
             btnCreateNewOffer.FlatStyle = FlatStyle.Flat;
             btnCreateNewOffer.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCreateNewOffer.ForeColor = Color.White;
-            btnCreateNewOffer.Location = new Point(225, 199);
+            btnCreateNewOffer.Location = new Point(197, 149);
+            btnCreateNewOffer.Margin = new Padding(3, 2, 3, 2);
             btnCreateNewOffer.Name = "btnCreateNewOffer";
-            btnCreateNewOffer.Size = new Size(151, 60);
+            btnCreateNewOffer.Size = new Size(132, 45);
             btnCreateNewOffer.TabIndex = 2;
             btnCreateNewOffer.TabStop = false;
             btnCreateNewOffer.Text = "Opret tilbud";
@@ -155,13 +160,14 @@
             // 
             // MyOffersForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(932, 703);
+            ClientSize = new Size(816, 527);
             Controls.Add(pnlHeader);
             Controls.Add(flpOffers);
             Controls.Add(pnlEmptyState);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "MyOffersForm";
             Text = "MyOffersForm";
             flpOffers.ResumeLayout(false);

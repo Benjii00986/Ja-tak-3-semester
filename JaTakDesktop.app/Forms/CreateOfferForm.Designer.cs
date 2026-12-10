@@ -51,6 +51,9 @@
             btnSave = new Button();
             ofdProductImage = new OpenFileDialog();
             pnlBody = new Panel();
+            lblCategoryError = new Label();
+            cmbCategory = new ComboBox();
+            lblCategory = new Label();
             lblOriginalPriceError = new Label();
             lblPickupTimeError = new Label();
             lblImageError = new Label();
@@ -66,9 +69,6 @@
             lblCityError = new Label();
             lblPageTitle = new Label();
             pnlHeader = new Panel();
-            lblCategory = new Label();
-            cmbCategory = new ComboBox();
-            lblCategoryError = new Label();
             ((System.ComponentModel.ISupportInitialize)picProductImage).BeginInit();
             pnlBody.SuspendLayout();
             pnlHeader.SuspendLayout();
@@ -110,7 +110,7 @@
             // lblOriginalPrice
             // 
             lblOriginalPrice.AutoSize = true;
-            lblOriginalPrice.Location = new Point(8, 317);
+            lblOriginalPrice.Location = new Point(11, 316);
             lblOriginalPrice.Name = "lblOriginalPrice";
             lblOriginalPrice.Size = new Size(90, 15);
             lblOriginalPrice.TabIndex = 4;
@@ -119,7 +119,7 @@
             // lblOfferPrice
             // 
             lblOfferPrice.AutoSize = true;
-            lblOfferPrice.Location = new Point(8, 254);
+            lblOfferPrice.Location = new Point(11, 254);
             lblOfferPrice.Name = "lblOfferPrice";
             lblOfferPrice.Size = new Size(89, 15);
             lblOfferPrice.TabIndex = 5;
@@ -148,7 +148,7 @@
             // 
             // txtQuantity
             // 
-            txtQuantity.Location = new Point(11, 400);
+            txtQuantity.Location = new Point(12, 398);
             txtQuantity.Name = "txtQuantity";
             txtQuantity.Size = new Size(116, 23);
             txtQuantity.TabIndex = 9;
@@ -156,7 +156,7 @@
             // lblQuantity
             // 
             lblQuantity.AutoSize = true;
-            lblQuantity.Location = new Point(8, 382);
+            lblQuantity.Location = new Point(12, 380);
             lblQuantity.Name = "lblQuantity";
             lblQuantity.Size = new Size(90, 15);
             lblQuantity.TabIndex = 10;
@@ -174,7 +174,7 @@
             // lblPickupStart
             // 
             lblPickupStart.AutoSize = true;
-            lblPickupStart.Location = new Point(455, 382);
+            lblPickupStart.Location = new Point(452, 395);
             lblPickupStart.Name = "lblPickupStart";
             lblPickupStart.Size = new Size(93, 15);
             lblPickupStart.TabIndex = 12;
@@ -183,7 +183,7 @@
             // lblPickupEnd
             // 
             lblPickupEnd.AutoSize = true;
-            lblPickupEnd.Location = new Point(626, 382);
+            lblPickupEnd.Location = new Point(626, 395);
             lblPickupEnd.Name = "lblPickupEnd";
             lblPickupEnd.Size = new Size(89, 15);
             lblPickupEnd.TabIndex = 13;
@@ -193,7 +193,7 @@
             // 
             dtpPickupStart.CustomFormat = "dd-MM-yyyy HH:mm";
             dtpPickupStart.Format = DateTimePickerFormat.Custom;
-            dtpPickupStart.Location = new Point(455, 416);
+            dtpPickupStart.Location = new Point(452, 416);
             dtpPickupStart.Name = "dtpPickupStart";
             dtpPickupStart.Size = new Size(158, 23);
             dtpPickupStart.TabIndex = 14;
@@ -202,7 +202,7 @@
             // 
             dtpPickupEnd.CustomFormat = "dd-MM-yyyy HH:mm";
             dtpPickupEnd.Format = DateTimePickerFormat.Custom;
-            dtpPickupEnd.Location = new Point(626, 416);
+            dtpPickupEnd.Location = new Point(625, 416);
             dtpPickupEnd.Name = "dtpPickupEnd";
             dtpPickupEnd.Size = new Size(160, 23);
             dtpPickupEnd.TabIndex = 15;
@@ -212,7 +212,7 @@
             btnChooseImage.FlatAppearance.BorderColor = Color.Black;
             btnChooseImage.FlatAppearance.BorderSize = 2;
             btnChooseImage.FlatStyle = FlatStyle.Flat;
-            btnChooseImage.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnChooseImage.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             btnChooseImage.Location = new Point(645, 212);
             btnChooseImage.Name = "btnChooseImage";
             btnChooseImage.Size = new Size(140, 40);
@@ -321,6 +321,35 @@
             pnlBody.Padding = new Padding(9, 8, 9, 8);
             pnlBody.Size = new Size(817, 515);
             pnlBody.TabIndex = 23;
+            // 
+            // lblCategoryError
+            // 
+            lblCategoryError.AutoSize = true;
+            lblCategoryError.Font = new Font("Segoe UI", 9.2F, FontStyle.Bold);
+            lblCategoryError.ForeColor = Color.Red;
+            lblCategoryError.Location = new Point(166, 366);
+            lblCategoryError.Name = "lblCategoryError";
+            lblCategoryError.Size = new Size(0, 17);
+            lblCategoryError.TabIndex = 35;
+            lblCategoryError.Visible = false;
+            // 
+            // cmbCategory
+            // 
+            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbCategory.FormattingEnabled = true;
+            cmbCategory.Location = new Point(11, 459);
+            cmbCategory.Name = "cmbCategory";
+            cmbCategory.Size = new Size(237, 23);
+            cmbCategory.TabIndex = 34;
+            // 
+            // lblCategory
+            // 
+            lblCategory.AutoSize = true;
+            lblCategory.Location = new Point(12, 441);
+            lblCategory.Name = "lblCategory";
+            lblCategory.Size = new Size(51, 15);
+            lblCategory.TabIndex = 33;
+            lblCategory.Text = "Kategori";
             // 
             // lblOriginalPriceError
             // 
@@ -482,43 +511,15 @@
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.White;
+            pnlHeader.BackColor = Color.FromArgb(1, 90, 62);
             pnlHeader.Controls.Add(lblPageTitle);
             pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.ForeColor = SystemColors.ControlLightLight;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(847, 60);
             pnlHeader.TabIndex = 24;
-            // 
-            // lblCategory
-            // 
-            lblCategory.AutoSize = true;
-            lblCategory.Location = new Point(166, 382);
-            lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(66, 20);
-            lblCategory.TabIndex = 33;
-            lblCategory.Text = "Kategori";
-            // 
-            // cmbCategory
-            // 
-            cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(170, 400);
-            cmbCategory.Name = "cmbCategory";
-            cmbCategory.Size = new Size(237, 23);
-            cmbCategory.TabIndex = 34;
-            // 
-            // lblCategoryError
-            // 
-            lblCategoryError.AutoSize = true;
-            lblCategoryError.Font = new Font("Segoe UI", 9.2F, FontStyle.Bold);
-            lblCategoryError.ForeColor = Color.Red;
-            lblCategoryError.Location = new Point(166, 366);
-            lblCategoryError.Name = "lblCategoryError";
-            lblCategoryError.Size = new Size(0, 21);
-            lblCategoryError.TabIndex = 35;
-            lblCategoryError.Visible = false;
             // 
             // CreateOfferForm
             // 
