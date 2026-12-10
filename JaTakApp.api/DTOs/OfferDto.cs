@@ -100,5 +100,10 @@ namespace JaTak.WebApi.DTOs
         /// Gets or sets the number of units reserved today for the offer.
         /// </summary>
         public int UnitsReservedToday { get; set; }
+
+        /// <summary>
+        /// Gets or sets the City.
+        /// </summary>
+        public string? City { get; set; }
     }
 }

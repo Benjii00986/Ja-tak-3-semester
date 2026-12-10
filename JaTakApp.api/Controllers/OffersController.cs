@@ -50,9 +50,9 @@ namespace JaTak.WebApi.Controllers
         /// HTTP 200 OK with a list of active offers.
         /// </returns>
         [HttpGet]
-        public async Task<ActionResult<List<OfferDto>>> GetActiveOffers([FromQuery] int? categoryId)
+        public async Task<ActionResult<List<OfferDto>>> GetActiveOffers([FromQuery] int? categoryId, [FromQuery] string? city)
         {
-            var offers = await _offerService.GetActiveOffersAsync(categoryId);
+            var offers = await _offerService.GetActiveOffersAsync(categoryId, city);
 
             var offerDtos = offers.Select(offer => new OfferDto
             {
@@ -71,7 +71,8 @@ namespace JaTak.WebApi.Controllers
                 CategoryId = offer.CategoryId,
                 CategoryName = offer.CategoryName,
                 CreatedAt = offer.CreatedAt,
-                UnitsReservedToday = offer.UnitsReservedToday
+                UnitsReservedToday = offer.UnitsReservedToday,
+                City = offer.City
             }).ToList();
 
             return Ok(offerDtos);
