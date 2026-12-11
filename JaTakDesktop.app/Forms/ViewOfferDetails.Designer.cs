@@ -242,9 +242,10 @@
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.White;
+            pnlHeader.BackColor = Color.FromArgb(1, 90, 62);
             pnlHeader.Controls.Add(btnReturn);
             pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.ForeColor = SystemColors.ControlLightLight;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";

@@ -104,7 +104,7 @@
             // lblOriginalPrice
             // 
             lblOriginalPrice.AutoSize = true;
-            lblOriginalPrice.Location = new Point(8, 317);
+            lblOriginalPrice.Location = new Point(8, 312);
             lblOriginalPrice.Name = "lblOriginalPrice";
             lblOriginalPrice.Size = new Size(90, 15);
             lblOriginalPrice.TabIndex = 4;
@@ -113,7 +113,7 @@
             // lblOfferPrice
             // 
             lblOfferPrice.AutoSize = true;
-            lblOfferPrice.Location = new Point(8, 254);
+            lblOfferPrice.Location = new Point(8, 249);
             lblOfferPrice.Name = "lblOfferPrice";
             lblOfferPrice.Size = new Size(89, 15);
             lblOfferPrice.TabIndex = 5;
@@ -168,7 +168,7 @@
             // lblPickupStart
             // 
             lblPickupStart.AutoSize = true;
-            lblPickupStart.Location = new Point(452, 334);
+            lblPickupStart.Location = new Point(452, 329);
             lblPickupStart.Name = "lblPickupStart";
             lblPickupStart.Size = new Size(93, 15);
             lblPickupStart.TabIndex = 12;
@@ -177,7 +177,7 @@
             // lblPickupEnd
             // 
             lblPickupEnd.AutoSize = true;
-            lblPickupEnd.Location = new Point(622, 334);
+            lblPickupEnd.Location = new Point(622, 329);
             lblPickupEnd.Name = "lblPickupEnd";
             lblPickupEnd.Size = new Size(89, 15);
             lblPickupEnd.TabIndex = 13;
@@ -218,7 +218,7 @@
             // lblProductImage
             // 
             lblProductImage.AutoSize = true;
-            lblProductImage.Location = new Point(452, 54);
+            lblProductImage.Location = new Point(452, 49);
             lblProductImage.Name = "lblProductImage";
             lblProductImage.Size = new Size(84, 15);
             lblProductImage.TabIndex = 17;
