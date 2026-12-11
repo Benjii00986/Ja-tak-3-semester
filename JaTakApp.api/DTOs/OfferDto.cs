@@ -95,7 +95,6 @@ namespace JaTak.WebApi.DTOs
         /// </summary>
         public DateTime CreatedAt { get; set; }
 
-
         /// <summary>
         /// Gets or sets the number of units reserved today for the offer.
         /// </summary>

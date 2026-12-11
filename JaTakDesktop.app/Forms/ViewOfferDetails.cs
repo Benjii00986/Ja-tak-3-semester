@@ -51,9 +51,9 @@ namespace JaTak.DesktopApp
             }
 
             lblProductName.Text = _offer.ProductName;
-            lblLocation.Text = $"Lokation: {_offer.PickupPoint}";
+            lblPickupPoint.Text = $"Afhentningssted: {_offer.PickupPoint}";
             lblDescription.Text = $"Beskrivelse: {_offer.Description}";
-
+            lblCity.Text = string.IsNullOrWhiteSpace(_offer.City) ? "By: Ikke angivet" : $"By: {_offer.City}"; 
             if (_offer.PickupStartDateTime.HasValue &&
                 _offer.PickupEndDateTime.HasValue)
             {

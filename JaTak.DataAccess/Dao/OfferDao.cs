@@ -161,7 +161,8 @@ namespace JaTak.DataAccess.Dao
             const string query = @"
                 SELECT OfferId, ProductName, Description, ImageUrl, ShopName,
                        Price, IsActive, PickupPoint, PickupStartDateTime,
-                       PickupEndDateTime, OriginalPrice, Quantity, QuantityLeft, CreatedAt
+                       PickupEndDateTime, OriginalPrice, Quantity, QuantityLeft, 
+                       CreatedAt, City
                 FROM dbo.JaTakOffers
                 WHERE ShopOwnerId = @ShopOwnerId
                 ORDER BY OfferId;";
@@ -192,7 +193,10 @@ namespace JaTak.DataAccess.Dao
                     OriginalPrice = reader.GetDecimal(reader.GetOrdinal("OriginalPrice")),
                     Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
                     QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft")),
-                    CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt"))
+                    CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt")),
+                    City = reader.IsDBNull(reader.GetOrdinal("City"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("City"))
                 });
             }
 
@@ -246,7 +250,7 @@ namespace JaTak.DataAccess.Dao
             const string query = @"
                 SELECT OfferId, ProductName, Description, ImageUrl, ShopName, ShopAddress,
                        Price, IsActive, PickupPoint, PickupStartDateTime, PickupEndDateTime,
-                       OriginalPrice, Quantity, QuantityLeft
+                       OriginalPrice, Quantity, QuantityLeft, City
                 FROM dbo.JaTakOffers
                 WHERE OfferId = @OfferId AND ShopOwnerId = @ShopOwnerId;";
 
@@ -279,7 +283,10 @@ namespace JaTak.DataAccess.Dao
                 PickupEndDateTime = GetNullableDateTime(reader, "PickupEndDateTime"),
                 OriginalPrice = reader.GetDecimal(reader.GetOrdinal("OriginalPrice")),
                 Quantity = reader.GetInt32(reader.GetOrdinal("Quantity")),
-                QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft"))
+                QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft")),
+                City = reader.IsDBNull(reader.GetOrdinal("City"))
+                    ? null
+                    : reader.GetString(reader.GetOrdinal("City"))
             };
         }
 
