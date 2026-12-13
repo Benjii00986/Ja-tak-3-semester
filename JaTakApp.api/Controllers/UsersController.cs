@@ -1,4 +1,4 @@
-﻿using JaTak.BusinessLogic.Services;
+﻿using JaTak.BusinessLogic.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,9 +12,9 @@ namespace JaTak.WebAPI.Controllers
     [Authorize]
     public class UsersController : ControllerBase
     {
-        private readonly JaTakUserService _userService;
+        private readonly IJaTakUserService _userService;
 
-        public UsersController(JaTakUserService userService)
+        public UsersController(IJaTakUserService userService)
         {
             _userService = userService;
         }
