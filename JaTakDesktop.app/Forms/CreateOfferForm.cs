@@ -27,6 +27,7 @@ namespace JaTak.DesktopApp
             txtOfferPrice.TextChanged += ClearValidationHighlight;
             txtPickupPoint.TextChanged += ClearValidationHighlight;
             txtQuantity.TextChanged += ClearValidationHighlight;
+            txtShopAddress.TextChanged += ClearValidationHighlight;
 
             dtpPickupStart.ValueChanged += ClearValidationHighlight;
             dtpPickupEnd.ValueChanged += ClearValidationHighlight;
@@ -36,8 +37,8 @@ namespace JaTak.DesktopApp
 
         private async void CreateOfferForm_Load(object sender, EventArgs e)
         {
-            dtpPickupStart.Value = DateTime.Now.AddHours(1);
-            dtpPickupEnd.Value = DateTime.Now.AddHours(3);
+            dtpPickupStart.Value = DateTime.Now;
+            dtpPickupEnd.Value = DateTime.Now.AddHours(8);
 
             cmbCity.Items.Clear();
             cmbCity.Items.AddRange(new object[]
@@ -116,7 +117,8 @@ namespace JaTak.DesktopApp
                 PickupStartDateTime = dtpPickupStart.Value,
                 PickupEndDateTime = dtpPickupEnd.Value,
                 CategoryId = (int?)cmbCategory.SelectedValue,
-                City = cmbCity.SelectedItem?.ToString()?.Trim()
+                City = cmbCity.SelectedItem?.ToString()?.Trim(),
+                ShopAddress = txtShopAddress.Text.Trim(),
             };
 
             try
@@ -294,6 +296,16 @@ namespace JaTak.DesktopApp
                 valid = false;
             }
 
+            if (string.IsNullOrWhiteSpace(txtShopAddress.Text))
+            {
+                SetError(
+                    lblShopAddressError,
+                    "Butiksadresse skal udfyldes.");
+
+                MarkInvalid(txtShopAddress);
+                valid = false;
+            }
+
             return valid;
         }
 
@@ -316,7 +328,8 @@ namespace JaTak.DesktopApp
                 lblPickupTimeError,
                 lblImageError,
                 lblCategoryError,
-                lblCityError
+                lblCityError,
+                lblShopAddressError
             };
 
             foreach (Label label in labels)
@@ -351,6 +364,16 @@ namespace JaTak.DesktopApp
         {
             if (sender is Control control)
                 control.BackColor = Color.White;
+        }
+
+        private void lblPickupPoint_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

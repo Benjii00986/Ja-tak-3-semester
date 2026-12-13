@@ -162,7 +162,7 @@ namespace JaTak.DataAccess.Dao
                 SELECT OfferId, ProductName, Description, ImageUrl, ShopName,
                        Price, IsActive, PickupPoint, PickupStartDateTime,
                        PickupEndDateTime, OriginalPrice, Quantity, QuantityLeft, 
-                       CreatedAt, City
+                       CreatedAt, City, ShopAddress, CategoryId
                 FROM dbo.JaTakOffers
                 WHERE ShopOwnerId = @ShopOwnerId
                 ORDER BY OfferId;";
@@ -196,7 +196,13 @@ namespace JaTak.DataAccess.Dao
                     CreatedAt = reader.GetDateTime(reader.GetOrdinal("CreatedAt")),
                     City = reader.IsDBNull(reader.GetOrdinal("City"))
                         ? null
-                        : reader.GetString(reader.GetOrdinal("City"))
+                        : reader.GetString(reader.GetOrdinal("City")),
+                    ShopAddress = reader.IsDBNull(reader.GetOrdinal("ShopAddress"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("ShopAddress")),
+                    CategoryId = reader.IsDBNull(reader.GetOrdinal("CategoryId"))
+                        ? null
+                        : reader.GetInt32(reader.GetOrdinal("CategoryId")),
                 });
             }
 
@@ -208,12 +214,12 @@ namespace JaTak.DataAccess.Dao
         {
             const string query = @"
                 INSERT INTO dbo.JaTakOffers
-                    (ProductName, Description, ImageUrl, ShopName, Price, IsActive,
+                    (ProductName, Description, ImageUrl, ShopName, ShopAddress, Price, IsActive,
                      PickupPoint, PickupStartDateTime, PickupEndDateTime, OriginalPrice,
                      Quantity, QuantityLeft, ShopOwnerId, CategoryId, City)
                 OUTPUT INSERTED.OfferId
                 VALUES
-                    (@ProductName, @Description, @ImageUrl, @ShopName, @Price, 0,
+                    (@ProductName, @Description, @ImageUrl, @ShopName, @ShopAddress, @Price, 0,
                      @PickupPoint, @PickupStartDateTime, @PickupEndDateTime, @OriginalPrice,
                      @Quantity, @Quantity, @ShopOwnerId, @CategoryId, @City);";
 
@@ -224,6 +230,7 @@ namespace JaTak.DataAccess.Dao
             command.Parameters.AddWithValue("@Description", offer.Description);
             command.Parameters.AddWithValue("@ImageUrl", offer.ImageUrl);
             command.Parameters.AddWithValue("@ShopName", offer.ShopName);
+            command.Parameters.AddWithValue("@ShopAddress", offer.ShopAddress);
             command.Parameters.AddWithValue("@Price", offer.Price);
             command.Parameters.AddWithValue("@PickupPoint", offer.PickupPoint);
             command.Parameters.Add(new SqlParameter("@PickupStartDateTime", System.Data.SqlDbType.DateTime2)
@@ -250,7 +257,7 @@ namespace JaTak.DataAccess.Dao
             const string query = @"
                 SELECT OfferId, ProductName, Description, ImageUrl, ShopName, ShopAddress,
                        Price, IsActive, PickupPoint, PickupStartDateTime, PickupEndDateTime,
-                       OriginalPrice, Quantity, QuantityLeft, City
+                       OriginalPrice, Quantity, QuantityLeft, City, CategoryId
                 FROM dbo.JaTakOffers
                 WHERE OfferId = @OfferId AND ShopOwnerId = @ShopOwnerId;";
 
@@ -286,7 +293,10 @@ namespace JaTak.DataAccess.Dao
                 QuantityLeft = reader.GetInt32(reader.GetOrdinal("QuantityLeft")),
                 City = reader.IsDBNull(reader.GetOrdinal("City"))
                     ? null
-                    : reader.GetString(reader.GetOrdinal("City"))
+                    : reader.GetString(reader.GetOrdinal("City")),
+                CategoryId = reader.IsDBNull(reader.GetOrdinal("CategoryId"))
+                    ? null
+                    : reader.GetInt32(reader.GetOrdinal("CategoryId")),
             };
         }
 
@@ -325,7 +335,10 @@ namespace JaTak.DataAccess.Dao
                     PickupStartDateTime = @PickupStartDateTime,
                     PickupEndDateTime = @PickupEndDateTime,
                     QuantityLeft = @Quantity - (Quantity - QuantityLeft),
-                    Quantity = @Quantity
+                    Quantity = @Quantity,
+                    ShopAddress = @ShopAddress,
+                    CategoryId = @CategoryId,
+                    City = @City
                 WHERE OfferId = @OfferId
                   AND ShopOwnerId = @ShopOwnerId
                   AND @Quantity >= (Quantity - QuantityLeft);";
@@ -341,6 +354,9 @@ namespace JaTak.DataAccess.Dao
             command.Parameters.AddWithValue("@Price", offer.Price);
             command.Parameters.AddWithValue("@OriginalPrice", offer.OriginalPrice);
             command.Parameters.AddWithValue("@PickupPoint", offer.PickupPoint);
+            command.Parameters.AddWithValue("@ShopAddress", offer.ShopAddress ?? string.Empty);
+            command.Parameters.AddWithValue("@CategoryId", (object?)offer.CategoryId ?? DBNull.Value);
+            command.Parameters.AddWithValue("@City", offer.City ?? string.Empty);
             command.Parameters.Add(new SqlParameter("@PickupStartDateTime", System.Data.SqlDbType.DateTime2)
             {
                 Value = (object?)offer.PickupStartDateTime ?? DBNull.Value

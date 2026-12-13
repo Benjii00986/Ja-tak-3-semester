@@ -31,5 +31,7 @@ namespace JaTak.WebApi.DTOs
         public int? CategoryId { get; set; }
 
         public string? City { get; set; }
+
+        public string? ShopAddress { get; set; }
     }
 }

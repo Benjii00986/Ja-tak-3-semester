@@ -143,7 +143,9 @@ namespace JaTak.WebApi.Controllers
                 OriginalPrice = offer.OriginalPrice,
                 Quantity = offer.Quantity,
                 QuantityLeft = offer.QuantityLeft,
-                City = offer.City
+                City = offer.City,
+                ShopAddress = offer.ShopAddress,
+                CategoryId = offer.CategoryId,
             }).ToList();
 
             return Ok(offerDtos);
@@ -215,7 +217,8 @@ namespace JaTak.WebApi.Controllers
                 PickupEndDateTime = createOfferDto.PickupEndDateTime,
                 CategoryId = createOfferDto.CategoryId,
                 ShopOwnerId = TestShopOwnerId,
-                City = createOfferDto.City
+                City = createOfferDto.City,
+                ShopAddress = createOfferDto.ShopAddress,
             };
 
             try
@@ -383,7 +386,9 @@ namespace JaTak.WebApi.Controllers
                     QuantityLeft = offerDto.QuantityLeft,
                     IsActive = offerDto.IsActive,
                     ShopOwnerId = shopOwnerId,
-                    City = offerDto.City
+                    City = offerDto.City,
+                    ShopAddress = offerDto.ShopAddress,
+                    CategoryId = offerDto.CategoryId,
                 };
 
                 bool updated = await _offerService.UpdateOfferAsync(
