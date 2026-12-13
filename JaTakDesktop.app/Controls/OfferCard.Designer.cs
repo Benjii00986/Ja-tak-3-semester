@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             pnlCard = new Panel();
+            lblStatusValue = new Label();
             lblStatus = new Label();
             lblQuantity = new Label();
             lblOriginalPrice = new Label();
@@ -44,6 +45,7 @@
             // 
             pnlCard.BackColor = Color.White;
             pnlCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlCard.Controls.Add(lblStatusValue);
             pnlCard.Controls.Add(lblStatus);
             pnlCard.Controls.Add(lblQuantity);
             pnlCard.Controls.Add(lblOriginalPrice);
@@ -56,6 +58,19 @@
             pnlCard.Name = "pnlCard";
             pnlCard.Size = new Size(260, 300);
             pnlCard.TabIndex = 0;
+            // 
+            // lblStatusValue
+            // 
+            lblStatusValue.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblStatusValue.AutoSize = true;
+            lblStatusValue.BackColor = Color.White;
+            lblStatusValue.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStatusValue.ForeColor = Color.Gray;
+            lblStatusValue.Location = new Point(58, 256);
+            lblStatusValue.Name = "lblStatusValue";
+            lblStatusValue.Size = new Size(62, 23);
+            lblStatusValue.TabIndex = 10;
+            lblStatusValue.Text = "Kladde";
             // 
             // lblStatus
             // 
@@ -167,5 +182,6 @@
         private Label lblOriginalPrice;
         private Label lblQuantity;
         private Label lblStatus;
+        private Label lblStatusValue;
     }
 }

@@ -2,6 +2,10 @@
 
 namespace JaTak.DesktopApp
 {
+
+    /// <summary>
+    /// Represents a user control for displaying offer information.
+    /// </summary>
     public partial class OfferCard : UserControl
     {
         public OfferCard()
@@ -39,6 +43,32 @@ namespace JaTak.DesktopApp
             lblPrice.Text = $"{offer.Price:N2} kr.";
             lblOriginalPrice.Text = $"{offer.OriginalPrice:N2} kr.";
             lblQuantity.Text = $"Quantity: {offer.QuantityLeft}";
+
+            UpdateOfferStatus(offer);
+        }
+
+        /// <summary>
+        /// Updates the status display for the offer.
+        /// </summary>
+        /// <param name="offer"></param>
+        private void UpdateOfferStatus(OfferDto offer)
+        {
+            lblStatus.Text = "Status:";
+            lblStatus.ForeColor = Color.Gray;
+            lblStatus.BackColor = Color.Transparent;
+
+            if (offer.IsActive)
+            {
+                lblStatusValue.Text = "PUBLICERET";
+                lblStatusValue.ForeColor = Color.DarkGreen;
+                lblStatusValue.BackColor = Color.Honeydew;
+            }
+            else
+            {
+                lblStatusValue.Text = "KLADDE";
+                lblStatusValue.ForeColor = Color.DimGray;
+                lblStatusValue.BackColor = Color.WhiteSmoke;
+            }
         }
 
         /// <summary>
