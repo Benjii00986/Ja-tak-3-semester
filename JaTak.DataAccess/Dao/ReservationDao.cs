@@ -2,6 +2,7 @@
 using JaTak.DataAccess.Dao.Interfaces;
 using JaTak.DataAccess.Models;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 // Forfatter: Andreas Larsen, Benyamin Mannan, Magnus Mortensen, Said Hamidi.
 // Dato: 24-11-2026
@@ -44,7 +45,7 @@ namespace JaTak.DataAccess.Dao
             await connection.OpenAsync();
 
             using SqlTransaction transaction =
-                (SqlTransaction)await connection.BeginTransactionAsync();
+                (SqlTransaction)await connection.BeginTransactionAsync(IsolationLevel.ReadUncommitted);
 
             try
             {
