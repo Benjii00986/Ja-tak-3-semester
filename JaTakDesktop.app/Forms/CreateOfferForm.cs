@@ -59,7 +59,7 @@ namespace JaTak.DesktopApp
                 List<CategoryDto> categories = await _offerApiService.GetCategoriesAsync();
 
                 // Shows the name in the list, but uses the ID as the selected value.
-                cmbCategory.DisplayMember = "Name";
+                cmbCategory.DisplayMember = "CategoryName";
                 cmbCategory.ValueMember = "CategoryId";
                 cmbCategory.DataSource = categories;
 
