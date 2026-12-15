@@ -33,9 +33,9 @@ namespace JaTak.DataAccess.Dao
             await connection.OpenAsync();
 
             string query = """
-                SELECT CategoryId, Name
+                SELECT CategoryId, CategoryName
                 FROM JaTakCategories
-                ORDER BY Name
+                ORDER BY CategoryName 
                 """;
 
             using SqlCommand command = new SqlCommand(query, connection);
@@ -47,7 +47,7 @@ namespace JaTak.DataAccess.Dao
                 categories.Add(new Category
                 {
                     CategoryId = reader.GetInt32(reader.GetOrdinal("CategoryId")),
-                    Name = reader["Name"].ToString()!
+                    CategoryName = reader["CategoryName"].ToString()!
                 });
             }
 

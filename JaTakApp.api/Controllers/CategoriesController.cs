@@ -37,7 +37,7 @@ namespace JaTak.WebApi.Controllers
             var categoryDtos = categories.Select(category => new CategoryDto
             {
                 CategoryId = category.CategoryId,
-                Name = category.Name
+                CategoryName = category.CategoryName
             }).ToList();
 
             return Ok(categoryDtos);

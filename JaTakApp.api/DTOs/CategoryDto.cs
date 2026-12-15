@@ -16,6 +16,6 @@ namespace JaTak.WebApi.DTOs
         /// <summary>
         /// Gets or sets the name of the category.
         /// </summary>
-        public string Name { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
     }
 }

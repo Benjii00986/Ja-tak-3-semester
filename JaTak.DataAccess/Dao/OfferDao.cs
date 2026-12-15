@@ -47,7 +47,7 @@ namespace JaTak.DataAccess.Dao
                     o.Quantity,
                     o.QuantityLeft,
                     o.CategoryId,
-                    c.Name AS CategoryName,
+                    c.CategoryName,
                     o.CreatedAt,
                     ISNULL(r.UnitsReservedToday, 0) AS UnitsReservedToday,
                     o.City

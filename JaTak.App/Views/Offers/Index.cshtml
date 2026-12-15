@@ -50,7 +50,7 @@
                    asp-route-categoryId="@category.CategoryId"
                    asp-route-city="@Model.SelectedCity"
                    class="category-chip @(category.CategoryId == Model.SelectedCategoryId ? "active" : "")">
-                    @category.Name
+                    @category.CategoryName
                 </a>
             }
 
@@ -62,7 +62,7 @@
     {
         <!-- Shows only the offers in the selected category. -->
         <section class="offer-section">
-            <h2>@selectedCategory.Name</h2>
+            <h2>@selectedCategory.CategoryName</h2>
 
             @if (Model.CategoryOffers.Any())
             {
@@ -78,7 +78,7 @@
                 <!-- Shown when the selected category has no offers -->
                 <div class="empty-category">
                     <p class="empty-category-title">
-                        Der er ingen tilbud i "@selectedCategory.Name" lige nu
+                        Der er ingen tilbud i "@selectedCategory.CategoryName" lige nu
                     </p>
                     <p class="empty-category-text">
                         Prøv en anden kategori, eller vælg "Alle" for at se alle tilbud.

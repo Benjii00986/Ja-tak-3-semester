@@ -16,6 +16,6 @@ namespace JaTak.App.Models
         /// <summary>
         /// Gets or sets the display name of the category.
         /// </summary>
-        public string Name { get; set; } = string.Empty;
+        public string CategoryName { get; set; } = string.Empty;
     }
 }
